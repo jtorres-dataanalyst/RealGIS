@@ -1,0 +1,80 @@
+import { Component, OnInit} from '@angular/core';
+import {DomSanitizer} from '@angular/platform-browser';
+import {MatIconRegistry} from '@angular/material/icon';
+import { MapService } from "../../view/services/map.service";
+import Zoom from "@arcgis/core/widgets/Zoom";
+import Locate from "@arcgis/core/widgets/Locate";
+import Home from "@arcgis/core/widgets/Home";
+import PictureMarkerSymbol from "@arcgis/core/symbols/PictureMarkerSymbol";
+import Graphic from "@arcgis/core/Graphic";
+
+@Component({
+  selector: 'app-home-bar',
+  templateUrl: './home-bar.component.html',
+  styleUrls: ['./home-bar.component.css']
+})
+export class HomeBarComponent implements OnInit {
+controlZoom: Zoom;
+valorZoom: Number;
+location: Locate;
+home: Home;
+  
+
+
+  constructor(iconRegistry: MatIconRegistry, sanitizer: DomSanitizer, public mapService: MapService) {
+    iconRegistry.addSvgIconInNamespace("homeBar", "locate",sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/RealGISicon_locate.svg"));
+    iconRegistry.addSvgIcon("home",sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/RealGISicon_home.svg"));
+    iconRegistry.addSvgIconInNamespace("homeBar", "left",sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/RealGISicon_arrow_left.svg"));
+    iconRegistry.addSvgIconInNamespace("homeBar", "rigth",sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/RealGISicon_arrow_rigth.svg"));
+    iconRegistry.addSvgIconInNamespace("homeBar", "zoomin",sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/RealGISicon_add.svg"));
+    iconRegistry.addSvgIconInNamespace("homeBar", "zoomout",sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/RealGISicon_subtract.svg"));
+   }
+
+  ngOnInit(): void {
+    this.controlZoom = new Zoom({
+      view: this.mapService.getViewMap()
+    });
+    this.valorZoom = this.mapService.getViewMap().zoom;
+    this.location = new Locate({
+      view: this.mapService.getViewMap(),
+        graphic: new Graphic({
+          symbol: new PictureMarkerSymbol({
+          url: "./assets/img/SVG/RealGISicon_ubication_blue_cch.svg",
+          width: "40px",
+          height: "40px"
+        })
+        })
+    });
+    this.home = new Home({
+      view: this.mapService.getViewMap(),
+      viewpoint: this.mapService.getViewMap().viewpoint
+    });
+    document.getElementsByClassName("mat-slider-thumb")[0].setAttribute('style', 'background-image: url("assets/img/SVG/RealGISicon_scroll.svg");background-color: transparent;border: none;');
+  }
+
+  zoomIn(){
+    this.controlZoom.zoomIn();
+  }
+
+  zoomOut(){
+    this.controlZoom.zoomOut();
+  }
+
+  changeZoom(event){
+    this.mapService.getViewMap().zoom = event.value;
+  }
+
+  locate(){
+    this.location.locate();
+  }
+
+  goHome(){
+    this.home.go();
+  }
+
+  backExtent(){
+    console.log(this.mapService.getViewMap().extent);
+  }
+
+
+}

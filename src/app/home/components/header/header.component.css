@@ -1,0 +1,43 @@
+.logo {
+  width: 50%;
+  height: auto;
+  border: none;
+  vertical-align: middle;
+  /* background: #264b84; */
+}
+
+.version{
+  vertical-align: bottom;
+  font-size: x-small;
+  position: bottom;
+  color: rgb(250, 250, 250);
+}
+
+.first_spacer {
+  flex: 1 1 auto;
+}
+
+.actionsUser{
+  text-align-last: center;
+}
+
+.menuLogin{
+  text-align: center;
+}
+
+.widgetButton{
+  height: 40px;
+    width: 40px;
+    margin-right: 5px;
+}
+
+.widgetsButtons{
+  max-width: 500px;
+    display: flex;
+    justify-content: space-between;
+    overflow: auto;
+}
+
+.my-outlined-dialog{
+  padding: 0%;
+}

@@ -1,0 +1,160 @@
+import { Component, OnInit } from '@angular/core';
+import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { MapService } from "../../view/services/map.service";
+import { environment } from "../../../environments/environment";  
+
+@Component({
+  selector: 'app-search',
+  templateUrl: './search.component.html',
+  styleUrls: ['./search.component.css']
+})
+export class SearchComponent implements OnInit {
+  sqlForm = new FormGroup({
+    capa: new FormControl('', Validators.required),
+    atributo: new FormControl('', Validators.required),
+    condicion: new FormControl('', Validators.required),
+    valor: new FormControl('', Validators.required),
+  });
+  
+  catastralForm = new FormGroup({
+    codigo_ant: new FormControl(''),
+    codigo: new FormControl(''),
+    matricula: new FormControl('')
+  });
+
+  viewCatastral = environment.modules.searchCatastral;
+  layers: any;
+  layerControl = new FormControl('');
+  selectForm = 0;
+  progressBar = false;
+  noResults = false;
+  searchResults: any[]=[];
+  highlightItem: any;
+  validCatastral = false;
+
+  constructor(protected mapService: MapService) { }
+
+  ngOnInit(): void {
+    document.getElementById("DialogSearch").setAttribute("style", "transform: none;padding: 0px;height: auto;width: auto;position: absolute;left: 1%;top: 15%;");
+    this.layers = this.mapService.getViewMap().map.layers;
+  }
+
+  searchFeatures(){
+    this.searchResults = [];
+    this.progressBar = true;
+    let consulta = "";
+
+if (this.selectForm == 0) {
+  consulta = Object.keys(this.catastralForm.value)[0] + " = '" + Object.values(this.catastralForm.value)[0] + "'";
+
+  this.layers.forEach(group => {
+    group.layers.forEach(layer => {
+      if (layer.title.includes("Terreno")) {
+        layer.queryFeatures({
+          returnGeometry: true,
+          outFields: ["*"],
+          where: consulta,
+          start: 0,
+          num: 1000
+        }).then((response) => {
+          if (this.searchResults.length == 0) {
+            this.progressBar = false;
+          if (response.features.length != 0 ) {
+            this.searchResults = response.features;
+            this.noResults = false;
+          } else {
+            this.noResults = true;
+          }
+          }
+        })
+      }
+    });
+  });
+  
+}else{
+consulta = this.sqlForm.value.atributo.name + " " + this.sqlForm.value.condicion + " '" + this.sqlForm.value.valor + "'";
+this.sqlForm.value.capa.outFields = ["*"];
+this.sqlForm.value.capa.queryFeatures({
+  returnGeometry: true,
+  outFields: ["*"],
+  where: consulta,
+  start: 0,
+  num: 1000
+}).then((response) => {
+  this.progressBar = false;
+  if (response.features.length != 0) {
+    this.searchResults = response.features;
+    this.noResults = false;
+  } else {
+    this.noResults = true;
+  }
+});
+}
+  }
+
+  inputForm(event){
+    if(event.target.value != ""){
+      this.validCatastral = true;
+      Object.keys(this.catastralForm.controls).forEach(element => {
+        if(element != event.target.attributes[2].nodeValue){
+         this.catastralForm.controls[element].disable(); 
+        }
+      });
+    } else{
+      this.validCatastral = false;
+      Object.keys(this.catastralForm.controls).forEach(element => {
+         this.catastralForm.controls[element].enable(); 
+      });
+    } 
+  }
+
+  viewAttributesFeature(feature){
+    if (this.mapService.getViewMap().popup.visible) {
+      this.mapService.getViewMap().popup.visible = false;
+    }
+    this.mapService.getViewMap().popup.dockEnabled = true;
+    this.mapService.getViewMap().popup.spinnerEnabled = true;
+    this.mapService.getViewMap().popup.collapseEnabled = false;
+    this.mapService.getViewMap().popup.highlightEnabled = false;
+    this.mapService.getViewMap().popup.dockOptions = {
+      buttonEnabled: false,
+      position: 'bottom-center'
+    };
+    this.mapService.getViewMap().popup.open({
+      features: [feature]
+    });
+  }
+
+  zoomFeature(feature){
+    var featureLayerView;
+    this.mapService.getViewMap().goTo(feature);
+     if (this.mapService.getViewMap().popup.visible) {
+      this.mapService.getViewMap().popup.visible = false;
+    }
+    this.mapService.getViewMap().whenLayerView(feature.layer)
+    .then(function(layerView) {
+      featureLayerView = layerView;
+      if (this.highlightItem) {
+      this.highlightItem.remove();
+    }  
+    this.highlightItem = layerView.highlight(feature);
+    }.bind(this));
+  }
+
+  clear(){
+    this.searchResults = [];
+    this.progressBar = false;
+    this.validCatastral = false;
+    this.sqlForm.setValue({capa: "", atributo: "", condicion: "", valor: ""});
+    this.catastralForm.setValue({ codigo_ant: "", codigo: "", matricula: ""});
+    Object.keys(this.catastralForm.controls).forEach(element => {
+      this.catastralForm.controls[element].enable(); 
+   });
+    
+  }
+
+removeFeature(feature){
+this.searchResults = this.searchResults.filter(item => item !== feature)
+}
+
+}

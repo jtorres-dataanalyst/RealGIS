@@ -1,0 +1,12 @@
+.info{
+    display: flex;
+    color: white;
+}
+
+.details{
+    padding-left: 10px;
+}
+
+.coordenadas{
+    color: white;
+}

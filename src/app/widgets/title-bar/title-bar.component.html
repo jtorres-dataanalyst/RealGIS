@@ -1,0 +1,16 @@
+<div  cdkDrag cdkDragRootElement=".cdk-global-overlay-wrapper" cdkDragHandle cdkDragBoundary=".map" class="bar" style={{styleBar}}>
+<mat-icon style="padding-right: 10px; padding-left: 5px;">
+  <img
+    id="iconBarTitle"
+    height="25"
+    class="icon"
+    src={{icon}}
+  /></mat-icon>
+{{title}}
+<button mat-icon-button matTooltip="Cerrar" class="closeButton" (click)="closeDialog()">
+    <img
+    height="20"
+    class="icon"
+    src="assets/img/SVG/closeIcon.svg"
+  /></button>
+</div>

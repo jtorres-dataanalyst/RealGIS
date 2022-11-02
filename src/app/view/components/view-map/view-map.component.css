@@ -1,0 +1,57 @@
+@import 'https://js.arcgis.com/4.23/@arcgis/core/assets/esri/themes/light/main.css'; 
+
+.map{
+  height: 100%;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+.esri-view {
+  padding: 0;
+  margin: 0;
+  height: 100%;
+  width: 100%;
+}
+
+.measure{
+  width: 45px;
+  }
+
+  .buttonLine{
+    background: #e3322c;
+  }
+  .buttonPolygon{
+    background: #e3322c;
+  }
+  
+  .buttonClear{
+    background: #e3322c;
+  }
+
+  .colorRed{
+    color:red
+  }
+
+  .tools{
+    width: 40px;
+    }
+  
+    .buttonLayer{
+      background: #e3322c;
+      font-size: 22px;
+    text-align: center;
+    justify-content: center;
+    border-radius: 13px;
+    width: 35px;
+      height: 35px;
+    }
+  
+    .buttonFilter{
+      background: #e3322c;
+      font-size: 22px;
+    text-align: center;
+    justify-content: center;
+    border-radius: 13px;
+    width: 35px;
+      height: 35px;
+    }

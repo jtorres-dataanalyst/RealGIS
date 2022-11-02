@@ -1,0 +1,30 @@
+table {
+  width: 100%;
+}
+
+td.mat-cell {
+  padding-right: 15px;
+}
+
+th.mat-header-cell:first-of-type, td.mat-cell:first-of-type {
+  padding-left: 5px;
+}
+
+th.mat-header-cell:last-of-type, td.mat-cell:last-of-type {
+  padding-right: 5px;
+}
+
+.close-button {
+  float: right;
+  top: -24px;
+  right: -24px;
+}
+
+.spinner {
+  float: center;
+  right: -70px;
+}
+
+th.mat-header-cell {
+  text-align: center;
+}

@@ -1,0 +1,24 @@
+<mat-sidenav-container>
+  <mat-sidenav-content>
+    <main class="content">
+      <mat-sidenav-container class="main-container">
+        <mat-sidenav-content>
+          <app-view-map *ngIf="activatedViewMap"></app-view-map>
+          <app-view-panoramic *ngIf="activatedViewPanoramic"></app-view-panoramic>
+          <app-view *ngIf="activatedViewMixed"></app-view>
+        </mat-sidenav-content>
+      </mat-sidenav-container>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+
+<!--<div id="mouse-position"></div>-->
+
+
+
+
+
+
+
+
+

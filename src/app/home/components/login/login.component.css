@@ -1,0 +1,15 @@
+.login {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .icon {
+    width: 12%;
+    height: fit-content;
+    margin-right: 15px;
+  }
+
+  .title{
+    display: inline-flex;
+    justify-content: center;
+  }

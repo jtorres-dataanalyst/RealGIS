@@ -1,0 +1,27 @@
+/* You can add global styles to this file, and also import other style files */
+@import "@angular/material/prebuilt-themes/indigo-pink.css";
+
+body, html{
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+ /* zoom color, id borde */
+.ol-control button {
+   background: #264b84;;
+   border-radius: 3px;
+}
+
+.mat-toolbar.mat-primary{
+  background: #264b84!important;
+}
+
+.backdropLogin{
+  background: rgba(0, 0, 0, 0.8);
+    }
+
+
+
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

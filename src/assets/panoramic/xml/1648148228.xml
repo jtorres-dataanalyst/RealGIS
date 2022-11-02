@@ -1,0 +1,61 @@
+<krpano version="1.20.11" title="Virtual Tour">
+
+	
+	<scene name="scene_1648148228_0000" title="1648148228_0000" onstart="" thumburl="../1648148228_0000.tiles/thumb.jpg" lat="8.85070870" lng="-76.43117807" heading="231.9">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="-128.1" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648148228_0000.tiles/preview.jpg" />
+
+		<image prealign="0.71|-128.09|-3.02">
+			<cube url="%$server%panos/1648148228_0000.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648148228_0001" title="1648148228_0001" onstart="" thumburl="../1648148228_0001.tiles/thumb.jpg" lat="8.85069688" lng="-76.43119793" heading="231.2">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="-128.8" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648148228_0001.tiles/preview.jpg" />
+
+		<image prealign="1.31|-128.72|-3.31">
+			<cube url="%$server%panos/1648148228_0001.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648148228_0002" title="1648148228_0002" onstart="" thumburl="../1648148228_0002.tiles/thumb.jpg" lat="8.85068382" lng="-76.43122115" heading="236.3">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="-123.7" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648148228_0002.tiles/preview.jpg" />
+
+		<image prealign="1.44|-123.71|-1.34">
+			<cube url="%$server%panos/1648148228_0002.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648148228_0003" title="1648148228_0003" onstart="" thumburl="../1648148228_0003.tiles/thumb.jpg" lat="8.85067037" lng="-76.43124423" heading="245.8">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="-114.2" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648148228_0003.tiles/preview.jpg" />
+
+		<image prealign="0.49|-114.16|-0.42">
+			<cube url="%$server%panos/1648148228_0003.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+
+</krpano>

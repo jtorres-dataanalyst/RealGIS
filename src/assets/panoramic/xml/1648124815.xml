@@ -1,0 +1,2105 @@
+<krpano version="1.20.11" title="Virtual Tour">
+
+	
+	<scene name="scene_1648124815_0000" title="1648124815_0000" onstart="" thumburl="../1648124815_0000.tiles/thumb.jpg" lat="8.85325821" lng="-76.42647102" heading="84.0">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="84.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0000.tiles/preview.jpg" />
+
+		<image prealign="-1.01|84.02|-0.81">
+			<cube url="%$server%panos/1648124815_0000.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0001" title="1648124815_0001" onstart="" thumburl="../1648124815_0001.tiles/thumb.jpg" lat="8.85326775" lng="-76.42644442" heading="78.6">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="78.6" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0001.tiles/preview.jpg" />
+
+		<image prealign="-2.45|78.53|-0.97">
+			<cube url="%$server%panos/1648124815_0001.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0002" title="1648124815_0002" onstart="" thumburl="../1648124815_0002.tiles/thumb.jpg" lat="8.85327588" lng="-76.42641617" heading="79.5">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="79.5" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0002.tiles/preview.jpg" />
+
+		<image prealign="-1.64|79.46|-1.20">
+			<cube url="%$server%panos/1648124815_0002.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0003" title="1648124815_0003" onstart="" thumburl="../1648124815_0003.tiles/thumb.jpg" lat="8.85328295" lng="-76.42638814" heading="82.0">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="82.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0003.tiles/preview.jpg" />
+
+		<image prealign="-1.78|81.99|-0.93">
+			<cube url="%$server%panos/1648124815_0003.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0004" title="1648124815_0004" onstart="" thumburl="../1648124815_0004.tiles/thumb.jpg" lat="8.85329128" lng="-76.42636217" heading="83.1">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="83.1" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0004.tiles/preview.jpg" />
+
+		<image prealign="-1.84|83.07|-0.83">
+			<cube url="%$server%panos/1648124815_0004.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0005" title="1648124815_0005" onstart="" thumburl="../1648124815_0005.tiles/thumb.jpg" lat="8.85329666" lng="-76.42633806" heading="83.3">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="83.3" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0005.tiles/preview.jpg" />
+
+		<image prealign="-1.85|83.30|-0.65">
+			<cube url="%$server%panos/1648124815_0005.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0006" title="1648124815_0006" onstart="" thumburl="../1648124815_0006.tiles/thumb.jpg" lat="8.85330435" lng="-76.42630884" heading="83.8">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="83.8" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0006.tiles/preview.jpg" />
+
+		<image prealign="-1.82|83.84|-0.37">
+			<cube url="%$server%panos/1648124815_0006.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0007" title="1648124815_0007" onstart="" thumburl="../1648124815_0007.tiles/thumb.jpg" lat="8.85331053" lng="-76.42628428" heading="85.6">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="85.6" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0007.tiles/preview.jpg" />
+
+		<image prealign="-1.89|85.58|-0.44">
+			<cube url="%$server%panos/1648124815_0007.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0008" title="1648124815_0008" onstart="" thumburl="../1648124815_0008.tiles/thumb.jpg" lat="8.85331100" lng="-76.42625659" heading="91.1">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="91.1" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0008.tiles/preview.jpg" />
+
+		<image prealign="-1.88|91.07|-0.94">
+			<cube url="%$server%panos/1648124815_0008.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0009" title="1648124815_0009" onstart="" thumburl="../1648124815_0009.tiles/thumb.jpg" lat="8.85330915" lng="-76.42623098" heading="100.8">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="100.8" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0009.tiles/preview.jpg" />
+
+		<image prealign="-2.04|100.78|-1.46">
+			<cube url="%$server%panos/1648124815_0009.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0010" title="1648124815_0010" onstart="" thumburl="../1648124815_0010.tiles/thumb.jpg" lat="8.85329971" lng="-76.42620602" heading="116.7">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="116.7" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0010.tiles/preview.jpg" />
+
+		<image prealign="-2.02|116.65|-2.19">
+			<cube url="%$server%panos/1648124815_0010.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0011" title="1648124815_0011" onstart="" thumburl="../1648124815_0011.tiles/thumb.jpg" lat="8.85328085" lng="-76.42618402" heading="140.3">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="140.3" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0011.tiles/preview.jpg" />
+
+		<image prealign="-4.12|140.30|-0.22">
+			<cube url="%$server%panos/1648124815_0011.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0012" title="1648124815_0012" onstart="" thumburl="../1648124815_0012.tiles/thumb.jpg" lat="8.85325678" lng="-76.42617359" heading="160.5">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="160.5" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0012.tiles/preview.jpg" />
+
+		<image prealign="-1.76|160.47|-2.05">
+			<cube url="%$server%panos/1648124815_0012.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0013" title="1648124815_0013" onstart="" thumburl="../1648124815_0013.tiles/thumb.jpg" lat="8.85322877" lng="-76.42616871" heading="174.1">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="174.1" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0013.tiles/preview.jpg" />
+
+		<image prealign="-0.37|174.13|-1.30">
+			<cube url="%$server%panos/1648124815_0013.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0014" title="1648124815_0014" onstart="" thumburl="../1648124815_0014.tiles/thumb.jpg" lat="8.85320202" lng="-76.42616342" heading="175.9">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="175.9" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0014.tiles/preview.jpg" />
+
+		<image prealign="-0.87|175.83|-2.24">
+			<cube url="%$server%panos/1648124815_0014.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0015" title="1648124815_0015" onstart="" thumburl="../1648124815_0015.tiles/thumb.jpg" lat="8.85317596" lng="-76.42615966" heading="174.2">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="174.2" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0015.tiles/preview.jpg" />
+
+		<image prealign="-1.04|174.18|-2.75">
+			<cube url="%$server%panos/1648124815_0015.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0016" title="1648124815_0016" onstart="" thumburl="../1648124815_0016.tiles/thumb.jpg" lat="8.85314677" lng="-76.42615552" heading="171.9">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="171.9" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0016.tiles/preview.jpg" />
+
+		<image prealign="-1.17|171.83|-1.55">
+			<cube url="%$server%panos/1648124815_0016.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0017" title="1648124815_0017" onstart="" thumburl="../1648124815_0017.tiles/thumb.jpg" lat="8.85311854" lng="-76.42615176" heading="171.9">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="171.9" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0017.tiles/preview.jpg" />
+
+		<image prealign="-0.62|171.91|-0.83">
+			<cube url="%$server%panos/1648124815_0017.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0018" title="1648124815_0018" onstart="" thumburl="../1648124815_0018.tiles/thumb.jpg" lat="8.85308820" lng="-76.42615118" heading="172.4">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="172.5" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0018.tiles/preview.jpg" />
+
+		<image prealign="-1.42|172.45|-0.28">
+			<cube url="%$server%panos/1648124815_0018.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0019" title="1648124815_0019" onstart="" thumburl="../1648124815_0019.tiles/thumb.jpg" lat="8.85306211" lng="-76.42614834" heading="173.5">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="173.5" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0019.tiles/preview.jpg" />
+
+		<image prealign="-1.49|173.48|0.02">
+			<cube url="%$server%panos/1648124815_0019.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0020" title="1648124815_0020" onstart="" thumburl="../1648124815_0020.tiles/thumb.jpg" lat="8.85303284" lng="-76.42614825" heading="173.6">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="173.6" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0020.tiles/preview.jpg" />
+
+		<image prealign="0.54|173.61|-1.25">
+			<cube url="%$server%panos/1648124815_0020.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0021" title="1648124815_0021" onstart="" thumburl="../1648124815_0021.tiles/thumb.jpg" lat="8.85300532" lng="-76.42615506" heading="172.6">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="172.6" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0021.tiles/preview.jpg" />
+
+		<image prealign="-0.86|172.58|-2.28">
+			<cube url="%$server%panos/1648124815_0021.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0022" title="1648124815_0022" onstart="" thumburl="../1648124815_0022.tiles/thumb.jpg" lat="8.85297768" lng="-76.42616184" heading="171.9">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="171.9" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0022.tiles/preview.jpg" />
+
+		<image prealign="0.22|171.90|-2.91">
+			<cube url="%$server%panos/1648124815_0022.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0023" title="1648124815_0023" onstart="" thumburl="../1648124815_0023.tiles/thumb.jpg" lat="8.85295553" lng="-76.42616583" heading="170.6">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="170.6" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0023.tiles/preview.jpg" />
+
+		<image prealign="-0.07|170.63|-3.12">
+			<cube url="%$server%panos/1648124815_0023.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0024" title="1648124815_0024" onstart="" thumburl="../1648124815_0024.tiles/thumb.jpg" lat="8.85293054" lng="-76.42617739" heading="169.7">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="169.7" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0024.tiles/preview.jpg" />
+
+		<image prealign="0.65|169.74|-2.17">
+			<cube url="%$server%panos/1648124815_0024.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0025" title="1648124815_0025" onstart="" thumburl="../1648124815_0025.tiles/thumb.jpg" lat="8.85291121" lng="-76.42618086" heading="169.7">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="169.7" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0025.tiles/preview.jpg" />
+
+		<image prealign="2.16|169.66|0.06">
+			<cube url="%$server%panos/1648124815_0025.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0026" title="1648124815_0026" onstart="" thumburl="../1648124815_0026.tiles/thumb.jpg" lat="8.85288864" lng="-76.42617580" heading="169.4">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="169.4" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0026.tiles/preview.jpg" />
+
+		<image prealign="4.80|169.42|-0.66">
+			<cube url="%$server%panos/1648124815_0026.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0027" title="1648124815_0027" onstart="" thumburl="../1648124815_0027.tiles/thumb.jpg" lat="8.85286603" lng="-76.42616416" heading="167.8">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="167.8" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0027.tiles/preview.jpg" />
+
+		<image prealign="2.87|167.84|-0.81">
+			<cube url="%$server%panos/1648124815_0027.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0028" title="1648124815_0028" onstart="" thumburl="../1648124815_0028.tiles/thumb.jpg" lat="8.85284738" lng="-76.42614064" heading="136.0">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="136.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0028.tiles/preview.jpg" />
+
+		<image prealign="0.01|136.02|-0.74">
+			<cube url="%$server%panos/1648124815_0028.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0029" title="1648124815_0029" onstart="" thumburl="../1648124815_0029.tiles/thumb.jpg" lat="8.85284791" lng="-76.42610159" heading="101.7">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="101.7" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0029.tiles/preview.jpg" />
+
+		<image prealign="2.73|101.74|-1.11">
+			<cube url="%$server%panos/1648124815_0029.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0030" title="1648124815_0030" onstart="" thumburl="../1648124815_0030.tiles/thumb.jpg" lat="8.85285639" lng="-76.42605620" heading="83.8">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="83.8" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0030.tiles/preview.jpg" />
+
+		<image prealign="3.77|83.95|-1.96">
+			<cube url="%$server%panos/1648124815_0030.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0031" title="1648124815_0031" onstart="" thumburl="../1648124815_0031.tiles/thumb.jpg" lat="8.85286190" lng="-76.42602140" heading="80.1">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="80.1" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0031.tiles/preview.jpg" />
+
+		<image prealign="6.04|80.36|-2.33">
+			<cube url="%$server%panos/1648124815_0031.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0032" title="1648124815_0032" onstart="" thumburl="../1648124815_0032.tiles/thumb.jpg" lat="8.85287266" lng="-76.42599190" heading="80.3">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="80.3" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0032.tiles/preview.jpg" />
+
+		<image prealign="5.82|80.48|-1.82">
+			<cube url="%$server%panos/1648124815_0032.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0033" title="1648124815_0033" onstart="" thumburl="../1648124815_0033.tiles/thumb.jpg" lat="8.85288476" lng="-76.42596107" heading="80.7">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="80.7" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0033.tiles/preview.jpg" />
+
+		<image prealign="5.70|80.87|-2.04">
+			<cube url="%$server%panos/1648124815_0033.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0034" title="1648124815_0034" onstart="" thumburl="../1648124815_0034.tiles/thumb.jpg" lat="8.85288917" lng="-76.42593892" heading="80.5">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="80.6" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0034.tiles/preview.jpg" />
+
+		<image prealign="5.68|80.77|-2.20">
+			<cube url="%$server%panos/1648124815_0034.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0035" title="1648124815_0035" onstart="" thumburl="../1648124815_0035.tiles/thumb.jpg" lat="8.85289492" lng="-76.42590723" heading="80.3">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="80.3" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0035.tiles/preview.jpg" />
+
+		<image prealign="4.68|80.53|-2.25">
+			<cube url="%$server%panos/1648124815_0035.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0036" title="1648124815_0036" onstart="" thumburl="../1648124815_0036.tiles/thumb.jpg" lat="8.85290058" lng="-76.42588021" heading="80.5">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="80.5" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0036.tiles/preview.jpg" />
+
+		<image prealign="4.52|80.68|-2.51">
+			<cube url="%$server%panos/1648124815_0036.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0037" title="1648124815_0037" onstart="" thumburl="../1648124815_0037.tiles/thumb.jpg" lat="8.85290438" lng="-76.42584995" heading="80.7">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="80.7" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0037.tiles/preview.jpg" />
+
+		<image prealign="3.96|80.84|-2.71">
+			<cube url="%$server%panos/1648124815_0037.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0038" title="1648124815_0038" onstart="" thumburl="../1648124815_0038.tiles/thumb.jpg" lat="8.85290699" lng="-76.42582530" heading="80.8">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="80.8" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0038.tiles/preview.jpg" />
+
+		<image prealign="3.85|80.99|-2.76">
+			<cube url="%$server%panos/1648124815_0038.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0039" title="1648124815_0039" onstart="" thumburl="../1648124815_0039.tiles/thumb.jpg" lat="8.85291191" lng="-76.42579958" heading="80.9">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="80.9" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0039.tiles/preview.jpg" />
+
+		<image prealign="3.86|81.12|-2.69">
+			<cube url="%$server%panos/1648124815_0039.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0040" title="1648124815_0040" onstart="" thumburl="../1648124815_0040.tiles/thumb.jpg" lat="8.85291600" lng="-76.42577233" heading="81.0">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="81.1" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0040.tiles/preview.jpg" />
+
+		<image prealign="3.84|81.23|-2.59">
+			<cube url="%$server%panos/1648124815_0040.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0041" title="1648124815_0041" onstart="" thumburl="../1648124815_0041.tiles/thumb.jpg" lat="8.85291926" lng="-76.42574903" heading="81.1">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="81.1" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0041.tiles/preview.jpg" />
+
+		<image prealign="2.92|81.21|-2.73">
+			<cube url="%$server%panos/1648124815_0041.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0042" title="1648124815_0042" onstart="" thumburl="../1648124815_0042.tiles/thumb.jpg" lat="8.85292435" lng="-76.42571811" heading="80.5">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="80.6" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0042.tiles/preview.jpg" />
+
+		<image prealign="2.54|80.68|-2.76">
+			<cube url="%$server%panos/1648124815_0042.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0043" title="1648124815_0043" onstart="" thumburl="../1648124815_0043.tiles/thumb.jpg" lat="8.85292924" lng="-76.42569343" heading="79.7">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="79.7" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0043.tiles/preview.jpg" />
+
+		<image prealign="2.06|79.82|-2.81">
+			<cube url="%$server%panos/1648124815_0043.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0044" title="1648124815_0044" onstart="" thumburl="../1648124815_0044.tiles/thumb.jpg" lat="8.85293472" lng="-76.42566502" heading="79.2">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="79.2" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0044.tiles/preview.jpg" />
+
+		<image prealign="1.65|79.31|-2.54">
+			<cube url="%$server%panos/1648124815_0044.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0045" title="1648124815_0045" onstart="" thumburl="../1648124815_0045.tiles/thumb.jpg" lat="8.85294022" lng="-76.42564223" heading="80.1">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="80.1" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0045.tiles/preview.jpg" />
+
+		<image prealign="1.54|80.13|-2.46">
+			<cube url="%$server%panos/1648124815_0045.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0046" title="1648124815_0046" onstart="" thumburl="../1648124815_0046.tiles/thumb.jpg" lat="8.85294537" lng="-76.42561260" heading="81.7">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="81.7" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0046.tiles/preview.jpg" />
+
+		<image prealign="1.56|81.77|-2.12">
+			<cube url="%$server%panos/1648124815_0046.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0047" title="1648124815_0047" onstart="" thumburl="../1648124815_0047.tiles/thumb.jpg" lat="8.85294877" lng="-76.42558322" heading="83.3">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="83.3" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0047.tiles/preview.jpg" />
+
+		<image prealign="0.42|83.26|-1.90">
+			<cube url="%$server%panos/1648124815_0047.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0048" title="1648124815_0048" onstart="" thumburl="../1648124815_0048.tiles/thumb.jpg" lat="8.85295113" lng="-76.42555817" heading="84.0">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="84.1" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0048.tiles/preview.jpg" />
+
+		<image prealign="0.60|84.08|-2.01">
+			<cube url="%$server%panos/1648124815_0048.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0049" title="1648124815_0049" onstart="" thumburl="../1648124815_0049.tiles/thumb.jpg" lat="8.85295373" lng="-76.42552899" heading="84.4">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="84.4" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0049.tiles/preview.jpg" />
+
+		<image prealign="0.90|84.46|-2.05">
+			<cube url="%$server%panos/1648124815_0049.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0050" title="1648124815_0050" onstart="" thumburl="../1648124815_0050.tiles/thumb.jpg" lat="8.85295757" lng="-76.42549753" heading="84.2">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="84.2" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0050.tiles/preview.jpg" />
+
+		<image prealign="0.95|84.23|-2.46">
+			<cube url="%$server%panos/1648124815_0050.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0051" title="1648124815_0051" onstart="" thumburl="../1648124815_0051.tiles/thumb.jpg" lat="8.85296050" lng="-76.42547014" heading="83.5">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="83.5" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0051.tiles/preview.jpg" />
+
+		<image prealign="1.07|83.60|-2.85">
+			<cube url="%$server%panos/1648124815_0051.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0052" title="1648124815_0052" onstart="" thumburl="../1648124815_0052.tiles/thumb.jpg" lat="8.85296362" lng="-76.42544296" heading="82.6">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="82.6" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0052.tiles/preview.jpg" />
+
+		<image prealign="0.31|82.65|-2.47">
+			<cube url="%$server%panos/1648124815_0052.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0053" title="1648124815_0053" onstart="" thumburl="../1648124815_0053.tiles/thumb.jpg" lat="8.85296726" lng="-76.42541553" heading="81.8">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="81.9" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0053.tiles/preview.jpg" />
+
+		<image prealign="0.47|81.88|-2.41">
+			<cube url="%$server%panos/1648124815_0053.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0054" title="1648124815_0054" onstart="" thumburl="../1648124815_0054.tiles/thumb.jpg" lat="8.85297168" lng="-76.42538714" heading="80.9">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="80.9" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0054.tiles/preview.jpg" />
+
+		<image prealign="-0.00|80.94|-2.89">
+			<cube url="%$server%panos/1648124815_0054.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0055" title="1648124815_0055" onstart="" thumburl="../1648124815_0055.tiles/thumb.jpg" lat="8.85297713" lng="-76.42535906" heading="80.3">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="80.3" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0055.tiles/preview.jpg" />
+
+		<image prealign="-0.40|80.28|-2.50">
+			<cube url="%$server%panos/1648124815_0055.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0056" title="1648124815_0056" onstart="" thumburl="../1648124815_0056.tiles/thumb.jpg" lat="8.85298158" lng="-76.42533728" heading="79.9">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="79.9" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0056.tiles/preview.jpg" />
+
+		<image prealign="-0.36|79.94|-2.09">
+			<cube url="%$server%panos/1648124815_0056.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0057" title="1648124815_0057" onstart="" thumburl="../1648124815_0057.tiles/thumb.jpg" lat="8.85298712" lng="-76.42530927" heading="80.1">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="80.1" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0057.tiles/preview.jpg" />
+
+		<image prealign="-0.08|80.13|-1.82">
+			<cube url="%$server%panos/1648124815_0057.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0058" title="1648124815_0058" onstart="" thumburl="../1648124815_0058.tiles/thumb.jpg" lat="8.85299146" lng="-76.42528283" heading="80.8">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="80.8" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0058.tiles/preview.jpg" />
+
+		<image prealign="-0.14|80.83|-1.94">
+			<cube url="%$server%panos/1648124815_0058.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0059" title="1648124815_0059" onstart="" thumburl="../1648124815_0059.tiles/thumb.jpg" lat="8.85299493" lng="-76.42525453" heading="81.5">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="81.5" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0059.tiles/preview.jpg" />
+
+		<image prealign="0.48|81.51|-2.05">
+			<cube url="%$server%panos/1648124815_0059.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0060" title="1648124815_0060" onstart="" thumburl="../1648124815_0060.tiles/thumb.jpg" lat="8.85299897" lng="-76.42522959" heading="81.7">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="81.7" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0060.tiles/preview.jpg" />
+
+		<image prealign="0.17|81.73|-1.97">
+			<cube url="%$server%panos/1648124815_0060.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0061" title="1648124815_0061" onstart="" thumburl="../1648124815_0061.tiles/thumb.jpg" lat="8.85300387" lng="-76.42520029" heading="81.8">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="81.8" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0061.tiles/preview.jpg" />
+
+		<image prealign="0.29|81.85|-2.17">
+			<cube url="%$server%panos/1648124815_0061.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0062" title="1648124815_0062" onstart="" thumburl="../1648124815_0062.tiles/thumb.jpg" lat="8.85301045" lng="-76.42517420" heading="80.2">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="80.2" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0062.tiles/preview.jpg" />
+
+		<image prealign="0.09|80.23|-2.23">
+			<cube url="%$server%panos/1648124815_0062.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0063" title="1648124815_0063" onstart="" thumburl="../1648124815_0063.tiles/thumb.jpg" lat="8.85301803" lng="-76.42514757" heading="78.8">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="78.8" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0063.tiles/preview.jpg" />
+
+		<image prealign="-0.43|78.81|-1.99">
+			<cube url="%$server%panos/1648124815_0063.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0064" title="1648124815_0064" onstart="" thumburl="../1648124815_0064.tiles/thumb.jpg" lat="8.85302180" lng="-76.42511742" heading="88.0">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="88.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0064.tiles/preview.jpg" />
+
+		<image prealign="-0.35|87.97|-1.68">
+			<cube url="%$server%panos/1648124815_0064.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0065" title="1648124815_0065" onstart="" thumburl="../1648124815_0065.tiles/thumb.jpg" lat="8.85301045" lng="-76.42509139" heading="110.1">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="110.1" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0065.tiles/preview.jpg" />
+
+		<image prealign="0.98|110.14|-1.55">
+			<cube url="%$server%panos/1648124815_0065.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0066" title="1648124815_0066" onstart="" thumburl="../1648124815_0066.tiles/thumb.jpg" lat="8.85299106" lng="-76.42507039" heading="132.5">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="132.5" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0066.tiles/preview.jpg" />
+
+		<image prealign="2.40|132.54|-1.23">
+			<cube url="%$server%panos/1648124815_0066.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0067" title="1648124815_0067" onstart="" thumburl="../1648124815_0067.tiles/thumb.jpg" lat="8.85296778" lng="-76.42505271" heading="143.5">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="143.5" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0067.tiles/preview.jpg" />
+
+		<image prealign="1.39|143.50|-1.21">
+			<cube url="%$server%panos/1648124815_0067.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0068" title="1648124815_0068" onstart="" thumburl="../1648124815_0068.tiles/thumb.jpg" lat="8.85294553" lng="-76.42503479" heading="143.8">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="143.8" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0068.tiles/preview.jpg" />
+
+		<image prealign="-0.23|143.78|-1.64">
+			<cube url="%$server%panos/1648124815_0068.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0069" title="1648124815_0069" onstart="" thumburl="../1648124815_0069.tiles/thumb.jpg" lat="8.85292938" lng="-76.42501477" heading="143.0">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="143.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0069.tiles/preview.jpg" />
+
+		<image prealign="-0.70|143.01|-2.39">
+			<cube url="%$server%panos/1648124815_0069.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0070" title="1648124815_0070" onstart="" thumburl="../1648124815_0070.tiles/thumb.jpg" lat="8.85290416" lng="-76.42499846" heading="141.4">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="141.4" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0070.tiles/preview.jpg" />
+
+		<image prealign="-0.11|141.41|-1.91">
+			<cube url="%$server%panos/1648124815_0070.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0071" title="1648124815_0071" onstart="" thumburl="../1648124815_0071.tiles/thumb.jpg" lat="8.85288411" lng="-76.42498271" heading="140.2">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="140.2" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0071.tiles/preview.jpg" />
+
+		<image prealign="1.09|140.19|-0.18">
+			<cube url="%$server%panos/1648124815_0071.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0072" title="1648124815_0072" onstart="" thumburl="../1648124815_0072.tiles/thumb.jpg" lat="8.85286077" lng="-76.42496231" heading="138.8">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="138.8" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0072.tiles/preview.jpg" />
+
+		<image prealign="0.73|138.81|-0.31">
+			<cube url="%$server%panos/1648124815_0072.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0073" title="1648124815_0073" onstart="" thumburl="../1648124815_0073.tiles/thumb.jpg" lat="8.85284033" lng="-76.42494331" heading="137.1">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="137.1" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0073.tiles/preview.jpg" />
+
+		<image prealign="0.15|137.12|-1.43">
+			<cube url="%$server%panos/1648124815_0073.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0074" title="1648124815_0074" onstart="" thumburl="../1648124815_0074.tiles/thumb.jpg" lat="8.85281988" lng="-76.42492433" heading="136.4">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="136.4" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0074.tiles/preview.jpg" />
+
+		<image prealign="-0.38|136.41|-1.69">
+			<cube url="%$server%panos/1648124815_0074.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0075" title="1648124815_0075" onstart="" thumburl="../1648124815_0075.tiles/thumb.jpg" lat="8.85279892" lng="-76.42490573" heading="135.2">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="135.2" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0075.tiles/preview.jpg" />
+
+		<image prealign="-0.18|135.19|-2.49">
+			<cube url="%$server%panos/1648124815_0075.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0076" title="1648124815_0076" onstart="" thumburl="../1648124815_0076.tiles/thumb.jpg" lat="8.85278083" lng="-76.42488558" heading="134.1">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="134.1" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0076.tiles/preview.jpg" />
+
+		<image prealign="2.57|134.24|-3.09">
+			<cube url="%$server%panos/1648124815_0076.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0077" title="1648124815_0077" onstart="" thumburl="../1648124815_0077.tiles/thumb.jpg" lat="8.85276059" lng="-76.42486431" heading="132.4">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="132.4" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0077.tiles/preview.jpg" />
+
+		<image prealign="0.58|132.43|-2.51">
+			<cube url="%$server%panos/1648124815_0077.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0078" title="1648124815_0078" onstart="" thumburl="../1648124815_0078.tiles/thumb.jpg" lat="8.85274449" lng="-76.42483985" heading="130.5">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="130.5" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0078.tiles/preview.jpg" />
+
+		<image prealign="0.64|130.52|-2.41">
+			<cube url="%$server%panos/1648124815_0078.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0079" title="1648124815_0079" onstart="" thumburl="../1648124815_0079.tiles/thumb.jpg" lat="8.85272856" lng="-76.42482082" heading="127.9">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="127.9" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0079.tiles/preview.jpg" />
+
+		<image prealign="0.46|127.91|-2.34">
+			<cube url="%$server%panos/1648124815_0079.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0080" title="1648124815_0080" onstart="" thumburl="../1648124815_0080.tiles/thumb.jpg" lat="8.85270971" lng="-76.42480071" heading="125.9">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="125.9" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0080.tiles/preview.jpg" />
+
+		<image prealign="0.61|125.90|-1.33">
+			<cube url="%$server%panos/1648124815_0080.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0081" title="1648124815_0081" onstart="" thumburl="../1648124815_0081.tiles/thumb.jpg" lat="8.85269229" lng="-76.42478089" heading="125.1">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="125.1" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0081.tiles/preview.jpg" />
+
+		<image prealign="0.13|125.08|-0.88">
+			<cube url="%$server%panos/1648124815_0081.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0082" title="1648124815_0082" onstart="" thumburl="../1648124815_0082.tiles/thumb.jpg" lat="8.85267892" lng="-76.42475412" heading="126.9">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="126.9" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0082.tiles/preview.jpg" />
+
+		<image prealign="-1.95|126.89|-1.57">
+			<cube url="%$server%panos/1648124815_0082.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0083" title="1648124815_0083" onstart="" thumburl="../1648124815_0083.tiles/thumb.jpg" lat="8.85265985" lng="-76.42473119" heading="135.1">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="135.1" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0083.tiles/preview.jpg" />
+
+		<image prealign="-0.96|135.03|-1.25">
+			<cube url="%$server%panos/1648124815_0083.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0084" title="1648124815_0084" onstart="" thumburl="../1648124815_0084.tiles/thumb.jpg" lat="8.85264130" lng="-76.42471860" heading="143.5">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="143.6" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0084.tiles/preview.jpg" />
+
+		<image prealign="-3.74|143.35|-3.00">
+			<cube url="%$server%panos/1648124815_0084.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0085" title="1648124815_0085" onstart="" thumburl="../1648124815_0085.tiles/thumb.jpg" lat="8.85261964" lng="-76.42469810" heading="151.7">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="151.7" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0085.tiles/preview.jpg" />
+
+		<image prealign="-6.52|151.49|-1.85">
+			<cube url="%$server%panos/1648124815_0085.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0086" title="1648124815_0086" onstart="" thumburl="../1648124815_0086.tiles/thumb.jpg" lat="8.85259836" lng="-76.42468660" heading="161.8">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="161.8" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0086.tiles/preview.jpg" />
+
+		<image prealign="-4.92|161.72|-0.76">
+			<cube url="%$server%panos/1648124815_0086.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0087" title="1648124815_0087" onstart="" thumburl="../1648124815_0087.tiles/thumb.jpg" lat="8.85257132" lng="-76.42468222" heading="184.4">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="184.4" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0087.tiles/preview.jpg" />
+
+		<image prealign="-3.06|184.38|-0.69">
+			<cube url="%$server%panos/1648124815_0087.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0088" title="1648124815_0088" onstart="" thumburl="../1648124815_0088.tiles/thumb.jpg" lat="8.85254529" lng="-76.42469666" heading="212.1">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="212.1" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0088.tiles/preview.jpg" />
+
+		<image prealign="-1.80|212.07|-0.84">
+			<cube url="%$server%panos/1648124815_0088.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0089" title="1648124815_0089" onstart="" thumburl="../1648124815_0089.tiles/thumb.jpg" lat="8.85252742" lng="-76.42471914" heading="231.8">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="231.8" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0089.tiles/preview.jpg" />
+
+		<image prealign="-1.24|231.75|-0.89">
+			<cube url="%$server%panos/1648124815_0089.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0090" title="1648124815_0090" onstart="" thumburl="../1648124815_0090.tiles/thumb.jpg" lat="8.85251365" lng="-76.42474544" heading="245.1">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="245.1" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0090.tiles/preview.jpg" />
+
+		<image prealign="-1.41|245.07|-1.27">
+			<cube url="%$server%panos/1648124815_0090.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0091" title="1648124815_0091" onstart="" thumburl="../1648124815_0091.tiles/thumb.jpg" lat="8.85250565" lng="-76.42476667" heading="248.8">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="248.8" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0091.tiles/preview.jpg" />
+
+		<image prealign="-1.37|248.77|-1.34">
+			<cube url="%$server%panos/1648124815_0091.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0092" title="1648124815_0092" onstart="" thumburl="../1648124815_0092.tiles/thumb.jpg" lat="8.85249663" lng="-76.42479282" heading="250.8">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="250.8" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0092.tiles/preview.jpg" />
+
+		<image prealign="-1.50|250.79|-1.51">
+			<cube url="%$server%panos/1648124815_0092.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0093" title="1648124815_0093" onstart="" thumburl="../1648124815_0093.tiles/thumb.jpg" lat="8.85248904" lng="-76.42481661" heading="252.1">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="252.1" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0093.tiles/preview.jpg" />
+
+		<image prealign="-1.27|252.03|-1.69">
+			<cube url="%$server%panos/1648124815_0093.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0094" title="1648124815_0094" onstart="" thumburl="../1648124815_0094.tiles/thumb.jpg" lat="8.85248152" lng="-76.42484182" heading="252.8">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="252.8" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0094.tiles/preview.jpg" />
+
+		<image prealign="-1.41|252.71|-1.78">
+			<cube url="%$server%panos/1648124815_0094.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0095" title="1648124815_0095" onstart="" thumburl="../1648124815_0095.tiles/thumb.jpg" lat="8.85247394" lng="-76.42486748" heading="252.8">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="252.8" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0095.tiles/preview.jpg" />
+
+		<image prealign="-1.43|252.78|-1.92">
+			<cube url="%$server%panos/1648124815_0095.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0096" title="1648124815_0096" onstart="" thumburl="../1648124815_0096.tiles/thumb.jpg" lat="8.85246676" lng="-76.42488999" heading="252.6">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="252.6" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0096.tiles/preview.jpg" />
+
+		<image prealign="-1.53|252.58|-2.16">
+			<cube url="%$server%panos/1648124815_0096.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0097" title="1648124815_0097" onstart="" thumburl="../1648124815_0097.tiles/thumb.jpg" lat="8.85245799" lng="-76.42491755" heading="252.5">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="252.5" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0097.tiles/preview.jpg" />
+
+		<image prealign="-1.48|252.48|-2.22">
+			<cube url="%$server%panos/1648124815_0097.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0098" title="1648124815_0098" onstart="" thumburl="../1648124815_0098.tiles/thumb.jpg" lat="8.85245113" lng="-76.42494089" heading="252.5">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="252.5" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0098.tiles/preview.jpg" />
+
+		<image prealign="-1.62|252.42|-2.39">
+			<cube url="%$server%panos/1648124815_0098.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0099" title="1648124815_0099" onstart="" thumburl="../1648124815_0099.tiles/thumb.jpg" lat="8.85244334" lng="-76.42496864" heading="252.8">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="252.8" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0099.tiles/preview.jpg" />
+
+		<image prealign="-1.82|252.73|-2.47">
+			<cube url="%$server%panos/1648124815_0099.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0100" title="1648124815_0100" onstart="" thumburl="../1648124815_0100.tiles/thumb.jpg" lat="8.85243776" lng="-76.42499150" heading="252.9">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="252.9" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0100.tiles/preview.jpg" />
+
+		<image prealign="-2.08|252.84|-2.61">
+			<cube url="%$server%panos/1648124815_0100.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0101" title="1648124815_0101" onstart="" thumburl="../1648124815_0101.tiles/thumb.jpg" lat="8.85243053" lng="-76.42501874" heading="252.8">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="252.8" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0101.tiles/preview.jpg" />
+
+		<image prealign="-2.20|252.70|-2.78">
+			<cube url="%$server%panos/1648124815_0101.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0102" title="1648124815_0102" onstart="" thumburl="../1648124815_0102.tiles/thumb.jpg" lat="8.85242339" lng="-76.42504193" heading="252.6">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="252.6" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0102.tiles/preview.jpg" />
+
+		<image prealign="-1.94|252.54|-2.96">
+			<cube url="%$server%panos/1648124815_0102.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0103" title="1648124815_0103" onstart="" thumburl="../1648124815_0103.tiles/thumb.jpg" lat="8.85241560" lng="-76.42506939" heading="252.6">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="252.6" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0103.tiles/preview.jpg" />
+
+		<image prealign="-1.97|252.47|-2.94">
+			<cube url="%$server%panos/1648124815_0103.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0104" title="1648124815_0104" onstart="" thumburl="../1648124815_0104.tiles/thumb.jpg" lat="8.85240797" lng="-76.42509601" heading="252.6">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="252.6" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0104.tiles/preview.jpg" />
+
+		<image prealign="-2.16|252.50|-2.57">
+			<cube url="%$server%panos/1648124815_0104.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0105" title="1648124815_0105" onstart="" thumburl="../1648124815_0105.tiles/thumb.jpg" lat="8.85240029" lng="-76.42512223" heading="252.7">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="252.7" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0105.tiles/preview.jpg" />
+
+		<image prealign="-1.97|252.64|-2.43">
+			<cube url="%$server%panos/1648124815_0105.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0106" title="1648124815_0106" onstart="" thumburl="../1648124815_0106.tiles/thumb.jpg" lat="8.85239226" lng="-76.42514871" heading="252.9">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="252.9" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0106.tiles/preview.jpg" />
+
+		<image prealign="-1.74|252.87|-2.60">
+			<cube url="%$server%panos/1648124815_0106.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0107" title="1648124815_0107" onstart="" thumburl="../1648124815_0107.tiles/thumb.jpg" lat="8.85238390" lng="-76.42517450" heading="253.3">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="253.3" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0107.tiles/preview.jpg" />
+
+		<image prealign="-1.66|253.20|-2.66">
+			<cube url="%$server%panos/1648124815_0107.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0108" title="1648124815_0108" onstart="" thumburl="../1648124815_0108.tiles/thumb.jpg" lat="8.85237711" lng="-76.42519913" heading="253.6">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="253.6" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0108.tiles/preview.jpg" />
+
+		<image prealign="-1.78|253.56|-2.58">
+			<cube url="%$server%panos/1648124815_0108.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0109" title="1648124815_0109" onstart="" thumburl="../1648124815_0109.tiles/thumb.jpg" lat="8.85237076" lng="-76.42522312" heading="254.2">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="254.2" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0109.tiles/preview.jpg" />
+
+		<image prealign="-1.34|254.14|-2.37">
+			<cube url="%$server%panos/1648124815_0109.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0110" title="1648124815_0110" onstart="" thumburl="../1648124815_0110.tiles/thumb.jpg" lat="8.85236480" lng="-76.42524689" heading="255.1">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="255.1" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0110.tiles/preview.jpg" />
+
+		<image prealign="-1.44|255.06|-2.53">
+			<cube url="%$server%panos/1648124815_0110.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0111" title="1648124815_0111" onstart="" thumburl="../1648124815_0111.tiles/thumb.jpg" lat="8.85235798" lng="-76.42527540" heading="256.1">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="256.1" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0111.tiles/preview.jpg" />
+
+		<image prealign="-1.46|256.00|-2.94">
+			<cube url="%$server%panos/1648124815_0111.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0112" title="1648124815_0112" onstart="" thumburl="../1648124815_0112.tiles/thumb.jpg" lat="8.85235210" lng="-76.42530109" heading="256.6">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="256.6" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0112.tiles/preview.jpg" />
+
+		<image prealign="-1.45|256.49|-3.04">
+			<cube url="%$server%panos/1648124815_0112.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0113" title="1648124815_0113" onstart="" thumburl="../1648124815_0113.tiles/thumb.jpg" lat="8.85234582" lng="-76.42532821" heading="256.9">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="256.9" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0113.tiles/preview.jpg" />
+
+		<image prealign="-1.53|256.78|-3.07">
+			<cube url="%$server%panos/1648124815_0113.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0114" title="1648124815_0114" onstart="" thumburl="../1648124815_0114.tiles/thumb.jpg" lat="8.85233893" lng="-76.42535667" heading="256.8">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="256.8" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0114.tiles/preview.jpg" />
+
+		<image prealign="-1.39|256.74|-3.20">
+			<cube url="%$server%panos/1648124815_0114.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0115" title="1648124815_0115" onstart="" thumburl="../1648124815_0115.tiles/thumb.jpg" lat="8.85233110" lng="-76.42538158" heading="256.7">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="256.7" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0115.tiles/preview.jpg" />
+
+		<image prealign="-1.46|256.63|-3.14">
+			<cube url="%$server%panos/1648124815_0115.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0116" title="1648124815_0116" onstart="" thumburl="../1648124815_0116.tiles/thumb.jpg" lat="8.85232415" lng="-76.42541079" heading="256.4">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="256.5" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0116.tiles/preview.jpg" />
+
+		<image prealign="-1.40|256.39|-2.99">
+			<cube url="%$server%panos/1648124815_0116.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0117" title="1648124815_0117" onstart="" thumburl="../1648124815_0117.tiles/thumb.jpg" lat="8.85231807" lng="-76.42543597" heading="256.1">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="256.1" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0117.tiles/preview.jpg" />
+
+		<image prealign="-1.56|256.00|-2.99">
+			<cube url="%$server%panos/1648124815_0117.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0118" title="1648124815_0118" onstart="" thumburl="../1648124815_0118.tiles/thumb.jpg" lat="8.85231055" lng="-76.42546570" heading="255.5">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="255.5" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0118.tiles/preview.jpg" />
+
+		<image prealign="-1.57|255.41|-2.97">
+			<cube url="%$server%panos/1648124815_0118.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0119" title="1648124815_0119" onstart="" thumburl="../1648124815_0119.tiles/thumb.jpg" lat="8.85230376" lng="-76.42549021" heading="255.0">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="255.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0119.tiles/preview.jpg" />
+
+		<image prealign="-1.53|254.96|-2.96">
+			<cube url="%$server%panos/1648124815_0119.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0120" title="1648124815_0120" onstart="" thumburl="../1648124815_0120.tiles/thumb.jpg" lat="8.85229788" lng="-76.42551491" heading="254.7">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="254.7" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0120.tiles/preview.jpg" />
+
+		<image prealign="-1.58|254.61|-3.01">
+			<cube url="%$server%panos/1648124815_0120.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0121" title="1648124815_0121" onstart="" thumburl="../1648124815_0121.tiles/thumb.jpg" lat="8.85228910" lng="-76.42554460" heading="254.4">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="254.4" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0121.tiles/preview.jpg" />
+
+		<image prealign="-1.40|254.33|-2.79">
+			<cube url="%$server%panos/1648124815_0121.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0122" title="1648124815_0122" onstart="" thumburl="../1648124815_0122.tiles/thumb.jpg" lat="8.85228235" lng="-76.42556870" heading="254.0">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="254.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0122.tiles/preview.jpg" />
+
+		<image prealign="-1.92|253.94|-2.51">
+			<cube url="%$server%panos/1648124815_0122.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0123" title="1648124815_0123" onstart="" thumburl="../1648124815_0123.tiles/thumb.jpg" lat="8.85227531" lng="-76.42559321" heading="253.8">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="253.9" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0123.tiles/preview.jpg" />
+
+		<image prealign="-1.35|253.79|-2.56">
+			<cube url="%$server%panos/1648124815_0123.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0124" title="1648124815_0124" onstart="" thumburl="../1648124815_0124.tiles/thumb.jpg" lat="8.85226765" lng="-76.42562189" heading="254.0">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="254.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0124.tiles/preview.jpg" />
+
+		<image prealign="-1.68|253.96|-2.34">
+			<cube url="%$server%panos/1648124815_0124.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0125" title="1648124815_0125" onstart="" thumburl="../1648124815_0125.tiles/thumb.jpg" lat="8.85226090" lng="-76.42564590" heading="254.3">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="254.3" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0125.tiles/preview.jpg" />
+
+		<image prealign="-1.36|254.29|-2.23">
+			<cube url="%$server%panos/1648124815_0125.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0126" title="1648124815_0126" onstart="" thumburl="../1648124815_0126.tiles/thumb.jpg" lat="8.85225292" lng="-76.42567543" heading="254.7">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="254.7" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0126.tiles/preview.jpg" />
+
+		<image prealign="-1.33|254.63|-2.48">
+			<cube url="%$server%panos/1648124815_0126.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0127" title="1648124815_0127" onstart="" thumburl="../1648124815_0127.tiles/thumb.jpg" lat="8.85224619" lng="-76.42570040" heading="254.8">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="254.8" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0127.tiles/preview.jpg" />
+
+		<image prealign="-1.76|254.74|-2.50">
+			<cube url="%$server%panos/1648124815_0127.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0128" title="1648124815_0128" onstart="" thumburl="../1648124815_0128.tiles/thumb.jpg" lat="8.85223965" lng="-76.42572560" heading="255.0">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="255.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0128.tiles/preview.jpg" />
+
+		<image prealign="-1.78|254.90|-2.29">
+			<cube url="%$server%panos/1648124815_0128.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0129" title="1648124815_0129" onstart="" thumburl="../1648124815_0129.tiles/thumb.jpg" lat="8.85223350" lng="-76.42575100" heading="254.9">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="254.9" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0129.tiles/preview.jpg" />
+
+		<image prealign="-2.04|254.79|-2.40">
+			<cube url="%$server%panos/1648124815_0129.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0130" title="1648124815_0130" onstart="" thumburl="../1648124815_0130.tiles/thumb.jpg" lat="8.85222795" lng="-76.42577629" heading="254.6">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="254.6" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0130.tiles/preview.jpg" />
+
+		<image prealign="-2.01|254.54|-2.71">
+			<cube url="%$server%panos/1648124815_0130.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0131" title="1648124815_0131" onstart="" thumburl="../1648124815_0131.tiles/thumb.jpg" lat="8.85221998" lng="-76.42580885" heading="254.4">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="254.4" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0131.tiles/preview.jpg" />
+
+		<image prealign="-2.12|254.34|-2.65">
+			<cube url="%$server%panos/1648124815_0131.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0132" title="1648124815_0132" onstart="" thumburl="../1648124815_0132.tiles/thumb.jpg" lat="8.85221342" lng="-76.42583257" heading="254.6">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="254.6" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0132.tiles/preview.jpg" />
+
+		<image prealign="-2.43|254.47|-2.50">
+			<cube url="%$server%panos/1648124815_0132.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0133" title="1648124815_0133" onstart="" thumburl="../1648124815_0133.tiles/thumb.jpg" lat="8.85220681" lng="-76.42585714" heading="254.7">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="254.7" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0133.tiles/preview.jpg" />
+
+		<image prealign="-3.07|254.60|-2.43">
+			<cube url="%$server%panos/1648124815_0133.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0134" title="1648124815_0134" onstart="" thumburl="../1648124815_0134.tiles/thumb.jpg" lat="8.85219875" lng="-76.42588828" heading="254.9">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="254.9" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0134.tiles/preview.jpg" />
+
+		<image prealign="-3.01|254.79|-2.18">
+			<cube url="%$server%panos/1648124815_0134.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0135" title="1648124815_0135" onstart="" thumburl="../1648124815_0135.tiles/thumb.jpg" lat="8.85219272" lng="-76.42591341" heading="255.3">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="255.3" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0135.tiles/preview.jpg" />
+
+		<image prealign="-3.34|255.21|-1.76">
+			<cube url="%$server%panos/1648124815_0135.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0136" title="1648124815_0136" onstart="" thumburl="../1648124815_0136.tiles/thumb.jpg" lat="8.85218608" lng="-76.42593880" heading="255.7">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="255.7" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0136.tiles/preview.jpg" />
+
+		<image prealign="-4.20|255.54|-1.73">
+			<cube url="%$server%panos/1648124815_0136.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0137" title="1648124815_0137" onstart="" thumburl="../1648124815_0137.tiles/thumb.jpg" lat="8.85217786" lng="-76.42596333" heading="255.7">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="255.7" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0137.tiles/preview.jpg" />
+
+		<image prealign="-5.51|255.51|-1.82">
+			<cube url="%$server%panos/1648124815_0137.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0138" title="1648124815_0138" onstart="" thumburl="../1648124815_0138.tiles/thumb.jpg" lat="8.85217092" lng="-76.42599406" heading="255.5">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="255.5" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0138.tiles/preview.jpg" />
+
+		<image prealign="-6.70|255.23|-1.99">
+			<cube url="%$server%panos/1648124815_0138.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0139" title="1648124815_0139" onstart="" thumburl="../1648124815_0139.tiles/thumb.jpg" lat="8.85216455" lng="-76.42601774" heading="255.1">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="255.1" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0139.tiles/preview.jpg" />
+
+		<image prealign="-7.57|254.85|-2.15">
+			<cube url="%$server%panos/1648124815_0139.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0140" title="1648124815_0140" onstart="" thumburl="../1648124815_0140.tiles/thumb.jpg" lat="8.85215744" lng="-76.42604060" heading="254.4">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="254.4" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0140.tiles/preview.jpg" />
+
+		<image prealign="-8.80|254.01|-2.54">
+			<cube url="%$server%panos/1648124815_0140.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0141" title="1648124815_0141" onstart="" thumburl="../1648124815_0141.tiles/thumb.jpg" lat="8.85215002" lng="-76.42606779" heading="252.2">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="252.2" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0141.tiles/preview.jpg" />
+
+		<image prealign="-10.33|251.98|-1.27">
+			<cube url="%$server%panos/1648124815_0141.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0142" title="1648124815_0142" onstart="" thumburl="../1648124815_0142.tiles/thumb.jpg" lat="8.85214150" lng="-76.42609399" heading="252.3">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="252.3" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0142.tiles/preview.jpg" />
+
+		<image prealign="-10.74|252.03|-1.24">
+			<cube url="%$server%panos/1648124815_0142.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0143" title="1648124815_0143" onstart="" thumburl="../1648124815_0143.tiles/thumb.jpg" lat="8.85213562" lng="-76.42611777" heading="253.7">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="253.7" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0143.tiles/preview.jpg" />
+
+		<image prealign="-10.52|253.57|-0.92">
+			<cube url="%$server%panos/1648124815_0143.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0144" title="1648124815_0144" onstart="" thumburl="../1648124815_0144.tiles/thumb.jpg" lat="8.85213219" lng="-76.42614384" heading="258.0">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="258.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0144.tiles/preview.jpg" />
+
+		<image prealign="-9.26|257.74|-1.40">
+			<cube url="%$server%panos/1648124815_0144.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0145" title="1648124815_0145" onstart="" thumburl="../1648124815_0145.tiles/thumb.jpg" lat="8.85212329" lng="-76.42616346" heading="264.0">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="264.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0145.tiles/preview.jpg" />
+
+		<image prealign="-8.32|263.67|-2.26">
+			<cube url="%$server%panos/1648124815_0145.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0146" title="1648124815_0146" onstart="" thumburl="../1648124815_0146.tiles/thumb.jpg" lat="8.85211473" lng="-76.42618568" heading="276.3">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="276.3" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0146.tiles/preview.jpg" />
+
+		<image prealign="-5.83|276.02|-2.97">
+			<cube url="%$server%panos/1648124815_0146.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0147" title="1648124815_0147" onstart="" thumburl="../1648124815_0147.tiles/thumb.jpg" lat="8.85212517" lng="-76.42621326" heading="299.1">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="299.1" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0147.tiles/preview.jpg" />
+
+		<image prealign="-3.05|299.06|-1.09">
+			<cube url="%$server%panos/1648124815_0147.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0148" title="1648124815_0148" onstart="" thumburl="../1648124815_0148.tiles/thumb.jpg" lat="8.85215181" lng="-76.42622449" heading="329.6">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="329.6" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0148.tiles/preview.jpg" />
+
+		<image prealign="-3.02|329.54|-1.10">
+			<cube url="%$server%panos/1648124815_0148.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_1648124815_0149" title="1648124815_0149" onstart="" thumburl="../1648124815_0149.tiles/thumb.jpg" lat="8.85218239" lng="-76.42622622" heading="349.6">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="349.6" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="%$server%panos/1648124815_0149.tiles/preview.jpg" />
+
+		<image prealign="-0.11|349.61|-1.81">
+			<cube url="%$server%panos/1648124815_0149.tiles/%s/l%l/%v/l%l_%s_%v_%h.jpg" multires="512,1024,1792,3584" />
+		</image>
+
+	</scene>
+
+
+</krpano>

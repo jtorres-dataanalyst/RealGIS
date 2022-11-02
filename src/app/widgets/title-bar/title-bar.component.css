@@ -1,0 +1,16 @@
+.bar{
+    color: white;
+    font-size: medium;
+    display: flex;
+    height: 30px;
+    align-items: center;
+    cursor: move;
+}
+
+.closeButton{
+    position: relative;
+    margin-left: auto;
+    bottom: 23%;
+    width: 25px;
+    height: 25px;
+}

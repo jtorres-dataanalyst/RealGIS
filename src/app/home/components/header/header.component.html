@@ -1,0 +1,127 @@
+<mat-toolbar color="primary">
+  <div id="UserLogin" *ngIf="projectEnvironment.login">
+    <button mat-icon-button matTooltip="{{loginService.userName}} {{loginService.userLastname}}" [matMenuTriggerFor]="menuLogin">
+  <mat-icon>account_circle</mat-icon>
+</button>
+<mat-menu #menuLogin="matMenu">
+  <mat-card class="menuLogin">
+    <mat-card-header>
+      <mat-icon mat-card-avatar>person</mat-icon>
+      <mat-card-title>{{loginService.userName}} {{loginService.userLastname}}</mat-card-title>
+    <mat-card-subtitle>{{loginService.userRol}}</mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-actions class="actionsUser">
+      <button mat-button (click)="reload()">
+        <span>Salir </span>
+        <mat-icon>logout</mat-icon></button>
+    </mat-card-actions>
+    <mat-card-footer>
+      
+      <mat-card-title style="font-size: small;"><mat-icon inline="true">info</mat-icon> RealGIS {{ver}}</mat-card-title>
+      
+    <mat-card-subtitle style="font-size: small;">{{project}}</mat-card-subtitle>
+    </mat-card-footer>
+  </mat-card>
+</mat-menu>
+</div>
+
+<mat-divider [vertical]="true"></mat-divider>
+
+  <div id="logoApp">
+    <img  class="logo" src="assets/img/Logo_RealGIS.svg" alt="logo">
+  </div>
+
+  <span class="first_spacer"></span>
+
+  <div class="widgetsButtons" fxLayout="row inline" layout="row" flex>
+    <!--  <button mat-icon-button matTooltip="Configuración" (click)="openSettingsLayer()" > 
+    <mat-icon>settings</mat-icon>
+  </button>
+  <button mat-icon-button matTooltip="Crear un Activo" (click)="changeCreateActive()" 
+  *ngIf="(loginService.createActive && (homeComponent.activatedViewPanoramic && homeComponent.activatedViewMap) ||  homeComponent.activatedViewPanoramic) ">
+    <mat-icon>add_location</mat-icon>
+  </button>
+   <button mat-icon-button matTooltip="Vistas" [matMenuTriggerFor]="menuVistas" > 
+    <mat-icon>wallpaper</mat-icon>
+    <mat-icon>arrow_drop_down</mat-icon>
+  </button>
+  <mat-menu #menuVistas="matMenu">
+    <button mat-menu-item (click)="homeComponent.changeViewMap()">
+      <mat-icon>map</mat-icon>
+      <span>Mapa 2D</span>
+    </button>
+    <button mat-menu-item (click)="homeComponent.changeViewPanoramic()">
+      <mat-icon>360</mat-icon>
+      <span>360°</span>
+    </button>
+    <button mat-menu-item (click)="homeComponent.changeViewMixed()">
+      <mat-icon>flip</mat-icon>
+      <span>Mixta</span>
+    </button>
+  </mat-menu> -->
+  <button mat-icon-button matTooltip="Vista 360" class="widgetButton" (click)="changeview360()" *ngIf="projectEnvironment.modules.view360"> 
+    <img
+    id="icon360"
+    style="height: 40px;"
+    class="icon"
+    src="assets/img/SVG/360Icon.svg"
+  />
+  </button>
+    <button mat-icon-button matTooltip="Galeria de Mapas Base" class="widgetButton" (click)="changeBasemap()"  *ngIf="projectEnvironment.modules.baseMapGallery"> 
+      <img
+      class="icon"
+      src="assets/img/SVG/basemapIcon.svg" 
+    />
+  </button>
+  <button mat-icon-button matTooltip="Lista de Capas" class="widgetButton" (click)="viewLayersList()"  *ngIf="projectEnvironment.modules.layerList"> 
+    <img
+    class="icon"
+    src="assets/img/SVG/layersIcon.svg"
+  />
+  </button>
+  <button mat-icon-button matTooltip="Busqueda" class="widgetButton" (click)="viewSearch()"  *ngIf="projectEnvironment.modules.search"> 
+    <img
+    class="icon"
+    src="assets/img/SVG/searchIcon.svg"
+  />
+  </button>
+  <button mat-icon-button matTooltip="Seleccionar" class="widgetButton" (click)="viewSelect()"  *ngIf="projectEnvironment.modules.select"> 
+    <img
+    class="icon"
+    src="assets/img/SVG/selectIcon.svg"
+  />
+  </button>
+  <button mat-icon-button matTooltip="Medir" class="widgetButton" (click)="viewMeasurement()"  *ngIf="projectEnvironment.modules.measurement"> 
+    <img
+    class="icon"
+    src="assets/img/SVG/medirIcon.svg"
+  />
+  </button>
+    <button mat-icon-button matTooltip="Ver Tabla de Atributos" class="widgetButton" *ngIf="projectEnvironment.modules.tableAttribute"> 
+      <img
+      class="icon"
+      src="assets/img/SVG/tableIcon.svg"
+    />
+  </button>
+  <button mat-icon-button matTooltip="Añadir Capa" class="widgetButton"  (click)="viewAddLayer()"  *ngIf="projectEnvironment.modules.addLayer"> 
+    <img
+    class="icon"
+    src="assets/img/SVG/add_layerIcon.svg"
+  />
+  </button>
+  <button mat-icon-button matTooltip="Expandir el mapa" class="widgetButton"  *ngIf="projectEnvironment.modules.expandMap"> 
+    <img
+    class="icon"
+    src="assets/img/SVG/expandIcon.svg"
+  />
+  </button>
+  <button mat-icon-button matTooltip="Imprimir" class="widgetButton"  *ngIf="projectEnvironment.modules.print"> 
+    <img
+    class="icon"
+    src="assets/img/SVG/printIcon.svg"
+  />
+  </button>
+  </div>
+</mat-toolbar>
+

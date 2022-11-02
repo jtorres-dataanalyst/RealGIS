@@ -1,0 +1,25 @@
+
+.styleBar{
+    display: inline-grid;
+    background-color: #ffffff7c;
+    height: auto;
+    width: 30px;
+    margin-left: 0px;
+    border-radius: 15px;
+
+}
+
+.buttonBar{
+height: 30px;
+    width: 30px;
+    margin-bottom: 5px;
+}
+
+.iconButton{
+    border-radius: 50%;
+}
+
+.zoomSlider{
+    right: 9px;
+
+}
