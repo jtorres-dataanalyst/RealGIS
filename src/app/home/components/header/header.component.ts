@@ -23,7 +23,7 @@ import { AddLayerComponent } from "../../../widgets/add-layer/add-layer.componen
 
 
 export class HeaderComponent implements OnInit {
-[x: string]: any;
+
   project: string;
   ver: string;
   actuallyCategory: any;

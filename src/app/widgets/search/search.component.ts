@@ -49,7 +49,7 @@ if (this.selectForm == 0) {
 
   this.layers.forEach(group => {
     group.layers.forEach(layer => {
-      if (layer.title.includes("Terreno")) {
+      if (layer.title.includes("Terreno") || layer.title.includes("Predios")) {
         layer.queryFeatures({
           returnGeometry: true,
           outFields: ["*"],
@@ -59,6 +59,7 @@ if (this.selectForm == 0) {
         }).then((response) => {
           if (this.searchResults.length == 0) {
             this.progressBar = false;
+            console.log(response.features[0]);
           if (response.features.length != 0 ) {
             this.searchResults = response.features;
             this.noResults = false;
