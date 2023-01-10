@@ -48,7 +48,7 @@ export class ModalComponent implements OnInit {
     this.posY = data.posY;
     this.formcapId = [];
     this.valuesCampo = [];
-    this.formId = mapService.getActuallyFormId();
+    this.formId = mapService.getCurrentFormId();
     this.usuarioId = loginService.getuserId();
     this.objectTypesService.getObjectTypes().subscribe((data: {}) => {
       this.fieldTypes = data;

@@ -219,9 +219,9 @@ export class ModalWindowComponent implements OnInit {
   }
 
   changeActuallyCategoryLayer(category, layer, form, formId) {
-    this.mapService.setActuallyCategory(category);
-    this.mapService.setActuallyLayer(layer);
-    this.mapService.setActuallyForm(form);
-    this.mapService.setActuallyFormId(formId);
+    this.mapService.setCurrentCategory(category);
+    this.mapService.setCurrentLayer(layer);
+    this.mapService.setCurrentForm(form);
+    this.mapService.setCurrentFormId(formId);
   }
 }

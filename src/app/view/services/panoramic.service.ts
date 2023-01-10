@@ -10,11 +10,11 @@ import { MatDialogConfig } from "@angular/material/dialog";
 export class PanoramicService {
   panoramic: any;
   createActive: Boolean = false;
-  
+
   constructor(
     protected mapService: MapService,
     protected activeService: ActiveService
-  ) {}
+  ) { }
 
   setPanoramic(panoramic) {
     this.panoramic = panoramic;
@@ -32,12 +32,12 @@ export class PanoramicService {
     return this.createActive;
   }
 
-   loadScene(xml, scenename) {
+  loadScene(xml: string, scenename: string) {
     this.panoramic.call(
-      "loadpanoscene(xml/" + xml + ".xml," + scenename + ", null, MERGE);"
+      `loadpanoscene(xml/${xml},${scenename}, null, MERGE, NOBLEND);`
     );
-  } 
-  
+  }
+
 
   //Se crean los hotspots del activo
 
@@ -69,29 +69,29 @@ export class PanoramicService {
     }
   } */
 
- /*  addHotspots() {
-    if (this.panoramic) {
-      var scene = this.panoramic.get("scene[get(xml.scene)]");
-      var sceneDown = this.panoramic.get("scene").getItem(scene.index - 1);
-      var sceneUp = this.panoramic.get("scene").getItem(scene.index + 1);
+  /*  addHotspots() {
+     if (this.panoramic) {
+       var scene = this.panoramic.get("scene[get(xml.scene)]");
+       var sceneDown = this.panoramic.get("scene").getItem(scene.index - 1);
+       var sceneUp = this.panoramic.get("scene").getItem(scene.index + 1);
+ 
+       var ath = this.panoramic.get("view.hlookat");
+       var atv = this.panoramic.get("view.vlookat");
+       var style = "skin_hotspotstyle";
+ 
+       if (sceneUp !== undefined) {
+         this.createHotspots(ath, atv, sceneUp.name);
+       }
+ 
+       if (sceneDown !== undefined) {
+         ath = -1 * ath;
+         this.createHotspots(ath, atv, sceneDown.name);
+       }
+     }
+   } */
 
-      var ath = this.panoramic.get("view.hlookat");
-      var atv = this.panoramic.get("view.vlookat");
-      var style = "skin_hotspotstyle";
 
-      if (sceneUp !== undefined) {
-        this.createHotspots(ath, atv, sceneUp.name);
-      }
-
-      if (sceneDown !== undefined) {
-        ath = -1 * ath;
-        this.createHotspots(ath, atv, sceneDown.name);
-      }
-    }
-  } */
-
-
-   addActive(dialog, ModalComponent, ModalRemoveComponent) {
+  addActive(dialog, ModalComponent, ModalRemoveComponent) {
     this.panoramic.call("screentosphere(mouse.x,mouse.y,m_ath,m_atv);");
     var posX = this.panoramic.get("m_ath");
     var posY = this.panoramic.get("m_atv");
@@ -138,77 +138,77 @@ export class PanoramicService {
             "hotspot[ hs_" + id + "].onclick",
             function () {
               const dialogConfig = new MatDialogConfig();
-    dialogConfig.disableClose = true;
-    dialogConfig.autoFocus = false;
-    dialogConfig.closeOnNavigation = false;
-    dialogConfig.data = {
-                  id: id,
-                  name: nameActive,
-                  lat: lat,
-                  lng: lng,
-                }; 
+              dialogConfig.disableClose = true;
+              dialogConfig.autoFocus = false;
+              dialogConfig.closeOnNavigation = false;
+              dialogConfig.data = {
+                id: id,
+                name: nameActive,
+                lat: lat,
+                lng: lng,
+              };
               dialog.open(ModalRemoveComponent, dialogConfig);
             }.bind(this)
           );
         }
       });
-  } 
+  }
 
   //Crea los hotspots en el tour de los activos creados
   addPoints(dialog, ModalRemoveComponent) {
     var filter = {
-      "formulario_id": this.mapService.getActuallyFormId()
+      "formulario_id": this.mapService.getCurrentFormId()
     }
     this.activeService.getActivesFilter(filter).subscribe((data: {}) => {
       var panoramic = this.panoramic;
       Object.entries(data["SDTFormularioCapturaFiltro"]).forEach(function ([key, val]) {
         var scene = panoramic.get("scene[get(xml.scene)]");
-        if(scene){
+        if (scene) {
           if (scene.name == val["formulario_captura_scene"]) {
-          panoramic.call(
-            "addhotspot( hs_" + val["formulario_captura_id"] + ");"
-          );
-          panoramic.set(
-            "hotspot[ hs_" + val["formulario_captura_id"] + "].url",
-            "./assets/img/property.png"
-          );
-          panoramic.call(
-            "set(hotspot[ hs_" +
+            panoramic.call(
+              "addhotspot( hs_" + val["formulario_captura_id"] + ");"
+            );
+            panoramic.set(
+              "hotspot[ hs_" + val["formulario_captura_id"] + "].url",
+              "./assets/img/property.png"
+            );
+            panoramic.call(
+              "set(hotspot[ hs_" +
               val["formulario_captura_id"] +
               "].atv," +
               val["formulario_captura_y"] +
               ");"
-          );
-          panoramic.call(
-            "set(hotspot[ hs_" +
+            );
+            panoramic.call(
+              "set(hotspot[ hs_" +
               val["formulario_captura_id"] +
               "].ath, " +
               val["formulario_captura_x"] +
               ");"
-          );
-          panoramic.call(
-            "hotspot[ hs_" +
+            );
+            panoramic.call(
+              "hotspot[ hs_" +
               val["formulario_captura_id"] +
               "].loadstyle('hotspot_ani_white');"
-          );
-          panoramic.set(
-            "hotspot[ hs_" + val["formulario_captura_id"] + "].onclick",
-            function () {
-              dialog.open(ModalRemoveComponent, {
-                autoFocus: false,
-                data: {
-                  id: val["formulario_captura_id"],
-                  name: val["formulario_captura_nombre"],
-                  lat: val["formulario_captura_latitud"],
-                  lng: val["formulario_captura_longitud"],
-                  hash: val["gx_md5_hash"],
-                },
-              });
-            }.bind(this)
-          );
-        } 
+            );
+            panoramic.set(
+              "hotspot[ hs_" + val["formulario_captura_id"] + "].onclick",
+              function () {
+                dialog.open(ModalRemoveComponent, {
+                  autoFocus: false,
+                  data: {
+                    id: val["formulario_captura_id"],
+                    name: val["formulario_captura_nombre"],
+                    lat: val["formulario_captura_latitud"],
+                    lng: val["formulario_captura_longitud"],
+                    hash: val["gx_md5_hash"],
+                  },
+                });
+              }.bind(this)
+            );
+          }
         }
-         
+
       });
     });
   }

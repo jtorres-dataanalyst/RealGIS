@@ -25,3 +25,18 @@ body, html{
 
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+/* .esri-collapse__icon.esri-icon-collapse:before,
+.esri-collapse__icon.esri-expand__icon--expanded.esri-icon-collapse{
+  content: " ";
+  background-image: url("src/assets/img/SVG/legendIcon.svg") !important;
+  width: 25px;
+  height: 25px;
+} */
+.esri-collapse__icon.esri-icon-legend,
+.esri-collapse__icon.esri-icon-legend:before {
+  content: " ";
+  background-image: url("src/assets/img/SVG/legendIcon.svg") !important;
+  width: 28px;
+  height: 28px;
+}

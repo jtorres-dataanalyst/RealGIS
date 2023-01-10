@@ -11,9 +11,11 @@ import { FilterComponent } from '../../../home/components/filter/filter.componen
 import { MatSnackBar } from '@angular/material/snack-bar';
 import Point from '@arcgis/core/geometry/Point';
 import ScaleBar from '@arcgis/core/widgets/ScaleBar';
-import { environment } from "../../../../environments/environment"; 
+import { environment } from "../../../../environments/environment";
 import { HomeBarComponent } from "../../../widgets/home-bar/home-bar.component";
 import { WidgetDirective } from "./../../../widgets/directiva/directive-widget.directive";
+import Legend from "@arcgis/core/widgets/Legend";
+import Expand from "@arcgis/core/widgets/Expand";
 
 @Component({
   selector: 'app-view-map',
@@ -32,8 +34,8 @@ export class ViewMapComponent implements OnInit {
   measurementWidget = new Measurement();
   mapReady: boolean = false;
   @ViewChild('map', { static: true }) private mapViewEl!: ElementRef;
-  @ViewChild(WidgetDirective, {static: true}) private appDirectiveWidget!: WidgetDirective;
- 
+  @ViewChild(WidgetDirective, { static: true }) private appDirectiveWidget!: WidgetDirective;
+
 
   constructor(
     protected dialog: MatDialog,
@@ -42,17 +44,13 @@ export class ViewMapComponent implements OnInit {
     protected mapService: MapService,
     protected viewContainer: ViewContainerRef
   ) {
-    
+
   }
 
   ngOnInit(): void {
-    
+
     this.chargeMap().then(() => {
       this.addWidgets();
-      if (this.view360) {
-        this.mapService.getDataMarkers();
-      }
-      
     });
   }
 
@@ -75,7 +73,7 @@ export class ViewMapComponent implements OnInit {
       map: webmap,
       container: container,
     });
-    
+
     viewMap.on('pointer-move', function (event) {
       const point: Point = viewMap.toMap({
         x: event.x,
@@ -84,13 +82,25 @@ export class ViewMapComponent implements OnInit {
       document.getElementById('coordenadas').innerHTML =
         point.latitude.toFixed(5) + ' , ' + point.longitude.toFixed(5);
     });
-    this.view = viewMap; 
-    this.mapService.setViewMap(viewMap);   
+    this.view = viewMap;
+    this.mapService.setViewMap(viewMap);
     return this.view.when();
 
   }
 
   addWidgets() {
+    let legend = new Legend({
+      container: document.createElement("div"),
+      view: this.view,
+    });
+
+    const bgExpand = new Expand({
+      expandIconClass: "esri-icon-legend",
+      view: this.view,
+      content: legend,
+      expandTooltip: "Expandir leyenda"
+    });
+
     this.view.ui.remove('zoom');
     let scaleBar = new ScaleBar({
       view: this.view,
@@ -99,7 +109,8 @@ export class ViewMapComponent implements OnInit {
     });
     this.measurementWidget.view = this.view;
     this.measurementWidget.areaUnit = 'metric';
-   // this.view.ui.add('measureButtons', 'top-right');
+    this.view.ui.add(bgExpand, 'top-right');
+    // this.view.ui.add('measureButtons', 'top-right');
     // this.view.ui.add('toolsButtons', 'top-left');
     this.appDirectiveWidget = new WidgetDirective(this.viewContainer);
     const elementDom = this.appDirectiveWidget.viewContainerRef.createComponent(HomeBarComponent);

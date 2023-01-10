@@ -5,8 +5,8 @@ export const environment = {
   project: "Desarrollo",
   login: false,
   version: "3.1",
-  portalUrl: "https://realidad5.com/realgisideportal/",
-  mapId: "0a81dbc00b4741e685badfd97f636791", //Ibague
+  portalUrl: "https://gisrealidad5.com/portal/",
+  mapId: "7e98b91c45024fe29736914e243abc77", //Ibague 7e98b91c45024fe29736914e243abc77
   apiKeyArcGIS: null,
   modules: {
     view360: true,
