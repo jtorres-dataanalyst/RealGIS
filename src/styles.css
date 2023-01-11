@@ -1,42 +1,47 @@
 /* You can add global styles to this file, and also import other style files */
 @import "@angular/material/prebuilt-themes/indigo-pink.css";
 
-body, html{
-    height: 100%;
-    margin: 0;
-    padding: 0;
+body,
+html {
+  height: 100%;
+  margin: 0;
+  padding: 0;
 }
- /* zoom color, id borde */
+
+/* zoom color, id borde */
 .ol-control button {
-   background: #264b84;;
-   border-radius: 3px;
+  background: #264b84;
+  ;
+  border-radius: 3px;
 }
 
-.mat-toolbar.mat-primary{
-  background: #264b84!important;
+.mat-toolbar.mat-primary {
+  background: #264b84 !important;
 }
 
-.backdropLogin{
+.backdropLogin {
   background: rgba(0, 0, 0, 0.8);
-    }
+}
 
+html,
+body {
+  height: 100%;
+}
 
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
 
+.esri-collapse__icon.esri-icon-collapse:before,
+.esri-collapse__icon.esri-expand__icon--expanded.esri-icon-collapse {
+  color: #264b84;
+}
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
-
-/* .esri-collapse__icon.esri-icon-collapse:before,
-.esri-collapse__icon.esri-expand__icon--expanded.esri-icon-collapse{
-  content: " ";
-  background-image: url("src/assets/img/SVG/legendIcon.svg") !important;
-  width: 25px;
-  height: 25px;
-} */
 .esri-collapse__icon.esri-icon-legend,
 .esri-collapse__icon.esri-icon-legend:before {
   content: " ";
-  background-image: url("src/assets/img/SVG/legendIcon.svg") !important;
+  background-image: url("src/assets/img/SVG/legendIcon_blanco.svg");
   width: 28px;
   height: 28px;
 }
