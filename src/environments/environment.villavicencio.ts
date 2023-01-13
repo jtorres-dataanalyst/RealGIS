@@ -3,10 +3,11 @@ export const environment = {
   apiUrl: null, 
   project: "Villavicencio",
   login: false,
-  version: "3.1",
+  version: "3.2",
   portalUrl: "https://gisrealidad5.com/portal/",
   mapId: "c8b5d27b5c5c499da32b3699d0d16951",
   apiKeyArcGIS: null,
+  imagesDate: "01 enero 1990", // use this format: 01 enero 1990
   modules: {
     view360: false,
     baseMapGallery: true,
@@ -18,7 +19,7 @@ export const environment = {
     tableAttribute: false,
     addLayer: true, //Documentar info espacio temporal
     expandMap: false,
-    print: false
+    print: false,
+    dashboard: false
   }
 };
-

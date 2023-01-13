@@ -57,6 +57,7 @@ export class ViewMapComponent implements OnInit {
 
   ngOnDestroy() {
     document.getElementById('coordenadas').innerHTML = '';
+    document.getElementById("scaleBar").innerHTML = '';
   }
 
   chargeMap(): Promise<any> {

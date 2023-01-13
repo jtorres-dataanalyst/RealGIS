@@ -1,6 +1,8 @@
 <app-header></app-header>
 <main>
-     <app-view-map *ngIf="activatedViewMap"></app-view-map>  
-     <app-view-panoramic *ngIf="activatedViewPanoramic"></app-view-panoramic> 
+    <app-view-map *ngIf="activatedViewMap"></app-view-map>
+    <app-view-panoramic *ngIf="activatedViewPanoramic"></app-view-panoramic>
+    <iframe class="dashboard" *ngIf="activatedViewDashboard"
+        src="https://gisrealidad5.com/portal/apps/dashboards/61d7a67b96474fc09a40c89ca284bf7d"></iframe>
 </main>
- <app-footer id="footer"></app-footer>   
+<app-footer id="footer"></app-footer> 

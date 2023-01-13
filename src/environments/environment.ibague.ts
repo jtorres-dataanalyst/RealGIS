@@ -1,10 +1,26 @@
-
 export const environment = {
-  production: true,
-  apiUrl: "https://realidad5.com:8445/realgisibaguemain/rest",
-  project: "Ibagué",
-  login: true,
-  version: "3.0",
-  mapId: "8377407d9e5d4a9da774e4ef3b4caef8"
+  production: true, 
+  apiUrl: null, 
+  project: "Ibague",
+  login: false,
+  version: "3.1",
+  portalUrl: "https://gisrealidad5.com/portal/",
+  mapId: "7e98b91c45024fe29736914e243abc77",
+  mapIdPot: "3824d4d28fbc4029a8cd7bc2544ff3cd",
+  apiKeyArcGIS: null,
+  modules: {
+    mapPot:true,
+    view360: true,
+    baseMapGallery: true,
+    layerList: true,
+    search: true,
+    searchCatastral: true,
+    select: true,
+    measurement: true,
+    tableAttribute: false,
+    addLayer: true,
+    expandMap: false,
+    print: false,
+    dashboard: false
+  }
 };
-

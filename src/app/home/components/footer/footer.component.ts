@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { MapService } from '../../../view/services/map.service';
+import { HomeComponent } from '../home/home.component';
+import { environment } from 'src/environments/environment';
+
 
 @Component({
   selector: 'app-footer',
@@ -7,12 +9,13 @@ import { MapService } from '../../../view/services/map.service';
   styleUrls: ['./footer.component.css']
 })
 export class FooterComponent implements OnInit {
-  
+
+  date: string
+
   constructor(
-    public mapService: MapService
-  ) { }
+    public homeComponent: HomeComponent,
+  ) {this.date = environment.imagesDate}
 
   ngOnInit() {
   }
-
 }

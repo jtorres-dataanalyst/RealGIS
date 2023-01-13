@@ -16,9 +16,11 @@ import { MapService } from "../../../view/services/map.service";
 export class HomeComponent implements OnInit {
   activatedViewMap: Boolean = true;
   activatedViewPanoramic: Boolean = false;
+  activatedViewDashboard: Boolean = false;
   login: Boolean = environment.login;
   ver = environment.version;
   proyect = environment.project; 
+  dashboardUrl = environment.dashboardUrl;
 
   constructor(
     protected panoramicService: PanoramicService,
