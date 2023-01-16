@@ -8,6 +8,7 @@ export const environment = {
   mapId: "e10de4c16c6e4df1944ef89812f81915",
   apiKeyArcGIS: null,
   //imagesDate: "01 enero 1990", // use this format: 01 enero 1990
+  // dashboardUrl:"",
   modules: {
     view360: true,
     baseMapGallery: true,

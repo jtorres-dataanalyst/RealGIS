@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
-import {DomSanitizer} from '@angular/platform-browser';
-import {MatIconRegistry} from '@angular/material/icon';
-import {  FormControl , FormGroup } from '@angular/forms';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
+import { MatIconRegistry } from '@angular/material/icon';
+import { FormControl, FormGroup } from '@angular/forms';
 import SketchViewModel from "@arcgis/core/widgets/Sketch/SketchViewModel";
 import { MapService } from "../../view/services/map.service";
 import GraphicsLayer from "@arcgis/core/layers/GraphicsLayer";
@@ -12,30 +12,31 @@ import * as geometryEngineAsync from "@arcgis/core/geometry/geometryEngineAsync"
   templateUrl: './select.component.html',
   styleUrls: ['./select.component.css']
 })
-export class SelectComponent implements OnInit {
+export class SelectComponent implements OnInit, OnDestroy {
   selectForm = new FormGroup({
-  selectionForm: new FormControl('')
+    selectionForm: new FormControl('')
   });
 
   sketchGraphic = new GraphicsLayer();
   resultSelect: any[] = [];
   clickButton: boolean = false;
 
-  constructor(iconRegistry: MatIconRegistry, sanitizer: DomSanitizer, public mapService: MapService) { 
-iconRegistry.addSvgIcon("circle",sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/selectbyCircle.svg"));
-iconRegistry.addSvgIcon("rectangle",sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/selectbyRectangle.svg"));
-iconRegistry.addSvgIcon("polygon",sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/selectbyPolygon.svg"));
-iconRegistry.addSvgIcon("point",sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/selectbyPoint.svg"));
-iconRegistry.addSvgIcon("polyline",sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/selectbyLine.svg"));
+  constructor(iconRegistry: MatIconRegistry, sanitizer: DomSanitizer, public mapService: MapService) {
+    iconRegistry.addSvgIcon("circle", sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/selectbyCircle.svg"));
+    iconRegistry.addSvgIcon("rectangle", sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/selectbyRectangle.svg"));
+    iconRegistry.addSvgIcon("polygon", sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/selectbyPolygon.svg"));
+    iconRegistry.addSvgIcon("point", sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/selectbyPoint.svg"));
+    iconRegistry.addSvgIcon("polyline", sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/selectbyLine.svg"));
   }
-
-  
+  ngOnDestroy(): void {
+    this.clearResults();
+  }
 
   ngOnInit(): void {
     document.getElementById("DialogSelect").setAttribute("style", "transform: none;padding: 0px;height: auto;width: auto;position: absolute;left: 1%;top: 50%;");
   }
 
-  startSelect(){
+  startSelect() {
     const sketch = new SketchViewModel({
       view: this.mapService.getViewMap(),
       layer: this.sketchGraphic,
@@ -60,17 +61,17 @@ iconRegistry.addSvgIcon("polyline",sanitizer.bypassSecurityTrustResourceUrl("ass
     this.mapService.getViewMap().layerViews.forEach((layer) => {
       if (layer.layer.type == "group") {
         layerGroup = layer as any;
-      }      
+      }
       layerGroup.layerViews.items.forEach(layerView => {
         if (layerView.layer.type == "feature") {
           layerView.layer.outFields = ["*"];
           layerView.layer.popupTemplate.overwriteActions = true;
           layerView.queryFeatures({
-              geometry: geometry,
-              returnGeometry: true,
-              returnQueryGeometry: false,
-              outFields: ["*"],
-            })
+            geometry: geometry,
+            returnGeometry: true,
+            returnQueryGeometry: false,
+            outFields: ["*"],
+          })
             .then((result) => {
               if (result.features.length > 0) {
                 result.highlight = layerView.highlight(result.features);
@@ -84,18 +85,18 @@ iconRegistry.addSvgIcon("polyline",sanitizer.bypassSecurityTrustResourceUrl("ass
     });
   }
 
-  changeCheck(group){
+  changeCheck(group) {
     this.clickButton = true;
-    if(group.check){
+    if (group.check) {
       group.highlight.remove();
-    }else{
+    } else {
       group.layerView.highlight(group.features);
     }
     group.check = !group.check;
 
   }
 
-  viewAttributesFeature(feature){
+  viewAttributesFeature(feature) {
     if (this.mapService.getViewMap().popup.visible) {
       this.mapService.getViewMap().popup.visible = false;
     }
@@ -112,22 +113,27 @@ iconRegistry.addSvgIcon("polyline",sanitizer.bypassSecurityTrustResourceUrl("ass
     });
   }
 
-removeFeature(feature, group){
-group.features = group.features.filter(item => item !== feature);
-group.highlight.remove();
-group.highlight = group.layerView.highlight(group.features);
-}
+  removeFeature(feature, group) {
+    if (group.features.length === 1) {
+      this.removeGroup(group)
+    } else {
+      group.features = group.features.filter(item => item !== feature);
+      group.highlight.remove();
+      group.highlight = group.layerView.highlight(group.features);
+    }
 
-removeGroup(group){
-group.highlight.remove();
-this.resultSelect = this.resultSelect.filter(item => item !== group)
-}
+  }
 
-clearResults(){
-  this.resultSelect.forEach(group => {
+  removeGroup(group) {
     group.highlight.remove();
-      });
-  this.resultSelect = [];
-}
+    this.resultSelect = this.resultSelect.filter(item => item !== group)
+  }
+
+  clearResults() {
+    this.resultSelect.forEach(group => {
+      group.highlight.remove();
+    });
+    this.resultSelect = [];
+  }
 
 }

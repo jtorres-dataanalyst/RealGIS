@@ -18,7 +18,13 @@
 
           <mat-card-actions>
             <div>
-              <button (click)="openUserManual()">
+              <button mat-button *ngIf="loginService.getUserRol()=='Administrador'"
+                (click)="openSettingsLayer()">
+                <span>Configuración</span>
+                <mat-icon>settings</mat-icon></button>
+            </div>
+            <div>
+              <button mat-button (click)="openUserManual()">
                 <span>Ayuda</span>
                 <mat-icon>help_outline</mat-icon></button>
             </div>
@@ -69,13 +75,10 @@
 
   <div class="widgetsButtons" fxLayout="row inline" layout="row" flex>
 
-    <!-- <button mat-icon-button matTooltip="Configuración" (click)="openSettingsLayer()">
-      <mat-icon>settings</mat-icon>
-    </button>
-    <button mat-icon-button matTooltip="Crear un Activo" (click)="changeCreateActive()"
+    <!-- <button mat-icon-button matTooltip="Crear un Activo" (click)="changeCreateActive()"
       *ngIf="(loginService.createActive && (homeComponent.activatedViewPanoramic && homeComponent.activatedViewMap) ||  homeComponent.activatedViewPanoramic) ">
       <mat-icon>add_location</mat-icon>
-    </button> -->
+    </button>  -->
 
     <button mat-icon-button matTooltip="Vista 360" class="widgetButton" (click)="changeview360()"
       *ngIf="projectEnvironment.modules.view360 && !homeComponent.activatedViewDashboard">
