@@ -1,6 +1,9 @@
 <div id="coordenadas" class="coordenadas">
 </div>
 <div id="scaleBar"></div>
+<div class="details" *ngIf="this.homeComponent.activatedViewPanoramic === true">
+    <span style="font-size: smaller;color: white;">Fecha de captura imágenes 360: {{date}} </span>
+</div>
 <!-- <div class="details">
     <span style="font-size: smaller;color: white;">RealView© - Powered by Realidad 5.0</span>
 </div> -->

@@ -1,13 +1,26 @@
 export const environment = {
-  production: true,
-  apiUrl: "https://realidad5.com:8444/realgissabanetamain/rest", 
+  production: false,
+  apiUrl: "https://realidad5.com:8444/realgissabanetamain/rest",
   project: "Sabaneta",
   login: true,
-  version: "1.2.2",
-xmlScenes: [
-  "1.xml",
-  "2.xml",
-  "3.xml"
-]
+  version: "3.2",
+  portalUrl: "https://gisrealidad5.com/portal/",
+  mapId: "",
+  apiKeyArcGIS: null,
+  imagesDate: "01 enero 1990", // use this format: 01 enero 1990
+  dashboardUrl:"",
+  modules: {
+    view360: true,
+    baseMapGallery: true,
+    layerList: true,
+    search: true,
+    searchCatastral: true,
+    select: true,
+    measurement: true,
+    tableAttribute: false,
+    addLayer: true,
+    expandMap: false,
+    print: false,
+    dashboard: false
+  }
 };
-

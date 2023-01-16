@@ -1,4 +1,3 @@
-
 export const environment = {
   production: true,
   apiUrl: "https://www.realidad5.com/realgisriohachamain/rest",
@@ -6,8 +5,9 @@ export const environment = {
   login: false,
   version: "3.1",
   portalUrl: "https://gisrealidad5.com/portal/",
-  mapId: "e63bf18a40c948dc8a49ab7cd6d4641e", 
+  mapId: "e63bf18a40c948dc8a49ab7cd6d4641e",
   apiKeyArcGIS: null,
+  dashboardUrl:"",
   modules: {
     view360: true,
     baseMapGallery: true,
@@ -19,7 +19,8 @@ export const environment = {
     tableAttribute: false,
     addLayer: true,
     expandMap: false,
-    print: false
+    print: false,
+    dashboard: false
   }
 };
 

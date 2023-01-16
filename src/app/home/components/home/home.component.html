@@ -1,6 +1,8 @@
 <app-header></app-header>
 <main>
-     <app-view-map *ngIf="activatedViewMap"></app-view-map>  
-     <app-view-panoramic *ngIf="activatedViewPanoramic"></app-view-panoramic> 
+    <app-view-map *ngIf="activatedViewMap"></app-view-map>
+    <app-view-panoramic *ngIf="activatedViewPanoramic"></app-view-panoramic>
+    <iframe class="dashboard" *ngIf="activatedViewDashboard"
+        [src]="safeUrl"></iframe>
 </main>
- <app-footer id="footer"></app-footer>   
+<app-footer id="footer"></app-footer> 

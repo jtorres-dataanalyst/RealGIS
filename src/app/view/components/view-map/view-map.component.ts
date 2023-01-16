@@ -48,15 +48,21 @@ export class ViewMapComponent implements OnInit {
   }
 
   ngOnInit(): void {
-
     this.chargeMap().then(() => {
       this.addWidgets();
+          //Ocultar hotSpot de la lista de layers
+      this.view.map.layers.items.map(item => {
+        if (item.title.includes("HotSpot")) {
+          item.listMode = "hide"
+        }
+      });
     });
   }
 
 
   ngOnDestroy() {
     document.getElementById('coordenadas').innerHTML = '';
+    document.getElementById("scaleBar").innerHTML = '';
   }
 
   chargeMap(): Promise<any> {
@@ -83,7 +89,7 @@ export class ViewMapComponent implements OnInit {
         point.latitude.toFixed(5) + ' , ' + point.longitude.toFixed(5);
     });
     this.view = viewMap;
-    this.mapService.setViewMap(viewMap);
+    this.mapService.setViewMap(this.view);
     return this.view.when();
 
   }
