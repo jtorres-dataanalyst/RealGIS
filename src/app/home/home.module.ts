@@ -4,8 +4,8 @@ import { FormsModule } from "@angular/forms";
 
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { FlexLayoutModule } from "@angular/flex-layout";
-import {MatIconModule} from '@angular/material/icon';
-import {MatButtonModule} from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
 import { HomeComponent } from "./components/home/home.component";
 import { HeaderComponent } from "./components/header/header.component";
 import { SidebarComponent } from "./components/sidebar/sidebar.component";
@@ -26,15 +26,15 @@ import { LoginComponent } from './components/login/login.component';
 import { FilterComponent } from './components/filter/filter.component';
 import { MatTableModule } from "@angular/material/table";
 import { MatPaginatorModule } from "@angular/material/paginator";
-import {MatDatepickerModule} from '@angular/material/datepicker';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatSlideToggleModule } from "@angular/material/slide-toggle";
-import {MatProgressBarModule} from '@angular/material/progress-bar';
-import {MatTreeModule} from '@angular/material/tree';
-import {MatTooltipModule} from '@angular/material/tooltip';
-import {MatCheckboxModule} from '@angular/material/checkbox';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatTreeModule } from '@angular/material/tree';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { ModalFormUserComponent } from './components/modal-form-user/modal-form-user.component';
-import {MatTabsModule} from '@angular/material/tabs';
+import { MatTabsModule } from '@angular/material/tabs';
 import { ModalNewUserComponent } from './components/modal-new-user/modal-new-user.component';
 import { ConfirmDialogComponent } from "./components/confirm-dialog/confirm-dialog.component";
 import { CloseButtonComponent } from './components/close-button/close-button.component';
@@ -77,11 +77,11 @@ import { CloseButtonComponent } from './components/close-button/close-button.com
         MatDatepickerModule,
         MatNativeDateModule,
         MatSlideToggleModule,
-       MatProgressBarModule,
+        MatProgressBarModule,
         MatTreeModule,
         MatTooltipModule,
         MatTabsModule,
         MatCheckboxModule
     ]
 })
-export class HomeModule {}
+export class HomeModule { }

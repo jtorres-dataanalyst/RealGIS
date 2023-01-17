@@ -14,6 +14,7 @@ import { SearchComponent } from "../../../widgets/search/search.component";
 import { SelectComponent } from "../../../widgets/select/select.component";
 import { MeasurementComponent } from "../../../widgets/measurement/measurement.component";
 import { AddLayerComponent } from "../../../widgets/add-layer/add-layer.component";
+import { OverviewMapComponent } from 'src/app/widgets/overview-map/overview-map.component';
 
 @Component({
   selector: 'app-header',
@@ -127,6 +128,12 @@ export class HeaderComponent implements OnInit {
   viewAddLayer() {
     if (!document.getElementById('DialogAddLayer')) {
       this.dialog.open(AddLayerComponent, { id: 'DialogAddLayer', autoFocus: false, hasBackdrop: false });
+    }
+  }
+
+  viewOverviewMap() {
+    if (!document.getElementById('DialogOverview')) {
+      this.dialog.open(OverviewMapComponent, { id: 'DialogOverview', autoFocus: false, hasBackdrop: false });
     }
   }
 

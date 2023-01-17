@@ -112,8 +112,8 @@
       *ngIf="projectEnvironment.modules.addLayer && !homeComponent.activatedViewDashboard">
       <img class="icon" src="assets/img/SVG/add_layerIcon.svg" />
     </button>
-    <button mat-icon-button matTooltip="Expandir el mapa" class="widgetButton"
-      *ngIf="projectEnvironment.modules.expandMap && !homeComponent.activatedViewDashboard">
+    <button mat-icon-button matTooltip="Vista General" class="widgetButton" (click)="viewOverviewMap()"
+      *ngIf="projectEnvironment.modules.overviewMap && !homeComponent.activatedViewDashboard">
       <img class="icon" src="assets/img/SVG/expandIcon.svg" />
     </button>
     <button mat-icon-button matTooltip="Imprimir" class="widgetButton"
