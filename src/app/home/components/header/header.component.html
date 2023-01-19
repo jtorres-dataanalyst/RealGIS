@@ -116,7 +116,7 @@
       *ngIf="projectEnvironment.modules.overviewMap && !homeComponent.activatedViewDashboard">
       <img class="icon" src="assets/img/SVG/expandIcon.svg" />
     </button>
-    <button mat-icon-button matTooltip="Imprimir" class="widgetButton"
+    <button mat-icon-button matTooltip="Imprimir" class="widgetButton" (click)="viewPrint()"
       *ngIf="projectEnvironment.modules.print && !homeComponent.activatedViewDashboard">
       <img class="icon" src="assets/img/SVG/printIcon.svg" />
     </button>

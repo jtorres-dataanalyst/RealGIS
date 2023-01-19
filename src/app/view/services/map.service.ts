@@ -63,6 +63,7 @@ export class MapService {
           }
         }.bind(this)
         );
+        //console.log(krpano.get('scene[get(xml.scene)]'))
     };
     krpano.set('events.onnewscene', setMarkerActive);
   }

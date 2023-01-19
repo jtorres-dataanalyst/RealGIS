@@ -2,7 +2,7 @@ export const environment = {
   production: false,
   apiUrl: "http://10.0.12.10:8080/REAL_GIS_DESJava/rest",
   project: "Desarrollo",
-  login: false,
+  login: true,
   version: "3.2",
   portalUrl: "https://gisrealidad5.com/portal/",
   mapId: "7e98b91c45024fe29736914e243abc77", //Ibague
@@ -20,7 +20,7 @@ export const environment = {
     tableAttribute: false,
     addLayer: true,
     overviewMap: true,
-    print: false,
+    print: true,
     dashboard: false
   }
 };
