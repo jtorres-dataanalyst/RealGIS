@@ -40,41 +40,63 @@ export class MapService {
     return this.mapView;
   }
 
-  addMarkers(krpano) {
-    this.createLayerMarkers(krpano);
-  }
-
-  sceneActive(krpano) {
-    let setMarkerActive = () => {
+  activeScene(krpano) {
+    let setActiveMarker = () => {
       let active = krpano.get('scene[get(xml.scene)].name');
       let query = this.layer.createQuery();
       query.where = `scene ='${active}'`;
       this.layer.queryFeatures(query)
         .then(function (response) {
           if (response) {
-            // este if remueve el highlight inmediatamente anterior
-            if (this.highlight) {
-              this.highlight.remove();
-            }
-            let featureSceneActive = response.features[0].geometry;
-            this.mapView.goTo(featureSceneActive); // aca se pasa la geometria del punto
+            // if (this.highlight) {
+            //   this.highlight.remove();
+            // }
+            let activeMarker = response.features[0].geometry;
+            this.getHorizontalDirection(krpano, activeMarker);
+            
+            this.mapView.goTo(activeMarker); // aca se pasa la geometria del punto
             this.mapView.zoom = 20;
-            this.highlight = this.view.highlight(response.features[0].attributes.fid); // aca se pasa el fid del punto
+            //this.highlight = this.view.highlight(response.features[0].attributes.fid); // aca se pasa el fid del punto
           }
         }.bind(this)
         );
-        //console.log(krpano.get('scene[get(xml.scene)]'))
     };
-    krpano.set('events.onnewscene', setMarkerActive);
+    krpano.set('events.onnewscene', setActiveMarker);
   }
 
+  getHorizontalDirection(krpano, feature) {
+    let hlookat = () => {
+      // this line is mandatory to get values between 0 and 360
+      krpano.call("adjusthlookat(180)");
 
-  createLayerMarkers(krpano) {
+      let hlookat: number = krpano.get('view.hlookat');
+      this.mapView.graphics.removeAll()
+
+      const symbol = {
+        type: "picture-marker",
+        url: "assets/img/SVG/RealGISicon_compass.svg",
+        width: 32,
+        height: 32,
+        angle: hlookat
+      };
+
+      let directionGraphic = new Graphic({
+        geometry: feature,
+        //@ts-ignore
+        symbol: symbol,
+      });
+
+      this.mapView.graphics.add(directionGraphic)
+    };
+    krpano.set('events.onviewchange', hlookat)
+  }
+
+  addMarkersLayer(krpano) {
     const groups = this.mapView.layerViews as any; //retorna los grupos dentro del mapa
     let group
 
     //busca el grupo del HotSpot
-    groups.items.map(item =>{
+    groups.items.map(item => {
       if (item.layer.title.includes("HotSpot")) {
         group = item
       }
@@ -83,10 +105,11 @@ export class MapService {
     this.mapView.layerViews
     this.view = group.layerViews.items[0]
     this.layer = this.view.layer;
-     
+    this.layer.outFields = ["*"];
     this.view.visible = true;
 
-    this.sceneActive(krpano);
+    this.activeScene(krpano);
+
 
     reactiveUtils.when(() => this.mapView.stationary === true, () => {
       let radius: number;
@@ -122,6 +145,7 @@ export class MapService {
 
   removeMarkers() {
     this.view.visible = false
+    this.mapView.graphics.removeAll() // ESTO NO ESTA FUNCIONANDO
   }
 
   addActives() {

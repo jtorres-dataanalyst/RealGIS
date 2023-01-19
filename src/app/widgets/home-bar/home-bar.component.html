@@ -1,5 +1,5 @@
 <div id="homeBar" class="styleBar" #homeBar>
-  <button mat-icon-button class="buttonBar" (click)="resetNorth()">
+  <button mat-icon-button class="buttonBar" (click)="resetNorth()" *ngIf="!homeComponent.activatedViewPanoramic">
     <mat-icon svgIcon="homeBar:compass" class="iconButton" [ngStyle]="{'transform': 'rotate('+ compassRotation + 'deg)'}" ></mat-icon>
   </button>
   <button mat-icon-button class="buttonBar" (click)="locate()">

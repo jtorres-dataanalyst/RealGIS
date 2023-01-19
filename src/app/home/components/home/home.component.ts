@@ -49,7 +49,6 @@ export class HomeComponent implements OnInit {
     dialogConfig.autoFocus = true;
     dialogConfig.backdropClass = "backdropLogin";
     this.dialog.open(LoginComponent, dialogConfig);
-
   }
 
   openSettingsLayer() {
@@ -61,7 +60,6 @@ export class HomeComponent implements OnInit {
   changeViewMap() {
     this.activatedViewMap = true;
     this.activatedViewPanoramic = false;
-    //this.mapService.updateMapSize();
     this.mapService.removeMarkers();
   }
 
@@ -73,7 +71,6 @@ export class HomeComponent implements OnInit {
   changeViewMixed() {
     this.activatedViewMap = true;
     this.activatedViewPanoramic = true;
-    //this.mapService.updateMapSize();
 
   }
 

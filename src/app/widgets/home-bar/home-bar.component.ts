@@ -9,6 +9,7 @@ import PictureMarkerSymbol from "@arcgis/core/symbols/PictureMarkerSymbol";
 import Graphic from "@arcgis/core/Graphic";
 import Compass from "@arcgis/core/widgets/Compass";
 import * as reactiveUtils from "@arcgis/core/core/reactiveUtils";
+import { HomeComponent } from 'src/app/home/components/home/home.component';
 
 @Component({
   selector: 'app-home-bar',
@@ -23,10 +24,10 @@ export class HomeBarComponent implements OnInit {
   compass: Compass;
   compassRotation: number;
 
-  constructor(iconRegistry: MatIconRegistry, sanitizer: DomSanitizer, public mapService: MapService) {
+  constructor(iconRegistry: MatIconRegistry, sanitizer: DomSanitizer, public mapService: MapService, public homeComponent:HomeComponent) {
     iconRegistry.addSvgIconInNamespace("homeBar", "compass", sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/RealGISicon_compass.svg"));
     iconRegistry.addSvgIconInNamespace("homeBar", "locate", sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/RealGISicon_locate.svg")); 
-    iconRegistry.addSvgIcon("home", sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/casa.svg")); // cambiar,e s temporal
+    iconRegistry.addSvgIcon("home", sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/RealGISicon_home.svg"));
     iconRegistry.addSvgIconInNamespace("homeBar", "left", sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/RealGISicon_arrow_left.svg"));
     iconRegistry.addSvgIconInNamespace("homeBar", "rigth", sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/RealGISicon_arrow_rigth.svg"));
     iconRegistry.addSvgIconInNamespace("homeBar", "zoomin", sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/RealGISicon_add.svg"));
@@ -59,7 +60,7 @@ export class HomeBarComponent implements OnInit {
     });
     document.getElementsByClassName("mat-slider-thumb")[0]
       .setAttribute('style', 
-        'background-image: url("assets/img/SVG/RealGISicon_scroll.svg");background-color: transparent;border: none;');
+        'background-image: url("assets/img/SVG/bolita.svg");background-color: transparent;border: none;');
   }
 
   zoomIn() {

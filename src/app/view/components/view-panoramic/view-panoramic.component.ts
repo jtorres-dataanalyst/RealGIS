@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { PanoramicService } from '../../services/panoramic.service';
 import { ModalComponent } from '../../../home/components/modal/modal.component';
@@ -12,38 +12,41 @@ declare function embedpano(params): any;
   templateUrl: './view-panoramic.component.html',
   styleUrls: ['./view-panoramic.component.css']
 })
-export class ViewPanoramicComponent implements OnInit {
+export class ViewPanoramicComponent implements OnInit, OnDestroy {
 
   loaded: Boolean;
 
-  constructor(protected panoramicService: PanoramicService, protected  dialog: MatDialog, protected mapService: MapService) { }
+  constructor(protected panoramicService: PanoramicService, protected dialog: MatDialog, protected mapService: MapService) { }
 
   ngOnInit() {
-    if(!document.getElementById("krpanoSWFObject")){
-      embedpano({swf: './assets/panoramic/tour.swf', xml: './assets/panoramic/tour.xml ',
-                target: 'pano', html5: 'only', mobilescale: 1.0, passQueryParameters: true,
-                onready: this.panoramicReady, panoramicService: this.panoramicService, mapService: this.mapService,dialog: this.dialog});
+    if (!document.getElementById("krpanoSWFObject")) {
+      embedpano({
+        swf: './assets/panoramic/tour.swf', xml: './assets/panoramic/tour.xml ',
+        target: 'pano', html5: 'only', mobilescale: 1.0, passQueryParameters: true,
+        onready: this.panoramicReady, panoramicService: this.panoramicService, mapService: this.mapService, dialog: this.dialog
+      });
     };
   }
 
   panoramicReady(panoramic) {
-    
+    this.mapService.getViewMap().rotation = 0;
+    this.mapService.getViewMap().constraints.rotationEnabled = false;
     this.panoramicService.setPanoramic(panoramic);
-    this.mapService.addMarkers(panoramic);
-    panoramic.set('events.onclick', function() {
+    this.mapService.addMarkersLayer(panoramic);
+    panoramic.set('events.onclick', function () {
       if (this.panoramicService.getCreateActive()) {
         this.panoramicService.addActive(this.dialog, ModalComponent, ModalRemoveComponent);
         this.panoramicService.setCreateActive(false);
       }
     }.bind(this));
 
-    panoramic.set('events.onloadcomplete', function() {
+    panoramic.set('events.onloadcomplete', function () {
       if (!this.loaded) {
         this.loaded = true;
       }
     }.bind(this));
 
-    panoramic.set('events.onxmlcomplete', function() {
+    panoramic.set('events.onxmlcomplete', function () {
       this.panoramicService.addPoints(this.dialog, ModalRemoveComponent);
       if (!this.loaded) {
         this.loaded = true;
@@ -51,7 +54,7 @@ export class ViewPanoramicComponent implements OnInit {
     }.bind(this));
 
   }
-  // tslint:disable-next-line: use-lifecycle-interface
   ngOnDestroy() {
+    this.mapService.getViewMap().constraints.rotationEnabled = true;
   }
 }
