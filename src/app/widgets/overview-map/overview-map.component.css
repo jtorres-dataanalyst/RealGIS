@@ -1,0 +1,13 @@
+.overview {
+  width: 300px;
+  height: 200px;
+  border: 1px solid black;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.extentDiv {
+  background-color: rgba(0, 0, 0, 0.5);
+  position: absolute;
+  z-index: 2;
+}

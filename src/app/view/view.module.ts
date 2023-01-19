@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {MatGridListModule} from '@angular/material/grid-list';
-import { HttpClientModule} from "@angular/common/http";
+import { MatGridListModule } from '@angular/material/grid-list';
+import { HttpClientModule } from "@angular/common/http";
 
 import { ViewMapComponent } from './components/view-map/view-map.component';
 import { ViewPanoramicComponent } from './components/view-panoramic/view-panoramic.component';
@@ -17,7 +17,7 @@ import { WidgetsModule } from "../widgets/widgets.module";
         MatGridListModule,
         MaterialModule,
         HttpClientModule,
-        WidgetsModule      
+        WidgetsModule
     ],
     providers: [
         MapService
@@ -25,7 +25,7 @@ import { WidgetsModule } from "../widgets/widgets.module";
     exports: [
         ViewMapComponent,
         ViewPanoramicComponent,
-        
+
     ]
 })
 export class ViewModule { }

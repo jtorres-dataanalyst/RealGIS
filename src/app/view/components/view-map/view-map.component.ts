@@ -50,7 +50,7 @@ export class ViewMapComponent implements OnInit {
   ngOnInit(): void {
     this.chargeMap().then(() => {
       this.addWidgets();
-          //Ocultar hotSpot de la lista de layers
+      //Ocultar hotSpot de la lista de layers
       this.view.map.layers.items.map(item => {
         if (item.title.includes("HotSpot")) {
           item.listMode = "hide"
@@ -95,6 +95,8 @@ export class ViewMapComponent implements OnInit {
   }
 
   addWidgets() {
+    
+
     let legend = new Legend({
       container: document.createElement("div"),
       view: this.view,

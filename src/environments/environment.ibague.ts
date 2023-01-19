@@ -21,7 +21,7 @@ export const environment = {
     measurement: true,
     tableAttribute: false,
     addLayer: true,
-    expandMap: false,
+    overviewMap: false,
     print: false,
     dashboard: false
   }

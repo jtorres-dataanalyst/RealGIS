@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { PanoramicService } from '../../services/panoramic.service';
 import { ModalComponent } from '../../../home/components/modal/modal.component';

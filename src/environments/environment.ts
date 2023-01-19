@@ -19,8 +19,8 @@ export const environment = {
     measurement: true,
     tableAttribute: false,
     addLayer: true,
-    expandMap: false,
-    print: false,
+    overviewMap: true,
+    print: true,
     dashboard: false
   }
 };

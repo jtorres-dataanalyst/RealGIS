@@ -19,7 +19,7 @@ export const environment = {
     measurement: true,
     tableAttribute: false,
     addLayer: true, //Documentar info espacio temporal
-    expandMap: false,
+    overviewMap: false,
     print: false,
     dashboard: false
   }
