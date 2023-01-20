@@ -82,7 +82,7 @@ export class MapService {
     this.mapView.layerViews
     this.view = group.layerViews.items[0]
     this.layer = this.view.layer;
-     
+    this.layer.outFields = ["*"];
     this.view.visible = true;
 
     this.sceneActive(krpano);
@@ -107,6 +107,7 @@ export class MapService {
         };
         this.mapView.hitTest(event, opts).then((response) => {
           if (response.results.length) {
+            console.log(response.results)
             const graphic = response.results[0].graphic;
             let sceneXml = graphic.attributes.xml_origen;
             let sceneName = graphic.attributes.scene;
@@ -123,61 +124,61 @@ export class MapService {
     this.view.visible = false
   }
 
-  addActives() {
+  // addActives() {
 
-    if (this.currentFormId != "") {
+  //   if (this.currentFormId != "") {
 
-      let activeSymbol = {
-        type: 'simple-marker',
-        color: 'yellow',
-        size: 12,
-        style: 'triangle',
-        outline: {
-          color: 'black',
-          width: 0.4,
-        },
-      };
+  //     let activeSymbol = {
+  //       type: 'simple-marker',
+  //       color: 'yellow',
+  //       size: 12,
+  //       style: 'triangle',
+  //       outline: {
+  //         color: 'black',
+  //         width: 0.4,
+  //       },
+  //     };
 
-      var filter = {
-        formulario_id: this.currentFormId,
-      };
+  //     var filter = {
+  //       formulario_id: this.currentFormId,
+  //     };
 
-      let activesSource = new Collection();
-      activesSource.removeAll();
-      this.activeService.getActivesFilter(filter).subscribe((data: {}) => {
-        Object.entries(data["SDTFormularioCapturaFiltro"]).forEach(
-          ([key, value]) => {
-            let marker = new Graphic({
-              geometry: new Point({
-                latitude: value["formulario_captura_latitud"],
-                longitude: value["formulario_captura_longitud"],
-              })
-            });
-            activesSource.add(marker);
-          }
-        );
-        let activesLayer = new FeatureLayer({
-          source: activesSource,
-          objectIdField: 'ObjectID',
-          geometryType: 'point',
+  //     let activesSource = new Collection();
+  //     activesSource.removeAll();
+  //     this.activeService.getActivesFilter(filter).subscribe((data: {}) => {
+  //       Object.entries(data["SDTFormularioCapturaFiltro"]).forEach(
+  //         ([key, value]) => {
+  //           let marker = new Graphic({
+  //             geometry: new Point({
+  //               latitude: value["formulario_captura_latitud"],
+  //               longitude: value["formulario_captura_longitud"],
+  //             })
+  //           });
+  //           activesSource.add(marker);
+  //         }
+  //       );
+  //       let activesLayer = new FeatureLayer({
+  //         source: activesSource,
+  //         objectIdField: 'ObjectID',
+  //         geometryType: 'point',
 
-          renderer: new SimpleRenderer({
-            symbol: activeSymbol,
-          }),
-          popupEnabled: false,
-          visible: true,
-          title: 'Activos',
-        });
-        this.mapView.map.layers.find(function (layer) {
-          if (layer.title === 'Activos') {
-            this.mapView.map.remove(layer);
-          }
-          return true
-        }.bind(this));
-        this.mapView.map.add(activesLayer);
-      });
-    }
-  }
+  //         renderer: new SimpleRenderer({
+  //           symbol: activeSymbol,
+  //         }),
+  //         popupEnabled: false,
+  //         visible: true,
+  //         title: 'Activos',
+  //       });
+  //       this.mapView.map.layers.find(function (layer) {
+  //         if (layer.title === 'Activos') {
+  //           this.mapView.map.remove(layer);
+  //         }
+  //         return true
+  //       }.bind(this));
+  //       this.mapView.map.add(activesLayer);
+  //     });
+  //   }
+  // }
 
   setCurrentCategory(category) {
     this.currentCategory = category;

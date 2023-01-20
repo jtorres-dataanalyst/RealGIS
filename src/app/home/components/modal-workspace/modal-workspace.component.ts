@@ -9,8 +9,6 @@ import { AdmonActiveComponent } from "../modal_admon_active/admon-active/admon-a
 import { ModalFormsComponent } from "../modal-forms/modal-forms.component";
 import { MapService } from "../../../view/services/map.service";
 import { LoginService } from "../../services/login/login.service";
-import { AnyTypeAnnotation } from "@babel/types";
-
 
 @Component({
   selector: "app-modal-workspace",
@@ -21,8 +19,8 @@ export class ModalWorkspaceComponent implements OnInit {
   layersAdd: any[] = [];
   categoriesAdd: any[] = [];
   formsAdd: any[] = [];
-  userId : any;
-  userRol : any;
+  userId: any;
+  userRol: any;
   formsAsignados = false;
 
   constructor(
@@ -35,63 +33,62 @@ export class ModalWorkspaceComponent implements OnInit {
   ) {
 
     this.userId = this.loginService.getuserId();
-this.userRol = this.loginService.getUserRol();
-if(this.userRol == "Administrador"){
-    this.categoryService.getCategories().subscribe((data: {}) => {
-      for (const key in data) {
-  if (Object.prototype.hasOwnProperty.call(data, key)) {
-    const element = data[key];
-this.categoriesAdd.push(element);
-  }}
-    });
-
-    this.layerService.getLayers().subscribe((data: {}) => {
-      for (const key in data) {
-        if (Object.prototype.hasOwnProperty.call(data, key)) {
-          const element = data[key];
-      this.layersAdd.push(element);
-        }}
-     
-    }); 
-
-     this.formService.getForms().subscribe((data: {}) => {
-      for (const key in data) {
-        if (Object.prototype.hasOwnProperty.call(data, key)) {
-          const element = data[key];
-      this.formsAdd.push(element);
-        }}
-    });
-}else{
-      this.formService.getFormsUser(this.userId).subscribe((dataForms: {}) => {
-        if(!(dataForms[0])){this.formsAsignados = true;};
-for (const key in dataForms) {
-  if (Object.prototype.hasOwnProperty.call(dataForms, key)) {
-    const element = dataForms[key];
-    this.formService.getForm(element.formulario_id).subscribe((dataForm: {}) => {
-      this.formsAdd.push(dataForm);
-      this.layerService.getLayer(dataForm["capa_id"]).subscribe((dataLayer: {}) => {
-        if (!(this.layersAdd.find(element => element["capa_id"] == dataLayer["capa_id"]))) {
-          this.layersAdd.push(dataLayer);
+    this.userRol = this.loginService.getUserRol();
+    if (this.userRol == "Administrador") {
+      this.categoryService.getCategories().subscribe((data: {}) => {
+        for (const key in data) {
+          if (Object.prototype.hasOwnProperty.call(data, key)) {
+            const element = data[key];
+            this.categoriesAdd.push(element);
+          }
         }
-this.categoryService.getCategory(dataLayer["categoria_capa_id"]).subscribe((dataCategory: {}) => {
-  if (!(this.categoriesAdd.find(element => element["categoria_capa_id"] == dataLayer["categoria_capa_id"]))) {
-         this.categoriesAdd.push(dataCategory);
-        }
-
-});
       });
-    });
+
+      this.layerService.getLayers().subscribe((data: {}) => {
+        for (const key in data) {
+          if (Object.prototype.hasOwnProperty.call(data, key)) {
+            const element = data[key];
+            this.layersAdd.push(element);
+          }
+        }
+
+      });
+
+      this.formService.getForms().subscribe((data: {}) => {
+        for (const key in data) {
+          if (Object.prototype.hasOwnProperty.call(data, key)) {
+            const element = data[key];
+            this.formsAdd.push(element);
+          }
+        }
+      });
+    } else {
+      this.formService.getFormsUser(this.userId).subscribe((dataForms: {}) => {
+        if (!(dataForms[0])) { this.formsAsignados = true; };
+        for (const key in dataForms) {
+          if (Object.prototype.hasOwnProperty.call(dataForms, key)) {
+            const element = dataForms[key];
+            this.formService.getForm(element.formulario_id).subscribe((dataForm: {}) => {
+              this.formsAdd.push(dataForm);
+              this.layerService.getLayer(dataForm["capa_id"]).subscribe((dataLayer: {}) => {
+                if (!(this.layersAdd.find(element => element["capa_id"] == dataLayer["capa_id"]))) {
+                  this.layersAdd.push(dataLayer);
+                }
+                this.categoryService.getCategory(dataLayer["categoria_capa_id"]).subscribe((dataCategory: {}) => {
+                  if (!(this.categoriesAdd.find(element => element["categoria_capa_id"] == dataLayer["categoria_capa_id"]))) {
+                    this.categoriesAdd.push(dataCategory);
+                  }
+
+                });
+              });
+            });
+          }
+        }
+      });
+    }
   }
-}
- });
-}
 
-
- 
-    
-  }
-
-  ngOnInit() {}
+  ngOnInit() { }
 
   createLayer() {
     this.dialog
@@ -99,11 +96,12 @@ this.categoryService.getCategory(dataLayer["categoria_capa_id"]).subscribe((data
       .afterClosed()
       .subscribe(response => {
         this.layerService.getLayers().subscribe((data: {}) => {
-         for (const key in data) {
-        if (Object.prototype.hasOwnProperty.call(data, key)) {
-          const element = data[key];
-      this.layersAdd.push(element);
-        }}
+          for (const key in data) {
+            if (Object.prototype.hasOwnProperty.call(data, key)) {
+              const element = data[key];
+              this.layersAdd.push(element);
+            }
+          }
         });
       });
   }
@@ -115,11 +113,12 @@ this.categoryService.getCategory(dataLayer["categoria_capa_id"]).subscribe((data
         .afterClosed()
         .subscribe(response => {
           this.layerService.getLayers().subscribe((data: {}) => {
-          for (const key in data) {
-        if (Object.prototype.hasOwnProperty.call(data, key)) {
-          const element = data[key];
-      this.layersAdd.push(element);
-        }}
+            for (const key in data) {
+              if (Object.prototype.hasOwnProperty.call(data, key)) {
+                const element = data[key];
+                this.layersAdd.push(element);
+              }
+            }
           });
           alert("Se editó correctamente la capa");
         });
@@ -129,11 +128,12 @@ this.categoryService.getCategory(dataLayer["categoria_capa_id"]).subscribe((data
   deleteLayer(id) {
     this.layerService.deleteLayer(id).subscribe((data: {}) => {
       this.layerService.getLayers().subscribe((data: {}) => {
-       for (const key in data) {
-        if (Object.prototype.hasOwnProperty.call(data, key)) {
-          const element = data[key];
-      this.layersAdd.push(element);
-        }}
+        for (const key in data) {
+          if (Object.prototype.hasOwnProperty.call(data, key)) {
+            const element = data[key];
+            this.layersAdd.push(element);
+          }
+        }
       });
       alert("Se eliminó correctamente la capa");
     });
@@ -145,11 +145,12 @@ this.categoryService.getCategory(dataLayer["categoria_capa_id"]).subscribe((data
       .afterClosed()
       .subscribe(response => {
         this.categoryService.getCategories().subscribe((data: {}) => {
-         for (const key in data) {
-        if (Object.prototype.hasOwnProperty.call(data, key)) {
-          const element = data[key];
-      this.categoriesAdd.push(element);
-        }}
+          for (const key in data) {
+            if (Object.prototype.hasOwnProperty.call(data, key)) {
+              const element = data[key];
+              this.categoriesAdd.push(element);
+            }
+          }
         });
       });
   }
@@ -161,11 +162,12 @@ this.categoryService.getCategory(dataLayer["categoria_capa_id"]).subscribe((data
         .afterClosed()
         .subscribe(response => {
           this.categoryService.getCategories().subscribe((data: {}) => {
-          for (const key in data) {
-        if (Object.prototype.hasOwnProperty.call(data, key)) {
-          const element = data[key];
-      this.categoriesAdd.push(element);
-        }}
+            for (const key in data) {
+              if (Object.prototype.hasOwnProperty.call(data, key)) {
+                const element = data[key];
+                this.categoriesAdd.push(element);
+              }
+            }
             alert("Se editó/eliminó correctamente la categoría");
           });
         });
@@ -178,11 +180,12 @@ this.categoryService.getCategory(dataLayer["categoria_capa_id"]).subscribe((data
       .afterClosed()
       .subscribe(response => {
         this.formService.getForms().subscribe((data: {}) => {
-         for (const key in data) {
-        if (Object.prototype.hasOwnProperty.call(data, key)) {
-          const element = data[key];
-      this.formsAdd.push(element);
-        }}
+          for (const key in data) {
+            if (Object.prototype.hasOwnProperty.call(data, key)) {
+              const element = data[key];
+              this.formsAdd.push(element);
+            }
+          }
         });
       });
   }
@@ -193,11 +196,12 @@ this.categoryService.getCategory(dataLayer["categoria_capa_id"]).subscribe((data
       .afterClosed()
       .subscribe(response => {
         this.categoryService.getCategories().subscribe((data: {}) => {
-        for (const key in data) {
-        if (Object.prototype.hasOwnProperty.call(data, key)) {
-          const element = data[key];
-      this.categoriesAdd.push(element);
-        }}
+          for (const key in data) {
+            if (Object.prototype.hasOwnProperty.call(data, key)) {
+              const element = data[key];
+              this.categoriesAdd.push(element);
+            }
+          }
         });
       });
   }
@@ -206,10 +210,11 @@ this.categoryService.getCategory(dataLayer["categoria_capa_id"]).subscribe((data
     this.formService.deleteForm(id).subscribe((data: {}) => {
       this.formService.getForms().subscribe((data: {}) => {
         for (const key in data) {
-        if (Object.prototype.hasOwnProperty.call(data, key)) {
-          const element = data[key];
-      this.formsAdd.push(element);
-        }}
+          if (Object.prototype.hasOwnProperty.call(data, key)) {
+            const element = data[key];
+            this.formsAdd.push(element);
+          }
+        }
       });
       alert("Se eliminó correctamente el formulario");
     });
@@ -220,7 +225,7 @@ this.categoryService.getCategory(dataLayer["categoria_capa_id"]).subscribe((data
     this.mapService.setCurrentLayer(layer);
     this.mapService.setCurrentForm(form);
     this.mapService.setCurrentFormId(formId);
-    this.mapService.addActives();
+    //this.mapService.addActives();
     this.dialog.closeAll();
   }
 }

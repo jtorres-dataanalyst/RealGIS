@@ -3,7 +3,7 @@
 	<include url="skin/vtourskin.xml" />
 	<events ondoubleclick="js(getPoint());" />
 	<action name="startup" autorun="onstart">
-		loadpanoscene('xml/1648149160.xml','scene_1648149160_0002'); 
+		loadpanoscene('xml/1633463129.xml','scene_1633463129_0000'); 
 		if(startactions !== null, startactions() );
 	</action>
 </krpano>

@@ -1,11 +1,11 @@
 export const environment = {
   production: false,
-  apiUrl: "http://10.0.12.10:8080/REAL_GIS_DESJava/rest",
+  apiUrl: "https://realidad5.com/realgisbarrancamain/rest",
   project: "Barrancabermeja",
-  login: true,
+  login: false,
   version: "3.2",
   portalUrl: "https://gisrealidad5.com/portal/",
-  mapId: "",
+  mapId: "d8cf1f9f770746fe927c1d908e3acf39",
   apiKeyArcGIS: null,
   imagesDate: "01 enero 1990", // use this format: 01 enero 1990
   dashboardUrl:"",
