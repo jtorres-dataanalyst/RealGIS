@@ -27,6 +27,7 @@ export class MapService {
   sceneActiveStart: any;
   view: any;
   layer: any;
+  lastHlookAt: number;
 
   constructor(
     private activeService: ActiveService,
@@ -42,21 +43,19 @@ export class MapService {
 
   activeScene(krpano) {
     let setActiveMarker = () => {
+      // this.newScene = true;
       let active = krpano.get('scene[get(xml.scene)].name');
       let query = this.layer.createQuery();
       query.where = `scene ='${active}'`;
       this.layer.queryFeatures(query)
         .then(function (response) {
           if (response) {
-            // if (this.highlight) {
-            //   this.highlight.remove();
-            // }
             let activeMarker = response.features[0].geometry;
-            this.getHorizontalDirection(krpano, activeMarker);
-            
+            let init = true
+            this.getHorizontalDirection(krpano, activeMarker, init);
+
             this.mapView.goTo(activeMarker); // aca se pasa la geometria del punto
             this.mapView.zoom = 20;
-            //this.highlight = this.view.highlight(response.features[0].attributes.fid); // aca se pasa el fid del punto
           }
         }.bind(this)
         );
@@ -64,31 +63,45 @@ export class MapService {
     krpano.set('events.onnewscene', setActiveMarker);
   }
 
-  getHorizontalDirection(krpano, feature) {
-    let hlookat = () => {
+  drawMarker(feature, hlookat) {
+    this.mapView.graphics.removeAll()
+    const symbol = {
+      type: "picture-marker",
+      url: "assets/img/SVG/RealGISicon_compass.svg",
+      width: 32,
+      height: 32,
+      angle: hlookat
+    };
+
+    let directionGraphic = new Graphic({
+      geometry: feature,
+      //@ts-ignore
+      symbol: symbol,
+    });
+
+    this.mapView.graphics.add(directionGraphic);
+  }
+
+  getHorizontalDirection(krpano, feature, init:boolean) {
+    
+    let viewChange = () => {
+
       // this line is mandatory to get values between 0 and 360
       krpano.call("adjusthlookat(180)");
 
       let hlookat: number = krpano.get('view.hlookat');
-      this.mapView.graphics.removeAll()
+      if (hlookat !== this.lastHlookAt) {
+        console.log("change")
+        this.drawMarker(feature, hlookat);
+        this.lastHlookAt = hlookat;
+      } else if(init) {
+        this.drawMarker(feature, hlookat);
+        init = false
+      }
 
-      const symbol = {
-        type: "picture-marker",
-        url: "assets/img/SVG/RealGISicon_compass.svg",
-        width: 32,
-        height: 32,
-        angle: hlookat
-      };
-
-      let directionGraphic = new Graphic({
-        geometry: feature,
-        //@ts-ignore
-        symbol: symbol,
-      });
-
-      this.mapView.graphics.add(directionGraphic)
     };
-    krpano.set('events.onviewchange', hlookat)
+   
+    krpano.set('events.onviewchange', viewChange)
   }
 
   addMarkersLayer(krpano) {
@@ -144,8 +157,8 @@ export class MapService {
   }
 
   removeMarkers() {
-    this.view.visible = false
-    this.mapView.graphics.removeAll() // ESTO NO ESTA FUNCIONANDO
+    this.view.visible = false;
+    this.mapView.graphics.removeAll();
   }
 
   addActives() {
