@@ -107,7 +107,6 @@ export class MapService {
         };
         this.mapView.hitTest(event, opts).then((response) => {
           if (response.results.length) {
-            console.log(response.results)
             const graphic = response.results[0].graphic;
             let sceneXml = graphic.attributes.xml_origen;
             let sceneName = graphic.attributes.scene;
