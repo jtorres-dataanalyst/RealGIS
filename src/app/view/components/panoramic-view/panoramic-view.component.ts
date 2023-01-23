@@ -9,10 +9,10 @@ declare function embedpano(params): any;
 
 @Component({
   selector: 'app-view-panoramic',
-  templateUrl: './view-panoramic.component.html',
-  styleUrls: ['./view-panoramic.component.css']
+  templateUrl: './panoramic-view.component.html',
+  styleUrls: ['./panoramic-view.component.css']
 })
-export class ViewPanoramicComponent implements OnInit, OnDestroy {
+export class PanoramicViewComponent implements OnInit, OnDestroy {
 
   loaded: Boolean;
 

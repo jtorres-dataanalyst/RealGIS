@@ -28,6 +28,8 @@ export class MapService {
   view: any;
   layer: any;
   lastHlookAt: number;
+  newScene: boolean = false;
+  showPano: boolean = false;
 
   constructor(
     private activeService: ActiveService,
@@ -43,19 +45,19 @@ export class MapService {
 
   activeScene(krpano) {
     let setActiveMarker = () => {
-      // this.newScene = true;
       let active = krpano.get('scene[get(xml.scene)].name');
       let query = this.layer.createQuery();
       query.where = `scene ='${active}'`;
       this.layer.queryFeatures(query)
         .then(function (response) {
           if (response) {
+            this.newScene = true;
             let activeMarker = response.features[0].geometry;
-            let init = true
-            this.getHorizontalDirection(krpano, activeMarker, init);
+
+            this.getHorizontalDirection(krpano, activeMarker);
 
             this.mapView.goTo(activeMarker); // aca se pasa la geometria del punto
-            this.mapView.zoom = 20;
+            this.mapView.zoom = 19;
           }
         }.bind(this)
         );
@@ -80,49 +82,48 @@ export class MapService {
     });
 
     this.mapView.graphics.add(directionGraphic);
+    this.newScene = false;
+    this.lastHlookAt = hlookat;
   }
 
-  getHorizontalDirection(krpano, feature, init:boolean) {
-    
+  getHorizontalDirection(krpano, feature) {
+
     let viewChange = () => {
 
       // this line is mandatory to get values between 0 and 360
       krpano.call("adjusthlookat(180)");
 
       let hlookat: number = krpano.get('view.hlookat');
-      if (hlookat !== this.lastHlookAt) {
-        console.log("change")
+      if (hlookat !== this.lastHlookAt || this.newScene) {
         this.drawMarker(feature, hlookat);
-        this.lastHlookAt = hlookat;
-      } else if(init) {
-        this.drawMarker(feature, hlookat);
-        init = false
-      }
 
+      } 
     };
-   
+
     krpano.set('events.onviewchange', viewChange)
   }
 
   addMarkersLayer(krpano) {
     const groups = this.mapView.layerViews as any; //retorna los grupos dentro del mapa
-    let group
-
+    let group;
+    
+    
     //busca el grupo del HotSpot
     groups.items.map(item => {
+      item.layer.visible = false;
       if (item.layer.title.includes("HotSpot")) {
-        group = item
+        item.layer.visible = true;
+        group = item;
       }
     })
+
 
     this.mapView.layerViews
     this.view = group.layerViews.items[0]
     this.layer = this.view.layer;
     this.layer.outFields = ["*"];
     this.view.visible = true;
-
     this.activeScene(krpano);
-
 
     reactiveUtils.when(() => this.mapView.stationary === true, () => {
       let radius: number;
@@ -144,6 +145,7 @@ export class MapService {
         };
         this.mapView.hitTest(event, opts).then((response) => {
           if (response.results.length) {
+            if(!this.showPano){this.showPano = true;}
             const graphic = response.results[0].graphic;
             let sceneXml = graphic.attributes.xml_origen;
             let sceneName = graphic.attributes.scene;
@@ -158,7 +160,9 @@ export class MapService {
 
   removeMarkers() {
     this.view.visible = false;
+    this.newScene = false
     this.mapView.graphics.removeAll();
+    this.showPano = false;
   }
 
   addActives() {

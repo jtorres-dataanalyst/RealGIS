@@ -25,7 +25,7 @@ export class PrintComponent implements OnInit {
       container: "printContainer",
       // this is gisrealidad5 print service.
       printServiceUrl:
-         "https://gisrealidad5.com/server/rest/services/Utilities/PrintingTools/GPServer/Export%20Web%20Map%20Task" 
+         "https://utility.arcgisonline.com/arcgis/rest/services/Utilities/PrintingTools/GPServer/Export%20Web%20Map%20Task"  //https://gisrealidad5.com/server/rest/services/Utilities/PrintingTools/GPServer/Export%20Web%20Map%20Task
     });
     
   }

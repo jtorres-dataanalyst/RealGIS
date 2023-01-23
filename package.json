@@ -23,6 +23,7 @@
     "@angular/router": "~13.2.6",
     "@arcgis/core": "^4.23.7",
     "@types/arcgis-js-api": "^4.23.1",
+    "angular-split": "^14.1.0",
     "file-saver": "^2.0.5",
     "fs": "0.0.1-security",
     "rxjs": "^6.6.7",

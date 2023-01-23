@@ -38,6 +38,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { ModalNewUserComponent } from './components/modal-new-user/modal-new-user.component';
 import { ConfirmDialogComponent } from "./components/confirm-dialog/confirm-dialog.component";
 import { CloseButtonComponent } from './components/close-button/close-button.component';
+import { AngularSplitModule } from 'angular-split';
 
 
 @NgModule({
@@ -81,7 +82,8 @@ import { CloseButtonComponent } from './components/close-button/close-button.com
         MatTreeModule,
         MatTooltipModule,
         MatTabsModule,
-        MatCheckboxModule
+        MatCheckboxModule,
+        AngularSplitModule
     ]
 })
 export class HomeModule { }

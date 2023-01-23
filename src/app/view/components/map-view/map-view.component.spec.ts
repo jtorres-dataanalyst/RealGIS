@@ -1,6 +1,6 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ViewMapComponent } from './view-map.component';
+import { ViewMapComponent } from './map-view.component';
 
 describe('ViewMapComponent', () => {
   let component: ViewMapComponent;

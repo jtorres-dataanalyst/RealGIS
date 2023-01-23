@@ -28,7 +28,7 @@ export class HomeComponent implements OnInit {
     protected panoramicService: PanoramicService,
     protected dialog: MatDialog,
     protected loginService: LoginService,
-    protected mapService: MapService,
+    public mapService: MapService,
     public domSanitizer: DomSanitizer,
   ) { }
 
@@ -79,6 +79,10 @@ export class HomeComponent implements OnInit {
     if (this.panoramicService.getCreateActive())
       this.panoramicService.setCreateActive(false);
     else this.panoramicService.setCreateActive(true);
+  }
+
+  selectScene(){
+
   }
 
 }

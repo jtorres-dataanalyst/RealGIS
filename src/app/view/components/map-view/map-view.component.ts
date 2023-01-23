@@ -13,17 +13,17 @@ import Point from '@arcgis/core/geometry/Point';
 import ScaleBar from '@arcgis/core/widgets/ScaleBar';
 import { environment } from "../../../../environments/environment";
 import { HomeBarComponent } from "../../../widgets/home-bar/home-bar.component";
-import { WidgetDirective } from "./../../../widgets/directiva/directive-widget.directive";
+import { WidgetDirective } from "../../../widgets/directiva/directive-widget.directive";
 import Legend from "@arcgis/core/widgets/Legend";
 import Expand from "@arcgis/core/widgets/Expand";
 
 @Component({
   selector: 'app-view-map',
-  templateUrl: './view-map.component.html',
-  styleUrls: ['./view-map.component.css'],
+  templateUrl: './map-view.component.html',
+  styleUrls: ['./map-view.component.css'],
 })
 
-export class ViewMapComponent implements OnInit {
+export class MapViewComponent implements OnInit {
   public view: any = null;
   measureLineActive = false;
   measurePolygonActive = false;
