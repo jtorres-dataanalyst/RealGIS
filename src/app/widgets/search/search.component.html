@@ -4,17 +4,17 @@
   <mat-tab-group [(selectedIndex)]="selectForm">
     <mat-tab label="Catastral" *ngIf="viewCatastral">
       <form class="divCatastral" [formGroup]="catastralForm" (input)="inputForm($event)">
-        <mat-form-field appearance="legacy">
+        <mat-form-field>
           <mat-label>Cédula Catastral Anterior</mat-label>
           <input matInput placeholder="Cédula Catastral Anterior" formControlName="codigo_ant">
         </mat-form-field>
         <br>
-        <mat-form-field appearance="legacy">
+        <mat-form-field>
           <mat-label>Código Predial Nacional</mat-label>
           <input matInput placeholder="Código Predial Nacional" formControlName="codigo">
         </mat-form-field>
         <br>
-        <mat-form-field appearance="legacy">
+        <mat-form-field>
           <mat-label>Matrícula Inmobiliaria</mat-label>
           <input matInput placeholder="Matrícula Inmobiliaria" formControlName="matricula">
         </mat-form-field>
@@ -54,7 +54,7 @@
           </mat-select>
         </mat-form-field>
         <br>
-        <mat-form-field appearance="legacy">
+        <mat-form-field>
           <mat-label>Valor</mat-label>
           <input matInput placeholder="Valor" formControlName="valor">
         </mat-form-field>

@@ -3,11 +3,11 @@
     <span mat-dialog-title align="center" class="title"><img src="assets/img/realgis_icono.ico" alt="logo"
             class="icon">Iniciar Sesión</span>
     <mat-dialog-content class="login">
-        <mat-form-field appearance="legacy">
+        <mat-form-field>
             <input matInput [disabled]="false" placeholder="Usuario" [(ngModel)]="user">
             <mat-icon matPrefix style="margin-right: 5px;">person</mat-icon>
         </mat-form-field>
-        <mat-form-field appearance="legacy">
+        <mat-form-field>
             <mat-icon matPrefix style="margin-right: 5px;">lock</mat-icon>
             <input matInput [type]="hide ? 'password' : 'text'" placeholder="Contraseña" [(ngModel)]="pass">
 

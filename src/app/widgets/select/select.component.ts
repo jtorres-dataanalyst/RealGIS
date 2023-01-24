@@ -14,7 +14,7 @@ import * as geometryEngineAsync from "@arcgis/core/geometry/geometryEngineAsync"
 })
 export class SelectComponent implements OnInit, OnDestroy {
   selectForm = new FormGroup({
-    selectionForm: new FormControl('')
+    selectionForm: new FormControl('') as any
   });
 
   sketchGraphic = new GraphicsLayer();

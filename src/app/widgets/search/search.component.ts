@@ -10,10 +10,10 @@ import { environment } from "../../../environments/environment";
 })
 export class SearchComponent implements OnInit, OnDestroy {
   sqlForm = new FormGroup({
-    capa: new FormControl('', Validators.required),
-    atributo: new FormControl('', Validators.required),
-    condicion: new FormControl('', Validators.required),
-    valor: new FormControl('', Validators.required),
+    capa: new FormControl('', Validators.required) as any, 
+    atributo: new FormControl('', Validators.required) as any,
+    condicion: new FormControl('', Validators.required)as any,
+    valor: new FormControl('', Validators.required) as any,
   });
 
   catastralForm = new FormGroup({
@@ -155,9 +155,9 @@ export class SearchComponent implements OnInit, OnDestroy {
     Object.keys(this.catastralForm.controls).forEach(element => {
       this.catastralForm.controls[element].enable();
     });
-    if (this.highlightItem){
+    if (this.highlightItem) {
       this.highlightItem.remove()
-    } 
+    }
 
   }
 

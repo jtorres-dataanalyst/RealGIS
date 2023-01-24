@@ -1,25 +1,23 @@
-
-.styleBar{
+.styleBar {
     display: inline-grid;
     background-color: #ffffff7c;
+    width: 48px;
     height: auto;
-    width: 30px;
     margin-left: 0px;
     border-radius: 15px;
-
 }
 
-.buttonBar{
-height: 30px;
-    width: 30px;
+.buttonBar {
+    /* height: 30px;
+    width: 30px; */
     margin-bottom: 5px;
 }
 
-.iconButton{
+.iconButton {
     border-radius: 50%;
 }
 
-.zoomSlider{
-    right: 9px;
-
+mat-slider {
+    transform: rotate(-90deg);
+    right: 40px
 }

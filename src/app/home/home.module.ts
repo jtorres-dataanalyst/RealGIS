@@ -1,9 +1,7 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
-import { FlexLayoutModule } from "@angular/flex-layout";
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { HomeComponent } from "./components/home/home.component";
@@ -67,7 +65,6 @@ import { AngularSplitModule } from 'angular-split';
     imports: [
         CommonModule,
         BrowserAnimationsModule,
-        FlexLayoutModule,
         MaterialModule,
         FormsModule,
         MatIconModule,
