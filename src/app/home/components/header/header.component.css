@@ -6,7 +6,7 @@
   /* background: #264b84; */
 }
 
-.version{
+.version {
   vertical-align: bottom;
   font-size: x-small;
   position: bottom;
@@ -17,23 +17,34 @@
   flex: 1 1 auto;
 }
 
-.menuLogin{
+.menuLogin {
   text-align: center;
 }
 
-.widgetButton{
-  height: 40px;
-    width: 40px;
-    margin-right: 5px;
+.icon {
+  height: 38px;
+  width: 38px;
 }
 
-.widgetsButtons{
-  max-width: 500px;
-    display: flex;
-    justify-content: space-between;
-    overflow: auto;
+.widgetButton + .widgetButton {
+  margin-left: 5px;
 }
 
-.my-outlined-dialog{
+.widgetsButtons {
+  display: flex;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.widgetButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 38px;
+  height: 38px;
+
+}
+
+.my-outlined-dialog {
   padding: 0%;
 }

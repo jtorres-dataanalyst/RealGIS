@@ -95,8 +95,6 @@ export class MapViewComponent implements OnInit {
   }
 
   addWidgets() {
-    
-
     let legend = new Legend({
       container: document.createElement("div"),
       view: this.view,

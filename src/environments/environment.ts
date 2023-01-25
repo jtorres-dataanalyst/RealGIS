@@ -9,6 +9,7 @@ export const environment = {
   apiKeyArcGIS: null,
   imagesDate: "01 enero 1990", // use this format: 01 enero 1990
   dashboardUrl:"https://gisrealidad5.com/portal/apps/dashboards/61d7a67b96474fc09a40c89ca284bf7d",
+  documentationUrl:"https://drive.google.com/file/d/1a1nHHbRTxpW2emJ2EqGXbiKfciuRICR7/view?usp=sharing",
   modules: {
     view360: true,
     baseMapGallery: true,

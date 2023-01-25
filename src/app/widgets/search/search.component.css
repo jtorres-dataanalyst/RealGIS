@@ -1,6 +1,6 @@
-.Search{
+.search{
     width: auto;
-    max-height: 350px;
+    overflow-y: hidden;
 }
 
 .actionsButtons{

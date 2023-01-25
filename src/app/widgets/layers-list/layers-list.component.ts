@@ -38,8 +38,6 @@ export class LayersListComponent implements OnInit {
         });
       }
     });
-
-    document.getElementById("DialogLayersList").setAttribute("style", "transform: none;padding: 0px;")
   }
 
 }

@@ -24,10 +24,10 @@ export class HomeBarComponent implements OnInit {
   compass: Compass;
   compassRotation: number;
 
-  constructor(iconRegistry: MatIconRegistry, sanitizer: DomSanitizer, public mapService: MapService, public homeComponent:HomeComponent) {
+  constructor(iconRegistry: MatIconRegistry, sanitizer: DomSanitizer, public mapService: MapService, public homeComponent: HomeComponent) {
     iconRegistry.addSvgIconInNamespace("homeBar", "compass", sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/RealGISicon_compass.svg"));
-    iconRegistry.addSvgIconInNamespace("homeBar", "locate", sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/RealGISicon_locate.svg")); 
-    iconRegistry.addSvgIcon("home", sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/RealGISicon_home.svg"));
+    iconRegistry.addSvgIconInNamespace("homeBar", "locate", sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/RealGISicon_locate.svg"));
+    iconRegistry.addSvgIconInNamespace("homeBar", "home", sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/RealGISicon_home.svg"));
     iconRegistry.addSvgIconInNamespace("homeBar", "left", sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/RealGISicon_arrow_left.svg"));
     iconRegistry.addSvgIconInNamespace("homeBar", "rigth", sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/RealGISicon_arrow_rigth.svg"));
     iconRegistry.addSvgIconInNamespace("homeBar", "zoomin", sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/RealGISicon_add.svg"));
@@ -83,12 +83,12 @@ export class HomeBarComponent implements OnInit {
     this.home.go();
   }
 
-  resetNorth(){
+  resetNorth() {
     this.compass.reset()
   }
 
-  watchNorth(){
-    const view =  this.mapService.getViewMap()
+  watchNorth() {
+    const view = this.mapService.getViewMap()
     reactiveUtils.watch(() => view.rotation, (rotation) => {
       this.compassRotation = rotation
     }

@@ -23,8 +23,6 @@ export class OverviewMapComponent implements OnInit {
     this.createOveriew().then(() => {
       this.setUp()
     })
-    document.getElementById("DialogOverview").setAttribute("style",
-      "transform: none; padding: 0px; height: auto; width: auto; position: absolute; left: 12px; bottom: 56px;")
   }
 
   createOveriew() {

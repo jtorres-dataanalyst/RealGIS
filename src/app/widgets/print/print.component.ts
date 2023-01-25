@@ -15,12 +15,10 @@ export class PrintComponent implements OnInit {
 
   ngOnInit(): void {
     this.setUpPrint()
-    document.getElementById("DialogPrint").setAttribute("style",
-      "transform: none; padding: 0px") // height: auto; width: auto; position: absolute; left: 12px; bottom: 56px;"
   }
 
   setUpPrint(){
-    const print = new Print({
+      new Print({
       view: this.mapService.getViewMap(),
       container: "printContainer",
       // this is gisrealidad5 print service.

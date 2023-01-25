@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import Measurement from "@arcgis/core/widgets/Measurement";
 import { MapService } from "../../view/services/map.service";
 
@@ -7,28 +7,27 @@ import { MapService } from "../../view/services/map.service";
   templateUrl: './measurement.component.html',
   styleUrls: ['./measurement.component.css']
 })
-export class MeasurementComponent implements OnInit {
+export class MeasurementComponent implements OnInit, OnDestroy {
 
   measurementWidget = new Measurement();
 
   constructor(protected mapService: MapService) { }
+  ngOnDestroy(): void {
+    this.measurementWidget.clear();
+  }
 
   ngOnInit(): void {
-    document.getElementById("DialogMeasurement").setAttribute("style", "transform: none;padding: 0px;height: auto;width: auto;position: absolute;left: 1%;top: 30%;");
     this.measurementWidget.view = this.mapService.getViewMap();
     this.measurementWidget.areaUnit = "metric";
     this.measurementWidget.linearUnit = "metric";
     this.measurementWidget.container = 'measurementWidget';
   }
 
-  measureDistance(){
+  measureDistance() {
     this.measurementWidget.activeTool = "distance";
   }
 
-  measureArea(){
+  measureArea() {
     this.measurementWidget.activeTool = "area";
   }
-
-  
-
 }

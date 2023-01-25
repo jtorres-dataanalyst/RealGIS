@@ -16,16 +16,9 @@ export class AddLayerComponent implements OnInit {
   uploadStatus: string;
   portalUrl = environment.portalUrl;
 
-  constructor(protected mapService: MapService) {}
+  constructor(protected mapService: MapService) { }
 
-  ngOnInit(): void {
-    document
-      .getElementById('DialogAddLayer')
-      .setAttribute(
-        'style',
-        'transform: none;padding: 0px;height: auto;width: auto;position: absolute;left: 1%;top: 50%;'
-      );
-  }
+  ngOnInit(){}
 
   uploadFile(e) {
     let fileName = e.target.value.toLowerCase().split('.');

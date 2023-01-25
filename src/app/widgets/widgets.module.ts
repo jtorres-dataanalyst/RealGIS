@@ -26,7 +26,6 @@ import { MeasurementComponent } from './measurement/measurement.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { AddLayerComponent } from './add-layer/add-layer.component';
 import { OverviewMapComponent } from './overview-map/overview-map.component';
-import { MapService } from '../view/services/map.service';
 import { PrintComponent } from './print/print.component';
 
 @NgModule({
