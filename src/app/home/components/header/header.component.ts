@@ -43,6 +43,15 @@ export class HeaderComponent implements OnInit {
   addLayer: ComponentType<any> = AddLayerComponent;
   overView: ComponentType<any> = OverviewMapComponent;
   print: ComponentType<any> = PrintComponent;
+  //Posiciones predefinidas para la apertura de los widgets
+  position = {
+    topRight: {top: '75px', right: '20px'},
+    bottomRight: {bottom: '60px', right: '75px'},
+    topLeft: {top: '75px', left: '20px'},
+    bottomLeft: {bottom: '60px', left: '20px'},
+    middleLeft:{ left:'20px'},
+    top:{top: '75px'}
+  };
 
   constructor(
     public mapService: MapService,
@@ -81,9 +90,9 @@ export class HeaderComponent implements OnInit {
 
   }
 
-  openDialog(id: string, component: ComponentType<unknown>) {
+  openDialog(id: string, component: ComponentType<unknown>, position?: {}) {
     if (!document.getElementById(id)) {
-      this.dialog.open(component, { id: id, autoFocus: false, hasBackdrop: false });
+      this.dialog.open(component, { id: id, autoFocus: false, hasBackdrop: false, position: position });
     } else {
       this.dialog.getDialogById(id).close()
     }

@@ -35,7 +35,6 @@ import { ModalFormUserComponent } from './components/modal-form-user/modal-form-
 import { MatTabsModule } from '@angular/material/tabs';
 import { ModalNewUserComponent } from './components/modal-new-user/modal-new-user.component';
 import { ConfirmDialogComponent } from "./components/confirm-dialog/confirm-dialog.component";
-import { CloseButtonComponent } from './components/close-button/close-button.component';
 import { AngularSplitModule } from 'angular-split';
 
 
@@ -60,7 +59,6 @@ import { AngularSplitModule } from 'angular-split';
         ModalFormUserComponent,
         ModalNewUserComponent,
         ConfirmDialogComponent,
-        CloseButtonComponent
     ],
     imports: [
         CommonModule,

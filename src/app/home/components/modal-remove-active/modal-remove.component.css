@@ -25,6 +25,5 @@ tr.mat-mdc-row{
 
   .close-button{
     float: right;
-    top:-24px;
-    right:-24px;
+    z-index: 100;
   }

@@ -32,9 +32,7 @@
 </div>
 <div id="results" class="listResults" *ngIf="resultSelect.length>0">
   <div id="results" class="results">
-    <div class=" titleResult">
-      <p id="titleResultado">Resultados</p>
-    </div>
+    <div class=" titleResult">Resultados</div>
   </div>
   <mat-accordion>
     <mat-expansion-panel *ngFor="let group of resultSelect" [disabled]="clickButton" (click)="clickButton=false">

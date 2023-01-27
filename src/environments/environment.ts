@@ -2,8 +2,8 @@ export const environment = {
   production: false,
   apiUrl: "http://10.0.12.10:8080/REAL_GIS_DESJava/rest",
   project: "Desarrollo",
-  login: false,
-  version: "3.2",
+  login: true,
+  version: "3.3", //Migrated to angular v15
   portalUrl: "https://gisrealidad5.com/portal/",
   mapId: "d8cf1f9f770746fe927c1d908e3acf39", //Barranca
   apiKeyArcGIS: null,

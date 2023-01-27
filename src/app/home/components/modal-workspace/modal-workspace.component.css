@@ -1,5 +1,5 @@
-.colorRed{
-  color:red
+.colorRed {
+  color: red
 }
 
 .example-tree-invisible {
@@ -25,12 +25,11 @@
  * Leaf nodes need to have padding so as to align with other non-leaf nodes
  * under the same parent.
  */
-.example-tree div[role=group] > .mat-tree-node {
+.example-tree div[role=group]>.mat-tree-node {
   padding-left: 40px;
 }
 
 .close-button {
   float: right;
-  top: -24px;
-  right: -24px;
+  z-index: 100;
 }

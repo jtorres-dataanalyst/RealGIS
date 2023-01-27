@@ -37,14 +37,19 @@
 
 }
 
+.infoIcon{
+  width: 25px ;
+  height: 25px;
+}
+
 .menuActions{
   display: contents;
 }
 
 /* este es el divisor, las clases son priopias de angular */
 .mat-divider-vertical {
-  margin-left: 7px;
-  margin-right: 7px;
+  margin-right: 5px;
+  margin-left: 10px;
   border-right-color:white;
 }
 

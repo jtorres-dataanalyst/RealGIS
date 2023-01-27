@@ -16,8 +16,7 @@ th.mat-mdc-header-cell:last-of-type, td.mat-mdc-cell:last-of-type {
 
 .close-button {
   float: right;
-  top: -24px;
-  right: -24px;
+  z-index: 100;
 }
 
 .spinner {
