@@ -40,7 +40,7 @@ export class HomeBarComponent implements OnInit {
     this.controlZoom = new Zoom({
       view: this.mapService.getViewMap()
     });
-    this.valorZoom = this.mapService.getViewMap().zoom;
+    // this.valorZoom = this.mapService.getViewMap().zoom;
     this.location = new Locate({
       view: this.mapService.getViewMap(),
       graphic: new Graphic({
@@ -71,8 +71,8 @@ export class HomeBarComponent implements OnInit {
     this.controlZoom.zoomOut();
   }
 
-  changeZoom(event) {
-    this.mapService.getViewMap().zoom = event.value;
+  changeZoom(value:number) {
+    this.mapService.getViewMap().zoom = value;
   }
 
   locate() {

@@ -12,11 +12,10 @@
   <button mat-icon-button class="buttonBar" (click)="zoomIn()">
     <mat-icon svgIcon="homeBar:zoomin" class="iconButton" style="BACKGROUND-COLOR: WHITE;"></mat-icon>
   </button>
-  <!-- TODO: The 'vertical' property no longer exists -->
-  <mat-slider color="primary" min="0" max="23" #ngSlider><input matSliderThumb
-      value="{{mapService.getViewMap().zoom}}"
-      (input)="changeZoom({source: ngSliderThumb, parent: ngSlider, value: ngSliderThumb.value})"
-      #ngSliderThumb="matSliderThumb" /></mat-slider>
+  <div class="slidecontainer">
+    <input type="range" min="0" max="23" [value]="mapService.getViewMap().zoom" class="rotated" #ref
+      (input)="changeZoom(ref.value)">
+  </div>
   <button mat-icon-button class="buttonBar" (click)="zoomOut()">
     <mat-icon svgIcon="homeBar:zoomout" class="iconButton" style="BACKGROUND-COLOR: WHITE;"></mat-icon>
   </button>

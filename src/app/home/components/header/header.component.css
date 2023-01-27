@@ -5,14 +5,6 @@
   vertical-align: middle;
   /* background: #264b84; */
 }
-
-.version {
-  vertical-align: bottom;
-  font-size: x-small;
-  position: bottom;
-  color: rgb(250, 250, 250);
-}
-
 .first_spacer {
   flex: 1 1 auto;
 }
@@ -26,7 +18,7 @@
   width: 38px;
 }
 
-.widgetButton + .widgetButton {
+.widgetButton+.widgetButton {
   margin-left: 5px;
 }
 
@@ -45,6 +37,22 @@
 
 }
 
-.my-outlined-dialog {
-  padding: 0%;
+.menuActions{
+  display: contents;
+}
+
+/* este es el divisor, las clases son priopias de angular */
+.mat-divider-vertical {
+  margin-left: 7px;
+  margin-right: 7px;
+  border-right-color:white;
+}
+
+/* this is deprecated, revisar en futuro. daniel silva  */
+::ng-deep .menu .mat-mdc-menu-content{
+  padding: 0px !important;
+}
+
+::ng-deep .menu.mat-mdc-menu-panel{
+  top:15px;
 }
