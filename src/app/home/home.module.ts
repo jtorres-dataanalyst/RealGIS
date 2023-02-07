@@ -1,9 +1,7 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
-import { FlexLayoutModule } from "@angular/flex-layout";
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { HomeComponent } from "./components/home/home.component";
@@ -37,7 +35,7 @@ import { ModalFormUserComponent } from './components/modal-form-user/modal-form-
 import { MatTabsModule } from '@angular/material/tabs';
 import { ModalNewUserComponent } from './components/modal-new-user/modal-new-user.component';
 import { ConfirmDialogComponent } from "./components/confirm-dialog/confirm-dialog.component";
-import { CloseButtonComponent } from './components/close-button/close-button.component';
+import { AngularSplitModule } from 'angular-split';
 
 
 @NgModule({
@@ -61,12 +59,10 @@ import { CloseButtonComponent } from './components/close-button/close-button.com
         ModalFormUserComponent,
         ModalNewUserComponent,
         ConfirmDialogComponent,
-        CloseButtonComponent
     ],
     imports: [
         CommonModule,
         BrowserAnimationsModule,
-        FlexLayoutModule,
         MaterialModule,
         FormsModule,
         MatIconModule,
@@ -81,7 +77,8 @@ import { CloseButtonComponent } from './components/close-button/close-button.com
         MatTreeModule,
         MatTooltipModule,
         MatTabsModule,
-        MatCheckboxModule
+        MatCheckboxModule,
+        AngularSplitModule
     ]
 })
 export class HomeModule { }

@@ -11,7 +11,7 @@ import Basemap from "@arcgis/core/Basemap";
   styleUrls: ['./basemap-gallery.component.css']
 })
 export class BasemapGalleryComponent implements OnInit {
-basemapGallery: BasemapGallery;
+  basemapGallery: BasemapGallery;
   constructor(public mapService: MapService) { }
 
   ngOnInit(): void {
@@ -22,10 +22,8 @@ basemapGallery: BasemapGallery;
     });
     this.basemapGallery = new BasemapGallery({
       view: this.mapService.getViewMap(),
-     // source: [basemapCCH, Basemap.fromId("topo-vector"), Basemap.fromId("oceans"), Basemap.fromId("osm"), Basemap.fromId("terrain"), Basemap.fromId("streets-vector"), Basemap.fromId("streets-night-vector")],
       container: 'divBasemapGallery'
     });
-    document.getElementById("DialogBasemapGallery").setAttribute("style", "transform: none;padding: 0px;");
   }
 
 }

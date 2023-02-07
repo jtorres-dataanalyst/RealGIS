@@ -1,49 +1,52 @@
-.Search{
-    width: auto;
-    max-height: 350px;
+.search {
+  width: auto;
+  overflow-y: hidden;
+  height: auto;
 }
 
-.actionsButtons{
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    padding: 10px 0px 5px 0px;
+.actionsButtons {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 10px 0px 5px 0px;
 }
 
-.buttonAction{
-background-color: rgb(0,74,137);
-        color: white;
-        border: none;
-        text-decoration: none;
-        font-size: 14px;
-        text-align: center;
-        border-radius: 3px;
+.buttonAction {
+  background-color: rgb(0, 74, 137);
+  color: white;
+  border: none;
+  text-decoration: none;
+  font-size: 14px;
+  text-align: center;
+  border-radius: 3px;
 }
 
-.titleResult{
-    background-color: rgb(0,74,137);
-    color: white;
-    text-align: center;
-    height: 35px;
-    display: flex;
-    flex-direction: column-reverse;
-  }
+.titleResult {
+  background-color: rgb(0, 74, 137);
+  color: white;
+  text-align: center;
+  height: 35px;
+  display: flex;
+  flex-direction: column-reverse;
+}
 
-  .listResults{
-    height: 200px;
-    background-color: white;
-    overflow-y: auto;
-  }
+.listResults {
+  height: 200px;
+  background-color: white;
+  overflow-y: auto;
+}
 
-  .divCatastral{
-    text-align: center;
-  }
-  .divAvanzada{
-    text-align: center;
-    padding: 20px;
-  }
+.divCatastral {
+  text-align: center;
+  padding: 20px;
+}
 
-  .itemResult{
-    display: flex;
-    justify-content: space-evenly;
-  }
+.divAvanzada {
+  text-align: center;
+  padding: 20px;
+}
+
+.itemResult {
+  display: flex;
+  justify-content: space-evenly;
+}

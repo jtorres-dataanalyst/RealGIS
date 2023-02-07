@@ -1,4 +1,6 @@
-<app-close-button></app-close-button>
+<button mat-icon-button class="close-button" [mat-dialog-close]="true">
+  <mat-icon class="close-icon">close</mat-icon>
+</button>
 <h1 mat-dialog-title>Nuevo Formulario</h1>
 
 <mat-dialog-content class="form-active">
@@ -22,4 +24,3 @@
   <button mat-raised-button (click)='createForm()'>Crear</button>
   <button mat-raised-button (click)='closeMe()' cdkFocusInitial>Cancelar</button>
 </mat-dialog-actions>
-

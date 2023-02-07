@@ -1,4 +1,6 @@
-<app-close-button></app-close-button>
+<button mat-icon-button class="close-button" [mat-dialog-close]="true">
+  <mat-icon class="close-icon">close</mat-icon>
+</button>
 <h1 mat-dialog-title *ngIf="edit" align="center">Editar usuario</h1>
 <h1 mat-dialog-title *ngIf="!edit" align="center">Crear nuevo usuario</h1>
 <div mat-dialog-content>

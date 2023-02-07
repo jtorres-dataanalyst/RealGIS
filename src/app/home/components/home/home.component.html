@@ -1,8 +1,14 @@
 <app-header></app-header>
 <main>
-    <app-view-map *ngIf="activatedViewMap"></app-view-map>
-    <app-view-panoramic *ngIf="activatedViewPanoramic"></app-view-panoramic>
-    <iframe class="dashboard" *ngIf="activatedViewDashboard"
-        [src]="safeUrl"></iframe>
+    <as-split direction="horizontal" > 
+        <as-split-area [size]="50" *ngIf="activatedViewMap">
+            <app-view-map ></app-view-map>
+        </as-split-area>
+        <as-split-area [size]="50" *ngIf="activatedViewPanoramic" [ngClass]="mapService.showPano? 'show' : 'hide'" >
+            <app-view-panoramic ></app-view-panoramic>
+        </as-split-area>
+    </as-split>
+
+    <iframe class="dashboard" *ngIf="activatedViewDashboard" [src]="safeUrl"></iframe>
 </main>
-<app-footer id="footer"></app-footer> 
+<app-footer id="footer"></app-footer>

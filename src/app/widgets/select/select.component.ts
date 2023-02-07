@@ -14,7 +14,7 @@ import * as geometryEngineAsync from "@arcgis/core/geometry/geometryEngineAsync"
 })
 export class SelectComponent implements OnInit, OnDestroy {
   selectForm = new FormGroup({
-    selectionForm: new FormControl('')
+    selectionForm: new FormControl('') as any
   });
 
   sketchGraphic = new GraphicsLayer();
@@ -32,9 +32,7 @@ export class SelectComponent implements OnInit, OnDestroy {
     this.clearResults();
   }
 
-  ngOnInit(): void {
-    document.getElementById("DialogSelect").setAttribute("style", "transform: none;padding: 0px;height: auto;width: auto;position: absolute;left: 1%;top: 50%;");
-  }
+  ngOnInit(): void {}
 
   startSelect() {
     const sketch = new SketchViewModel({

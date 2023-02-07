@@ -15,17 +15,15 @@ export class PrintComponent implements OnInit {
 
   ngOnInit(): void {
     this.setUpPrint()
-    document.getElementById("DialogPrint").setAttribute("style",
-      "transform: none; padding: 0px") // height: auto; width: auto; position: absolute; left: 12px; bottom: 56px;"
   }
 
   setUpPrint(){
-    const print = new Print({
+      new Print({
       view: this.mapService.getViewMap(),
       container: "printContainer",
       // this is gisrealidad5 print service.
       printServiceUrl:
-         "https://gisrealidad5.com/server/rest/services/Utilities/PrintingTools/GPServer/Export%20Web%20Map%20Task" 
+         "https://utility.arcgisonline.com/arcgis/rest/services/Utilities/PrintingTools/GPServer/Export%20Web%20Map%20Task"  //https://gisrealidad5.com/server/rest/services/Utilities/PrintingTools/GPServer/Export%20Web%20Map%20Task
     });
     
   }

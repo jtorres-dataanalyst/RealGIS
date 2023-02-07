@@ -10,10 +10,10 @@ import { environment } from "../../../environments/environment";
 })
 export class SearchComponent implements OnInit, OnDestroy {
   sqlForm = new FormGroup({
-    capa: new FormControl('', Validators.required),
-    atributo: new FormControl('', Validators.required),
-    condicion: new FormControl('', Validators.required),
-    valor: new FormControl('', Validators.required),
+    capa: new FormControl('', Validators.required) as any, 
+    atributo: new FormControl('', Validators.required) as any,
+    condicion: new FormControl('', Validators.required)as any,
+    valor: new FormControl('', Validators.required) as any,
   });
 
   catastralForm = new FormGroup({
@@ -35,7 +35,6 @@ export class SearchComponent implements OnInit, OnDestroy {
   constructor(protected mapService: MapService) { }
 
   ngOnInit(): void {
-    document.getElementById("DialogSearch").setAttribute("style", "transform: none;padding: 0px;height: auto;width: auto;position: absolute;left: 1%;top: 15%;");
     this.layers = this.mapService.getViewMap().map.layers;
   }
 
@@ -63,7 +62,6 @@ export class SearchComponent implements OnInit, OnDestroy {
             }).then((response) => {
               if (this.searchResults.length == 0) {
                 this.progressBar = false;
-                console.log(response.features[0]);
                 if (response.features.length != 0) {
                   this.searchResults = response.features;
                   this.noResults = false;
@@ -150,14 +148,15 @@ export class SearchComponent implements OnInit, OnDestroy {
     this.searchResults = [];
     this.progressBar = false;
     this.validCatastral = false;
+    this.noResults = false;
     this.sqlForm.setValue({ capa: "", atributo: "", condicion: "", valor: "" });
     this.catastralForm.setValue({ codigo_ant: "", codigo: "", matricula: "" });
     Object.keys(this.catastralForm.controls).forEach(element => {
       this.catastralForm.controls[element].enable();
     });
-    if (this.highlightItem){
+    if (this.highlightItem) {
       this.highlightItem.remove()
-    } 
+    }
 
   }
 

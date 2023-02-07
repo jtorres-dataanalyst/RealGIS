@@ -1,20 +1,19 @@
-<app-title-bar [title]='"Busqueda"' [icon]="'assets/img/SVG/searchIcon.svg'"
-  [styleBar]="{'background-color': 'rgb(0,74,137)'}"></app-title-bar>
-<div id="divSearch" class="Search">
+<app-title-bar [title]='"Busqueda"' [icon]="'assets/img/SVG/searchIcon.svg'"></app-title-bar>
+<div id="divSearch" class="search">
   <mat-tab-group [(selectedIndex)]="selectForm">
     <mat-tab label="Catastral" *ngIf="viewCatastral">
       <form class="divCatastral" [formGroup]="catastralForm" (input)="inputForm($event)">
-        <mat-form-field appearance="legacy">
+        <mat-form-field>
           <mat-label>Cédula Catastral Anterior</mat-label>
           <input matInput placeholder="Cédula Catastral Anterior" formControlName="codigo_ant">
         </mat-form-field>
         <br>
-        <mat-form-field appearance="legacy">
+        <mat-form-field>
           <mat-label>Código Predial Nacional</mat-label>
           <input matInput placeholder="Código Predial Nacional" formControlName="codigo">
         </mat-form-field>
         <br>
-        <mat-form-field appearance="legacy">
+        <mat-form-field>
           <mat-label>Matrícula Inmobiliaria</mat-label>
           <input matInput placeholder="Matrícula Inmobiliaria" formControlName="matricula">
         </mat-form-field>
@@ -54,52 +53,56 @@
           </mat-select>
         </mat-form-field>
         <br>
-        <mat-form-field appearance="legacy">
+        <mat-form-field>
           <mat-label>Valor</mat-label>
           <input matInput placeholder="Valor" formControlName="valor">
         </mat-form-field>
       </form>
     </mat-tab>
   </mat-tab-group>
+  <div class="actionsButtons">
+    <button mat-raised-button class="buttonAction" (click)="searchFeatures()" type="submit"
+      [disabled]="!(this.sqlForm.valid || this.validCatastral)">Buscar</button>
+    <button mat-raised-button class="buttonAction" (click)="clear()">Limpiar</button>
+  </div>
 </div>
 
-<div class="actionsButtons">
-  <button mat-raised-button class="buttonAction" (click)="searchFeatures()" type="submit"
-    [disabled]="!(this.sqlForm.valid || this.validCatastral)">Buscar</button>
-  <button mat-raised-button class="buttonAction" (click)="clear()">Limpiar</button>
-</div>
-<div class="titleResult">
-  <p id="titleResultado">
-    <b>Resultados</b>
-    <b *ngIf="searchResults.length > 0 && searchResults.length <= 1000"> ({{searchResults.length}}) </b>
-    <b *ngIf="searchResults.length > 1000"> (>1000) </b>
-  </p>
 
-</div>
-<div id="results" class="listResults">
-  <mat-progress-bar mode="indeterminate" *ngIf="progressBar"></mat-progress-bar>
-  <mat-list #results>
-    <mat-list-item *ngFor="let result of searchResults" class="itemResult">
-      {{result.layer.title}}.{{result.uid}}
-      <button mat-icon-button [matMenuTriggerFor]="menu">
-        <mat-icon>more_horiz</mat-icon>
-      </button>
-      <mat-menu #menu="matMenu">
-        <button mat-menu-item (click)="viewAttributesFeature(result)">
-          <mat-icon>table_rows</mat-icon>
-          <span>Ver Atributos</span>
+
+
+<div *ngIf="progressBar || searchResults.length>0 || noResults">
+  <div class="titleResult">
+    <p id="titleResultado">Resultados
+      <b *ngIf="searchResults.length > 0 && searchResults.length <= 1000"> ({{searchResults.length}}) </b>
+      <b *ngIf="searchResults.length > 1000"> (>1000) </b>
+    </p>
+
+  </div>
+  <div id="results" class="listResults">
+    <mat-progress-bar mode="indeterminate" *ngIf="progressBar"></mat-progress-bar>
+    <mat-list #results>
+      <mat-list-item *ngFor="let result of searchResults" class="itemResult">
+        {{result.layer.title}}.{{result.uid}}
+        <button mat-icon-button [matMenuTriggerFor]="menu">
+          <mat-icon>more_horiz</mat-icon>
         </button>
-        <button mat-menu-item (click)="zoomFeature(result)">
-          <mat-icon>zoom_in_map</mat-icon>
-          <span>Acercar</span>
-        </button>
-        <button mat-menu-item (click)="removeFeature(result)">
-          <mat-icon>remove</mat-icon>
-          <span>Limpiar Selección</span>
-        </button>
-      </mat-menu>
-    </mat-list-item>
-  </mat-list>
-  <p *ngIf="noResults">No se encontraron resultados</p>
-  <p *ngIf="noResults">con los parametros dados</p>
+        <mat-menu #menu="matMenu">
+          <button mat-menu-item (click)="viewAttributesFeature(result)">
+            <mat-icon>table_rows</mat-icon>
+            <span>Ver Atributos</span>
+          </button>
+          <button mat-menu-item (click)="zoomFeature(result)">
+            <mat-icon>zoom_in_map</mat-icon>
+            <span>Acercar</span>
+          </button>
+          <button mat-menu-item (click)="removeFeature(result)">
+            <mat-icon>remove</mat-icon>
+            <span>Limpiar Selección</span>
+          </button>
+        </mat-menu>
+      </mat-list-item>
+    </mat-list>
+    <p *ngIf="noResults">No se encontraron resultados</p>
+    <p *ngIf="noResults">con los parametros dados</p>
+  </div>
 </div>

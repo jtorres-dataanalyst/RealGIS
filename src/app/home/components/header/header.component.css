@@ -5,35 +5,61 @@
   vertical-align: middle;
   /* background: #264b84; */
 }
-
-.version{
-  vertical-align: bottom;
-  font-size: x-small;
-  position: bottom;
-  color: rgb(250, 250, 250);
-}
-
 .first_spacer {
   flex: 1 1 auto;
 }
 
-.menuLogin{
+.menuLogin {
   text-align: center;
 }
 
-.widgetButton{
-  height: 40px;
-    width: 40px;
-    margin-right: 5px;
+.icon {
+  height: 38px;
+  width: 38px;
 }
 
-.widgetsButtons{
-  max-width: 500px;
-    display: flex;
-    justify-content: space-between;
-    overflow: auto;
+.widgetButton+.widgetButton {
+  margin-left: 5px;
 }
 
-.my-outlined-dialog{
-  padding: 0%;
+.widgetsButtons {
+  display: flex;
+  justify-content: space-between;
+  overflow-x: scroll;
+    -webkit-overflow-scrolling: touch;
+    overflow-y: hidden;
+}
+
+.widgetButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 38px;
+  height: 38px;
+
+}
+
+.infoIcon{
+  width: 25px ;
+  height: 25px;
+}
+
+.menuActions{
+  display: contents;
+}
+
+/* este es el divisor, las clases son priopias de angular */
+.mat-divider-vertical {
+  margin-right: 5px;
+  margin-left: 10px;
+  border-right-color:white;
+}
+
+/* this is deprecated, revisar en futuro. daniel silva  */
+::ng-deep .menu .mat-mdc-menu-content{
+  padding: 0px !important;
+}
+
+::ng-deep .menu.mat-mdc-menu-panel{
+  top:15px;
 }

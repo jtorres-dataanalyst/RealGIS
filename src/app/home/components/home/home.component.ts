@@ -28,7 +28,7 @@ export class HomeComponent implements OnInit {
     protected panoramicService: PanoramicService,
     protected dialog: MatDialog,
     protected loginService: LoginService,
-    protected mapService: MapService,
+    public mapService: MapService,
     public domSanitizer: DomSanitizer,
   ) { }
 
@@ -49,7 +49,6 @@ export class HomeComponent implements OnInit {
     dialogConfig.autoFocus = true;
     dialogConfig.backdropClass = "backdropLogin";
     this.dialog.open(LoginComponent, dialogConfig);
-
   }
 
   openSettingsLayer() {
@@ -61,7 +60,6 @@ export class HomeComponent implements OnInit {
   changeViewMap() {
     this.activatedViewMap = true;
     this.activatedViewPanoramic = false;
-    //this.mapService.updateMapSize();
     this.mapService.removeMarkers();
   }
 
@@ -73,7 +71,6 @@ export class HomeComponent implements OnInit {
   changeViewMixed() {
     this.activatedViewMap = true;
     this.activatedViewPanoramic = true;
-    //this.mapService.updateMapSize();
 
   }
 
@@ -82,6 +79,10 @@ export class HomeComponent implements OnInit {
     if (this.panoramicService.getCreateActive())
       this.panoramicService.setCreateActive(false);
     else this.panoramicService.setCreateActive(true);
+  }
+
+  selectScene(){
+
   }
 
 }
