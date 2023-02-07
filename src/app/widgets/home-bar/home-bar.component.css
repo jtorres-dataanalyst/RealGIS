@@ -1,9 +1,10 @@
 .styleBar {
     display: inline-grid;
-    background-color: #ffffffbb;
-    width: 48px;
+    background-color: #ffffff87;
+    width: 35px;
     height: auto;
     border-radius: 15px;
+    place-content: center;
 }
 
 
@@ -11,6 +12,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    
 }
 
 .iconButton {
@@ -34,7 +36,7 @@ input[type="range"] {
     -webkit-appearance: none;
     appearance: none;
     background: transparent;
-    cursor: pointer;
+    cursor: grab;
 }
 
 /******** Chrome, Safari, Opera and Edge Chromium styles ********/

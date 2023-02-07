@@ -25,7 +25,9 @@
 .widgetsButtons {
   display: flex;
   justify-content: space-between;
-  overflow: hidden;
+  overflow-x: scroll;
+    -webkit-overflow-scrolling: touch;
+    overflow-y: hidden;
 }
 
 .widgetButton {

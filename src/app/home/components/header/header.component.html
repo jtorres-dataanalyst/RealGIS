@@ -44,7 +44,7 @@
       <img class="icon" src="assets/img/SVG/tableIcon.svg" />
     </button>
     <button mat-icon-button matTooltip="Añadir Capa" class="widgetButton"
-      (click)="openDialog('DialogAddLayer',addLayer, position['top'])"
+      (click)="openDialog('DialogAddLayer',addLayer, position['topLeft'])"
       *ngIf="projectEnvironment.modules.addLayer && !homeComponent.activatedViewDashboard">
       <img class="icon" src="assets/img/SVG/add_layerIcon.svg" />
     </button>
@@ -66,7 +66,7 @@
 
     <!-- boton en construccion -->
     <button mat-icon-button [matMenuTriggerFor]="menuLogin" class="widgetButton"
-      [matTooltip]="projectEnvironment.login? loginService.userName+' '+ loginService.userLastname:'Arcerca de'">
+      [matTooltip]="projectEnvironment.login? loginService.userName+' '+ loginService.userLastname:'Acerca de'">
       <img class="infoIcon" [src]="projectEnvironment.login? 'assets/img/SVG/info_icon.svg':'assets/img/SVG/info_icon.svg'" />
     </button>
     <!-- boton en construccion -->

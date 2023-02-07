@@ -2,10 +2,10 @@ export const environment = {
   production: false,
   apiUrl: "http://10.0.12.10:8080/REAL_GIS_DESJava/rest",
   project: "Desarrollo",
-  login: true,
+  login: false,
   version: "3.3", //Migrated to angular v15
   portalUrl: "https://gisrealidad5.com/portal/",
-  mapId: "d8cf1f9f770746fe927c1d908e3acf39", //Barranca
+  mapId: "59039427a90046db9ce7a8bda71154db", //Barranca_desarrollo
   apiKeyArcGIS: null,
   imagesDate: "01 enero 1990", // use this format: 01 enero 1990
   dashboardUrl:"https://gisrealidad5.com/portal/apps/dashboards/61d7a67b96474fc09a40c89ca284bf7d",

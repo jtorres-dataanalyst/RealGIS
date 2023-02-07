@@ -83,9 +83,11 @@ export class HeaderComponent implements OnInit {
     if (this.homeComponent.activatedViewPanoramic) {
       this.homeComponent.changeViewMap();
       document.getElementById("icon360").setAttribute("src", "assets/img/SVG/360Icon.svg");
+      console.log("360 Inactivo");
     } else {
       this.homeComponent.changeViewMixed();
       document.getElementById("icon360").setAttribute("src", "assets/img/SVG/360ActiveIcon.svg");
+      console.log("360 Activo");
     }
 
   }
