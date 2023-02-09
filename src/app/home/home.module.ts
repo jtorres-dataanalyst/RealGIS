@@ -36,6 +36,8 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { ModalNewUserComponent } from './components/modal-new-user/modal-new-user.component';
 import { ConfirmDialogComponent } from "./components/confirm-dialog/confirm-dialog.component";
 import { AngularSplitModule } from 'angular-split';
+import {ScrollingModule} from '@angular/cdk/scrolling';
+
 
 
 @NgModule({
@@ -78,7 +80,8 @@ import { AngularSplitModule } from 'angular-split';
         MatTooltipModule,
         MatTabsModule,
         MatCheckboxModule,
-        AngularSplitModule
+        AngularSplitModule,
+        ScrollingModule
     ]
 })
 export class HomeModule { }

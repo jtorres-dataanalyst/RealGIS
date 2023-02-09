@@ -5,72 +5,76 @@
 
   <span class="first_spacer"></span>
 
-  <div class="widgetsButtons">
-    <!-- <button mat-icon-button matTooltip="Crear un Activo" (click)="changeCreateActive()"
-      *ngIf="(loginService.createActive && (homeComponent.activatedViewPanoramic && homeComponent.activatedViewMap) ||  homeComponent.activatedViewPanoramic) ">
-      <mat-icon>add_location</mat-icon>
-    </button>  -->
-    <button mat-icon-button matTooltip="Vista 360" (click)="changeView360()" class="widgetButton"
-      *ngIf="projectEnvironment.modules.view360 && !homeComponent.activatedViewDashboard">
-      <img id="icon360" src="/assets/img/SVG/360Icon.svg" class="icon" />
-    </button>
-    <button mat-icon-button matTooltip="Galeria de Mapas Base"
-      (click)="openDialog('DialogBasemapGallery',baseMapGallery)" class="widgetButton"
-      *ngIf="projectEnvironment.modules.baseMapGallery && !homeComponent.activatedViewDashboard">
-      <img class="icon" src="assets/img/SVG/basemapIcon.svg" />
-    </button>
-    <button mat-icon-button matTooltip="Lista de Capas" class="widgetButton"
-      (click)="openDialog('DialogLayersList',layerList, position['topRight'])"
-      *ngIf="projectEnvironment.modules.layerList && !homeComponent.activatedViewDashboard">
-      <img class="icon" src="assets/img/SVG/layersIcon.svg" />
-    </button>
-    <button mat-icon-button matTooltip="Busqueda" class="widgetButton"
-      (click)="openDialog('DialogSearch',search, position['bottomRight'])"
-      *ngIf="projectEnvironment.modules.search && !homeComponent.activatedViewDashboard">
-      <img class="icon" src="assets/img/SVG/searchIcon.svg" />
-    </button>
-    <button mat-icon-button matTooltip="Seleccionar" class="widgetButton"
-      (click)="openDialog('DialogSelect',select, position['middleLeft'])"
-      *ngIf="projectEnvironment.modules.select && !homeComponent.activatedViewDashboard">
-      <img class="icon" src="assets/img/SVG/selectIcon.svg" />
-    </button>
-    <button mat-icon-button matTooltip="Medir" class="widgetButton"
-      (click)="openDialog('DialogMeasurement',measurement, position['topLeft'])"
-      *ngIf="projectEnvironment.modules.measurement && !homeComponent.activatedViewDashboard">
-      <img class="icon" src="assets/img/SVG/medirIcon.svg" />
-    </button>
-    <button mat-icon-button matTooltip="Ver Tabla de Atributos" class="widgetButton"
-      *ngIf="projectEnvironment.modules.tableAttribute && !homeComponent.activatedViewDashboard">
-      <img class="icon" src="assets/img/SVG/tableIcon.svg" />
-    </button>
-    <button mat-icon-button matTooltip="Añadir Capa" class="widgetButton"
-      (click)="openDialog('DialogAddLayer',addLayer, position['topLeft'])"
-      *ngIf="projectEnvironment.modules.addLayer && !homeComponent.activatedViewDashboard">
-      <img class="icon" src="assets/img/SVG/add_layerIcon.svg" />
-    </button>
-    <button mat-icon-button matTooltip="Vista General" class="widgetButton"
-      (click)="openDialog('DialogOverview',overView, position['bottomLeft'])"
-      *ngIf="projectEnvironment.modules.overviewMap && !homeComponent.activatedViewDashboard">
-      <img class="icon" src="assets/img/SVG/expandIcon.svg" />
-    </button>
-    <button mat-icon-button matTooltip="Imprimir" class="widgetButton" (click)="openDialog('DialogPrint',print)"
-      *ngIf="projectEnvironment.modules.print && !homeComponent.activatedViewDashboard">
-      <img class="icon" src="assets/img/SVG/printIcon.svg" />
-    </button>
-    <button mat-icon-button matTooltip="{{tooltipDashboard}}" class="widgetButton" (click)="viewDashboard()"
-      *ngIf="projectEnvironment.modules.dashboard">
-      <img id="iconDashboard" class="icon" src="assets/img/SVG/dashboardIcon.svg" />
-    </button>
-
-    <mat-divider [vertical]="true"></mat-divider>
-
-    <!-- boton en construccion -->
-    <button mat-icon-button [matMenuTriggerFor]="menuLogin" class="widgetButton"
-      [matTooltip]="projectEnvironment.login? loginService.userName+' '+ loginService.userLastname:'Acerca de'">
-      <img class="infoIcon" [src]="projectEnvironment.login? 'assets/img/SVG/info_icon.svg':'assets/img/SVG/info_icon.svg'" />
-    </button>
-    <!-- boton en construccion -->
-  </div>
+  <cdk-virtual-scroll-viewport orientation="horizontal" itemSize="38" class="scroll-widgets">
+    <div class="widgetsButtons">
+      <!-- <button mat-icon-button matTooltip="Crear un Activo" (click)="changeCreateActive()"
+        *ngIf="(loginService.createActive && (homeComponent.activatedViewPanoramic && homeComponent.activatedViewMap) ||  homeComponent.activatedViewPanoramic) ">
+        <mat-icon>add_location</mat-icon>
+      </button>  -->
+      
+      <button mat-icon-button matTooltip="Vista 360" (click)="changeView360()" class="widgetButton"
+        *ngIf="projectEnvironment.modules.view360 && !homeComponent.activatedViewDashboard">
+        <img id="icon360" src="/assets/img/SVG/360Icon.svg" class="icon" />
+      </button>
+      <button mat-icon-button matTooltip="Galeria de Mapas Base"
+        (click)="openDialog('DialogBasemapGallery',baseMapGallery)" class="widgetButton"
+        *ngIf="projectEnvironment.modules.baseMapGallery && !homeComponent.activatedViewDashboard">
+        <img class="icon" src="assets/img/SVG/basemapIcon.svg" />
+      </button>
+      <button mat-icon-button matTooltip="Lista de Capas" class="widgetButton"
+        (click)="openDialog('DialogLayersList',layerList, position['topRight'])"
+        *ngIf="projectEnvironment.modules.layerList && !homeComponent.activatedViewDashboard">
+        <img class="icon" src="assets/img/SVG/layersIcon.svg" />
+      </button>
+      <button mat-icon-button matTooltip="Busqueda" class="widgetButton"
+        (click)="openDialog('DialogSearch',search, position['bottomRight'])"
+        *ngIf="projectEnvironment.modules.search && !homeComponent.activatedViewDashboard">
+        <img class="icon" src="assets/img/SVG/searchIcon.svg" />
+      </button>
+      <button mat-icon-button matTooltip="Seleccionar" class="widgetButton"
+        (click)="openDialog('DialogSelect',select, position['middleLeft'])"
+        *ngIf="projectEnvironment.modules.select && !homeComponent.activatedViewDashboard">
+        <img class="icon" src="assets/img/SVG/selectIcon.svg" />
+      </button>
+      <button mat-icon-button matTooltip="Medir" class="widgetButton"
+        (click)="openDialog('DialogMeasurement',measurement, position['topLeft'])"
+        *ngIf="projectEnvironment.modules.measurement && !homeComponent.activatedViewDashboard">
+        <img class="icon" src="assets/img/SVG/medirIcon.svg" />
+      </button>
+      <button mat-icon-button matTooltip="Ver Tabla de Atributos" class="widgetButton"
+        *ngIf="projectEnvironment.modules.tableAttribute && !homeComponent.activatedViewDashboard">
+        <img class="icon" src="assets/img/SVG/tableIcon.svg" />
+      </button>
+      <button mat-icon-button matTooltip="Añadir Capa" class="widgetButton"
+        (click)="openDialog('DialogAddLayer',addLayer, position['topLeft'])"
+        *ngIf="projectEnvironment.modules.addLayer && !homeComponent.activatedViewDashboard">
+        <img class="icon" src="assets/img/SVG/add_layerIcon.svg" />
+      </button>
+      <button mat-icon-button matTooltip="Vista General" class="widgetButton"
+        (click)="openDialog('DialogOverview',overView, position['bottomLeft'])"
+        *ngIf="projectEnvironment.modules.overviewMap && !homeComponent.activatedViewDashboard">
+        <img class="icon" src="assets/img/SVG/expandIcon.svg" />
+      </button>
+      <button mat-icon-button matTooltip="Imprimir" class="widgetButton" (click)="openDialog('DialogPrint',print)"
+        *ngIf="projectEnvironment.modules.print && !homeComponent.activatedViewDashboard">
+        <img class="icon" src="assets/img/SVG/printIcon.svg" />
+      </button>
+      <button mat-icon-button matTooltip="{{tooltipDashboard}}" class="widgetButton" (click)="viewDashboard()"
+        *ngIf="projectEnvironment.modules.dashboard">
+        <img id="iconDashboard" class="icon" src="assets/img/SVG/dashboardIcon.svg" />
+      </button>
+  
+      <mat-divider [vertical]="true"></mat-divider>
+  
+      <!-- boton en construccion -->
+      <button mat-icon-button [matMenuTriggerFor]="menuLogin" class="widgetButton"
+        [matTooltip]="projectEnvironment.login? loginService.userName+' '+ loginService.userLastname:'Acerca de'">
+        <img class="infoIcon" [src]="projectEnvironment.login? 'assets/img/SVG/info_icon.svg':'assets/img/SVG/info_icon.svg'" />
+      </button>
+      <!-- boton en construccion -->
+    </div>
+  </cdk-virtual-scroll-viewport>
+  
 </mat-toolbar>
 
 <!-- este es el menu de informacion y login -->

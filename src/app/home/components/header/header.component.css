@@ -25,9 +25,19 @@
 .widgetsButtons {
   display: flex;
   justify-content: space-between;
-  overflow-x: scroll;
-    -webkit-overflow-scrolling: touch;
-    overflow-y: hidden;
+  flex-direction: row;
+}
+
+/* .cdk-virtual-scroll-data-source-example .example-viewport .cdk-virtual-scroll-content-wrapper {
+  display: flex;
+  flex-direction: row;
+  width: 440px;
+    height: 38px;
+} */
+
+.scroll-widgets{
+  width: 440px;
+  height: 38px;
 }
 
 .widgetButton {
