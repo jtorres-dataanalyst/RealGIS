@@ -5,6 +5,7 @@
 .sidenav {
     overflow: hidden;
     min-width: 180px;
+    border-left: 3px solid rgb(66, 66, 66);
 }
 
 .footer-content {
@@ -46,19 +47,43 @@
 }
 
 /* this solves the issue with the heigh of the icons */
-.footer-button-icon{
+.footer-button-icon {
     font-size: 22px !important;
     height: 22px !important;
     width: 22px !important;
 }
 
 /* this makes the buttons shorter so the space between makes more sense */
-.footer-button{
+.footer-button {
     height: 28px !important;
 }
 
 
-  .icon {
+.icon {
     height: 38px;
     width: 38px;
-  }
+    vertical-align: middle;
+}
+
+.icon-activated{
+    height: 38px;
+    width: 38px;
+    vertical-align: middle;
+    filter: brightness(120%) hue-rotate(180deg);
+}
+
+.titulo{
+    text-align: center;
+    padding-top: 8px;
+    height: 32px;
+    margin-bottom: 0px;
+    background-color: rgba(6, 127, 184, 0.11);
+}
+
+a{
+    text-align: center;
+}
+
+.sidenav-element    {
+    padding-left: 12px;
+}

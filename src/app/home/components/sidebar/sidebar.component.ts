@@ -41,13 +41,22 @@ export class SidebarComponent {
   changeView360() {
     if (this.homeComponent.activatedViewPanoramic) {
       this.homeComponent.changeViewMap();
-      document.getElementById("icon360").setAttribute("src", "assets/img/SVG/360Icon.svg");
-      console.log("360 Inactivo");
     } else {
       this.homeComponent.changeViewMixed();
-      document.getElementById("icon360").setAttribute("src", "assets/img/SVG/360ActiveIcon.svg");
-      console.log("360 Activo");
     }
+    this.sidenav.toggle();
+  }
 
+  viewDashboard() {
+    if (this.homeComponent.activatedViewMap) {
+      this.homeComponent.activatedViewMap = false;
+      this.homeComponent.activatedViewPanoramic = false;
+      this.homeComponent.activatedViewDashboard = true;
+    } else {
+      this.homeComponent.activatedViewMap = true;
+      this.homeComponent.activatedViewPanoramic = false;
+      this.homeComponent.activatedViewDashboard = false;
+    }
+    this.sidenav.toggle();
   }
 }
