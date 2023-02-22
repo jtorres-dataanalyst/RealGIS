@@ -1,9 +1,8 @@
-import { Component, OnInit, ViewContainerRef } from '@angular/core';
+import { Component, ViewContainerRef, EventEmitter, Output } from '@angular/core';
 import { MapService } from '../../../view/services/map.service';
 import { environment } from "../../../../environments/environment";
 import { LoginService } from "../../services/login/login.service";
 import { MatDialog } from "@angular/material/dialog";
-import { ModalWindowComponent } from "../modal-window/modal-window.component";
 import { PanoramicService } from "../../../view/services/panoramic.service";
 import { HomeComponent } from "../home/home.component";
 import { BasemapGalleryComponent } from "../../../widgets/basemap-gallery/basemap-gallery.component";
@@ -22,17 +21,13 @@ import { ComponentType } from '@angular/cdk/portal';
   styleUrls: ['./header.component.css']
 })
 
-export class HeaderComponent implements OnInit {
+export class HeaderComponent{
+  @Output() sidenavOpen = new EventEmitter();;
+
   projectEnvironment = environment;
-  project: string = environment.project;
-  version: string = environment.version;
-  documentationUrl: string = environment.documentationUrl;
-  actuallyCategory: any;
-  actuallyLayer: any;
-  actuallyform: any;
-  userName: string;
-  userLastname: string;
-  rolUser: string;
+  currentCategory: any;
+  currentLayer: any;
+  currentForm: any;
   divMap: ViewContainerRef;
   tooltipDashboard = "Tablero de control";
   baseMapGallery: ComponentType<any> = BasemapGalleryComponent;
@@ -61,15 +56,8 @@ export class HeaderComponent implements OnInit {
     public homeComponent: HomeComponent,
 
   ) { }
-
-  ngOnInit() { }
-
-  reload() {
-    window.location.reload();
-  }
-
-  openSettingsLayer() {
-    this.dialog.open(ModalWindowComponent, { autoFocus: false });
+  openSidenav() {
+    this.sidenavOpen.emit();
   }
 
   changeCreateActive() {
@@ -79,29 +67,12 @@ export class HeaderComponent implements OnInit {
     else this.panoramicService.setCreateActive(true);
   }
 
-  changeView360() {
-    if (this.homeComponent.activatedViewPanoramic) {
-      this.homeComponent.changeViewMap();
-      document.getElementById("icon360").setAttribute("src", "assets/img/SVG/360Icon.svg");
-      console.log("360 Inactivo");
-    } else {
-      this.homeComponent.changeViewMixed();
-      document.getElementById("icon360").setAttribute("src", "assets/img/SVG/360ActiveIcon.svg");
-      console.log("360 Activo");
-    }
-
-  }
-
   openDialog(id: string, component: ComponentType<unknown>, position?: {}) {
     if (!document.getElementById(id)) {
       this.dialog.open(component, { id: id, autoFocus: false, hasBackdrop: false, position: position });
     } else {
       this.dialog.getDialogById(id).close()
     }
-  }
-
-  openUserManual() {
-    window.open(this.documentationUrl, "_blank");
   }
 
   viewDashboard() {

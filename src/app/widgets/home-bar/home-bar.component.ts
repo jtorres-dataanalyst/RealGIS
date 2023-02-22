@@ -58,9 +58,6 @@ export class HomeBarComponent implements OnInit {
     this.compass = new Compass({
       view: this.mapService.getViewMap()
     });
-    // document.getElementsByClassName("mat-slider-thumb")[0]
-    //   .setAttribute('style', 
-    //     'background-image: url("assets/img/SVG/bolita.svg");background-color: transparent;border: none;');
   }
 
   zoomIn() {

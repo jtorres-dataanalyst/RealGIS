@@ -5,17 +5,13 @@
 
   <span class="first_spacer"></span>
 
-  <cdk-virtual-scroll-viewport orientation="horizontal" itemSize="38" class="scroll-widgets">
+  <cdk-virtual-scroll-viewport  itemSize="38" class="scroll-widgets">
     <div class="widgetsButtons">
       <!-- <button mat-icon-button matTooltip="Crear un Activo" (click)="changeCreateActive()"
         *ngIf="(loginService.createActive && (homeComponent.activatedViewPanoramic && homeComponent.activatedViewMap) ||  homeComponent.activatedViewPanoramic) ">
         <mat-icon>add_location</mat-icon>
       </button>  -->
-      
-      <button mat-icon-button matTooltip="Vista 360" (click)="changeView360()" class="widgetButton"
-        *ngIf="projectEnvironment.modules.view360 && !homeComponent.activatedViewDashboard">
-        <img id="icon360" src="/assets/img/SVG/360Icon.svg" class="icon" />
-      </button>
+
       <button mat-icon-button matTooltip="Galeria de Mapas Base"
         (click)="openDialog('DialogBasemapGallery',baseMapGallery)" class="widgetButton"
         *ngIf="projectEnvironment.modules.baseMapGallery && !homeComponent.activatedViewDashboard">
@@ -59,58 +55,15 @@
         *ngIf="projectEnvironment.modules.print && !homeComponent.activatedViewDashboard">
         <img class="icon" src="assets/img/SVG/printIcon.svg" />
       </button>
-      <button mat-icon-button matTooltip="{{tooltipDashboard}}" class="widgetButton" (click)="viewDashboard()"
-        *ngIf="projectEnvironment.modules.dashboard">
-        <img id="iconDashboard" class="icon" src="assets/img/SVG/dashboardIcon.svg" />
-      </button>
-  
+
       <mat-divider [vertical]="true"></mat-divider>
-  
+
       <!-- boton en construccion -->
-      <button mat-icon-button [matMenuTriggerFor]="menuLogin" class="widgetButton"
-        [matTooltip]="projectEnvironment.login? loginService.userName+' '+ loginService.userLastname:'Acerca de'">
-        <img class="infoIcon" [src]="projectEnvironment.login? 'assets/img/SVG/info_icon.svg':'assets/img/SVG/info_icon.svg'" />
+      <button mat-icon-button class="widgetButton" (click)="openSidenav()">
+        <img class="icon" src="assets/img/SVG/menuIcon.svg" />
       </button>
       <!-- boton en construccion -->
     </div>
   </cdk-virtual-scroll-viewport>
-  
+
 </mat-toolbar>
-
-<!-- este es el menu de informacion y login -->
-<mat-menu #menuLogin="matMenu" class="menu">
-  <mat-card class="menuLogin">
-    <mat-card-header>
-      <mat-card-title> {{projectEnvironment.login?loginService.userName+'
-        '+loginService.userLastname:project}}</mat-card-title>
-      <mat-icon mat-card-avatar>{{projectEnvironment.login?'person':'public'}}</mat-icon>
-      <mat-card-subtitle *ngIf="projectEnvironment.login">{{loginService.userRol}}</mat-card-subtitle>
-    </mat-card-header>
-
-    <mat-card-actions class="menuActions">
-      <button mat-button *ngIf="projectEnvironment.login && loginService.getUserRol()=='Administrador'"
-        (click)="openSettingsLayer()">
-        <span>Configuración</span>
-        <mat-icon>settings</mat-icon></button>
-      <button mat-button (click)="openUserManual()">
-        <span>Ayuda</span>
-        <mat-icon>help_outline</mat-icon></button>
-      <button mat-button (click)="reload()" *ngIf="projectEnvironment.login">
-        <span>Cerrar sesión</span>
-        <mat-icon>logout</mat-icon></button>
-    </mat-card-actions>
-
-    <mat-divider></mat-divider>
-
-    <mat-card-footer>
-      <span *ngIf="projectEnvironment.login" style="font-size: small; color: grey;">{{project}}</span>
-      <br *ngIf="projectEnvironment.login" />
-      <span style="font-size: small;">RealGIS {{version}}</span>
-      <br />
-      <span style="font-size: x-small; font-style: italic; justify-content: right;">
-        Powered by
-        <a href="https://realidad5.com:8443/realidad/"> Realidad 5.0</a>
-      </span>
-    </mat-card-footer>
-  </mat-card>
-</mat-menu>

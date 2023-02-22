@@ -1,29 +1,6 @@
 <div id="map" class="map" #map>
 
- <!--    <div class="measure" id="measureButtons">
-        <mat-grid-list cols="1">
-          <mat-grid-tile>
-            <button mat-mini-fab [ngClass]="{ 'colorRed' :measureLineActive }" class="buttonLine"
-              (click)="measureChange('distance')">
-              <mat-icon>straighten</mat-icon>
-            </button>
-          </mat-grid-tile>
-          <mat-grid-tile>
-            <button mat-mini-fab [ngClass]="{ 'colorRed' :measurePolygonActive }" class="buttonPolygon"
-              (click)="measureChange('area')">
-              <mat-icon>square_foot</mat-icon>
-            </button>
-          </mat-grid-tile>
-          <mat-grid-tile>
-          <button mat-mini-fab class="buttonClear" (click)="measureClear()"
-          *ngIf="(measureLineActive || measurePolygonActive)" matTooltip="Limpiar Mediciones">
-          <mat-icon>clear</mat-icon>
-        </button>
-        </mat-grid-tile>
-        </mat-grid-list>
-      </div>
-
-      <div class="tools" id="toolsButtons">
+ <!-- <div class="tools" id="toolsButtons">
         <mat-grid-list cols="1">
           <mat-grid-tile>
             <button mat-mini-fab class="buttonLayer" (click)="openWorkspace()">
@@ -39,7 +16,5 @@
       </div> -->
       
     </div>
-     <!-- <app-home-bar></app-home-bar>   -->
      <ng-template appDirectiveWidget></ng-template> 
-
-    
+     

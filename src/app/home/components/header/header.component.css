@@ -5,6 +5,7 @@
   vertical-align: middle;
   /* background: #264b84; */
 }
+
 .first_spacer {
   flex: 1 1 auto;
 }
@@ -24,7 +25,7 @@
 
 .widgetsButtons {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   flex-direction: row;
 }
 
@@ -35,8 +36,8 @@
     height: 38px;
 } */
 
-.scroll-widgets{
-  width: 440px;
+.scroll-widgets {
+  width: 450px;
   height: 38px;
 }
 
@@ -46,15 +47,14 @@
   align-items: center;
   width: 38px;
   height: 38px;
-
 }
 
-.infoIcon{
-  width: 25px ;
-  height: 25px;
+.widgetButton:hover .icon {
+  filter: brightness(130%); 
+  /* hue-rotate(200deg);  this will change the color of the icon*/
 }
 
-.menuActions{
+.menuActions {
   display: contents;
 }
 
@@ -62,14 +62,14 @@
 .mat-divider-vertical {
   margin-right: 5px;
   margin-left: 10px;
-  border-right-color:white;
+  border-right-color: white;
 }
 
 /* this is deprecated, revisar en futuro. daniel silva  */
-::ng-deep .menu .mat-mdc-menu-content{
+::ng-deep .menu .mat-mdc-menu-content {
   padding: 0px !important;
 }
 
-::ng-deep .menu.mat-mdc-menu-panel{
-  top:15px;
+::ng-deep .menu.mat-mdc-menu-panel {
+  top: 15px;
 }

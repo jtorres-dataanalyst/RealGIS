@@ -108,11 +108,13 @@ export class MapViewComponent implements OnInit {
     });
 
     this.view.ui.remove('zoom');
-    let scaleBar = new ScaleBar({
+
+    new ScaleBar({
       view: this.view,
       container: 'scaleBar',
       unit: 'metric',
     });
+
     this.measurementWidget.view = this.view;
     this.measurementWidget.areaUnit = 'metric';
     this.view.ui.add(bgExpand, 'top-right');
@@ -123,37 +125,6 @@ export class MapViewComponent implements OnInit {
     this.view.ui.add(elementDom.location.nativeElement, 'bottom-right');
     this.view.ui.add(this.measurementWidget, 'bottom-right');
     this.view.popup.dockEnabled = true;
-  }
-
-  measureChange(type) {
-    switch (type) {
-      case 'area':
-        if (this.measurePolygonActive) {
-          this.measurePolygonActive = false;
-          this.measureClear();
-        } else {
-          this.measurePolygonActive = true;
-          this.measureLineActive = false;
-          this.measurementWidget.activeTool = type;
-        }
-        break;
-      case 'distance':
-        if (this.measureLineActive) {
-          this.measureLineActive = false;
-          this.measureClear();
-        } else {
-          this.measurePolygonActive = false;
-          this.measureLineActive = true;
-          this.measurementWidget.activeTool = type;
-        }
-        break;
-    }
-  }
-
-  measureClear() {
-    this.measurePolygonActive = false;
-    this.measureLineActive = false;
-    this.measurementWidget.clear();
   }
 
   openWorkspace() {

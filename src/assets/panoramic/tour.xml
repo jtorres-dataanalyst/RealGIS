@@ -1,6 +1,8 @@
-﻿<krpano version="1.20.7" title="Virtual Tour" server="http://10.0.12.241:8090/">
+﻿<krpano version="1.20.7" title="Escena: " server="http://10.0.12.241:8090/" text="aloha">
 
 	<include url="skin/vtourskin.xml" />
+	<!-- here we can change the skin of the bar, keep in mind that vtourskin should always be included  DS-->
+	<include url="skin/vtourskin_design_117round.xml" />
 	<events ondoubleclick="js(getPoint());" />
 	<action name="startup" autorun="onstart">
 		<!-- loadpanoscene('xml/1633463129.xml','scene_1633463129_0000');  -->
