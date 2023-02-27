@@ -117,8 +117,6 @@ export class MapService {
       }
     })
 
-
-    this.mapView.layerViews
     this.view = group.layerViews.items[0]
     this.layer = this.view.layer;
     this.layer.outFields = ["*"];

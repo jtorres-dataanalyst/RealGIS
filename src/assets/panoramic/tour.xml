@@ -1,4 +1,4 @@
-﻿<krpano version="1.20.7" title="Escena: " server="http://10.0.12.241:8090/" text="aloha">
+﻿<krpano version="1.20.7" title="Escena: " server="http://10.0.12.241:8090/">
 
 	<include url="skin/vtourskin.xml" />
 	<!-- here we can change the skin of the bar, keep in mind that vtourskin should always be included  DS-->

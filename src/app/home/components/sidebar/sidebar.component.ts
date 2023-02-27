@@ -19,7 +19,11 @@ export class SidebarComponent {
   version: string = environment.version;
   documentationUrl: string = environment.documentationUrl;
 
-  constructor(protected dialog: MatDialog, public loginService: LoginService, public homeComponent: HomeComponent,) {
+  constructor(
+    protected dialog: MatDialog,
+    public loginService: LoginService,
+    public homeComponent: HomeComponent,
+    ){
   }
 
   toggle() {
@@ -58,5 +62,9 @@ export class SidebarComponent {
       this.homeComponent.activatedViewDashboard = false;
     }
     this.sidenav.toggle();
+  }
+
+  viewMapPot() {
+
   }
 }

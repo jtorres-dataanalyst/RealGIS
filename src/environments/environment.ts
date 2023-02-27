@@ -22,6 +22,7 @@ export const environment = {
     addLayer: true,
     overviewMap: true,
     print: true,
-    dashboard: true
+    dashboard: true,
+    mapPot: true
   }
 };

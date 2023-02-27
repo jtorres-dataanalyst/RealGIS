@@ -1,30 +1,42 @@
 <mat-sidenav-container class="sidenav-container">
   <mat-sidenav #sidenav mode="side" class="sidenav">
+    <!-- <mat-divider></mat-divider> -->
     <mat-nav-list style="padding : 0">
-      <p class="titulo">SOY UN TITULO</p>
-      <mat-divider></mat-divider>
+
+      <!-- <p class="titulo">TEMAS</p> -->
+      <!-- <mat-divider></mat-divider> -->
       <a mat-list-item (click)="changeView360()"
         *ngIf="projectEnvironment.modules.view360 && !homeComponent.activatedViewDashboard">
-        <img id="icon360" src="/assets/img/SVG/360Icon.svg"
+        <img src="/assets/img/SVG/360Icon.svg"
           [class]="homeComponent.activatedViewPanoramic? 'icon-activated': 'icon'" />
-        <span class="sidenav-element">
-          {{ homeComponent.activatedViewPanoramic ? 'Desactivar Vista 360' : 'Activar vista 360' }}
-        </span>
+        <!-- <span class="sidenav-element">
+          360
+        </span> -->
       </a>
-      <mat-divider></mat-divider>
+      <!-- <mat-divider></mat-divider> -->
       <a mat-list-item (click)="viewDashboard()" *ngIf="projectEnvironment.modules.dashboard">
-        <img id="iconDashboard" class="icon" src="assets/img/SVG/dashboardIcon.svg" />
-        <span>
-          Estadisticas Observatorio
-        </span>
+        <img class="icon" src="assets/img/SVG/dashboardIcon.svg" />
+        <!-- <span>
+          Observatorio
+        </span> -->
       </a>
-      <mat-divider></mat-divider>
+      <!-- <mat-divider></mat-divider> -->
+      <a mat-list-item class="widgetButton" (click)="viewMapPot()"
+        *ngIf="projectEnvironment.modules.mapPot && !homeComponent.activatedViewDashboard">
+        <img class="icon" src="assets/img/SVG/potIcon.svg" />
+      </a>
     </mat-nav-list>
 
 
 
     <div class="footer-content">
-      <mat-divider></mat-divider>
+      <div class="top-section">
+        <mat-icon >menu</mat-icon>
+      </div>
+      <mat-menu>
+        
+      </mat-menu>
+      <!-- <mat-divider></mat-divider>
       <div class="top-section">
         <mat-icon>{{projectEnvironment.login?'person':'public'}}</mat-icon>
         <h3>{{projectEnvironment.login? loginService.userName+' '+loginService.userLastname:project}}</h3>
@@ -47,10 +59,11 @@
         <span style="font-size: small;">RealGIS v. {{version}}</span>
         <span style="font-size: x-small; font-style: italic;">
           Powered by
-          <a href="https://realidad5.com:8443/realidad/"> Realidad 5.0</a>
+          <a href="https://realidad5.com:8443/realidad/" style="color:white;"> Realidad 5.0</a>
         </span>
       </div>
-
+      <mat-divider></mat-divider> -->
     </div>
   </mat-sidenav>
+
 </mat-sidenav-container>

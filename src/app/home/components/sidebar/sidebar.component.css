@@ -4,11 +4,13 @@
 
 .sidenav {
     overflow: hidden;
-    min-width: 180px;
-    border-left: 3px solid rgb(66, 66, 66);
+    width: 50px;
+    /* border-left: 3px solid white; */
+    background-color: #264b84;
 }
 
 .footer-content {
+    color: white;
     display: flex;
     flex-direction: column;
     position: absolute;
@@ -42,8 +44,13 @@
     margin-bottom: 0;
 }
 
+
+.mat-divider{
+    border-top-color: white;
+}
 .divider {
     border-top-style: dashed;
+    border-top-color: white;
 }
 
 /* this solves the issue with the heigh of the icons */
@@ -55,6 +62,7 @@
 
 /* this makes the buttons shorter so the space between makes more sense */
 .footer-button {
+    color: white !important;
     height: 28px !important;
 }
 
@@ -73,16 +81,17 @@
 }
 
 .titulo{
+    color: white;
     text-align: center;
-    padding-top: 8px;
-    height: 32px;
+    padding-top: 5px;
+    height: 29px;
     margin-bottom: 0px;
-    background-color: rgba(6, 127, 184, 0.11);
 }
 
-/* a{
+a{
     text-align: center;
-} */
+    padding: 0px;
+}
 
 .sidenav-element    {
     padding-left: 12px;
