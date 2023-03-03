@@ -14,8 +14,6 @@ import ScaleBar from '@arcgis/core/widgets/ScaleBar';
 import { environment } from "../../../../environments/environment";
 import { HomeBarComponent } from "../../../widgets/home-bar/home-bar.component";
 import { WidgetDirective } from "../../../widgets/directiva/directive-widget.directive";
-import Legend from "@arcgis/core/widgets/Legend";
-import Expand from "@arcgis/core/widgets/Expand";
 
 @Component({
   selector: 'app-view-map',
@@ -90,25 +88,13 @@ export class MapViewComponent implements OnInit {
     });
     this.view = viewMap;
     this.mapService.setViewMap(this.view);
+    //this removes the default zoom controllers
+    this.view.ui.remove('zoom');
     return this.view.when();
-
   }
 
   addWidgets() {
-    let legend = new Legend({
-      container: document.createElement("div"),
-      view: this.view,
-    });
-
-    const bgExpand = new Expand({
-      expandIconClass: "esri-icon-legend",
-      view: this.view,
-      content: legend,
-      expandTooltip: "Expandir leyenda"
-    });
-
-    this.view.ui.remove('zoom');
-
+    
     new ScaleBar({
       view: this.view,
       container: 'scaleBar',
@@ -117,9 +103,7 @@ export class MapViewComponent implements OnInit {
 
     this.measurementWidget.view = this.view;
     this.measurementWidget.areaUnit = 'metric';
-    this.view.ui.add(bgExpand, 'top-right');
-    // this.view.ui.add('measureButtons', 'top-right');
-    // this.view.ui.add('toolsButtons', 'top-left');
+  
     this.appDirectiveWidget = new WidgetDirective(this.viewContainer);
     const elementDom = this.appDirectiveWidget.viewContainerRef.createComponent(HomeBarComponent);
     this.view.ui.add(elementDom.location.nativeElement, 'bottom-right');

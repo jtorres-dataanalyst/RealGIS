@@ -27,6 +27,7 @@
   display: flex;
   justify-content: flex-end;
   flex-direction: row;
+  margin-right: 8px;
 }
 
 /* .cdk-virtual-scroll-data-source-example .example-viewport .cdk-virtual-scroll-content-wrapper {
@@ -60,7 +61,7 @@
 
 /* este es el divisor, las clases son priopias de angular */
 .mat-divider-vertical {
-  margin-right: 5px;
+  margin-right: 9px;
   margin-left: 10px;
   border-right-color: white;
 }

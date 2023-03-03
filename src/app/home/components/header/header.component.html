@@ -55,11 +55,14 @@
         *ngIf="projectEnvironment.modules.print && !homeComponent.activatedViewDashboard">
         <img class="icon" src="assets/img/SVG/printIcon.svg" />
       </button>
+      <button mat-icon-button matTooltip="Leyenda" class="widgetButton" (click)="toggleLegend()">
+        <img class="icon" src="assets/img/SVG/legendIcon.svg" />
+      </button>
 
       <mat-divider [vertical]="true"></mat-divider>
 
       <!-- boton en construccion -->
-      <button mat-icon-button class="widgetButton" (click)="openSidenav()">
+      <button mat-icon-button class="widgetButton" (click)="toggleSidenav()">
         <img class="icon" src="assets/img/SVG/menuIcon.svg" />
       </button>
       <!-- boton en construccion -->

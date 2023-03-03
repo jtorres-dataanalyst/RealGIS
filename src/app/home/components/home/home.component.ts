@@ -27,6 +27,7 @@ export class HomeComponent implements OnInit {
   safeUrl: SafeResourceUrl;
   splitAreaSizeMap = 50;
   splitAreaSizePanoramic = 50;
+  sidenavView:boolean =  false;
 
   constructor(
     protected panoramicService: PanoramicService,

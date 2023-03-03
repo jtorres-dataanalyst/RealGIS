@@ -4,9 +4,41 @@
 
 .sidenav {
     overflow: hidden;
-    width: 50px;
-    /* border-left: 3px solid white; */
+    width: 63px;
     background-color: #264b84;
+}
+.top-content{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.sideNav-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    width: 38px;
+}
+
+.sideNav-button:hover .icon {
+    filter: brightness(130%);
+    /* hue-rotate(200deg);  this will change the color of the icon*/
+}
+
+.icon {
+    height: 38px;
+    width: 38px;
+}
+
+.icon-activated {
+    height: 38px;
+    width: 38px;
+    filter: brightness(120%) hue-rotate(180deg);
+}
+
+.sideNav-button + .sideNav-button {
+    margin-top: 5px;
 }
 
 .footer-content {
@@ -18,39 +50,25 @@
     width: 100%;
 }
 
-.top-section {
+.menu-icon {
     display: flex;
     justify-content: center;
-    padding: 4px;
 }
 
-.middle-section {
+
+.menu-title {
+    display: flex;
+    justify-content: center;
+    height: 32px;
+}
+
+.menu-content {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 4px;
     text-align: center;
-}
-
-.bottom-section {
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-    padding: 4px;
-}
-
-.top-section h3 {
-    padding-left: 5px;
-    margin-bottom: 0;
-}
-
-
-.mat-divider{
-    border-top-color: white;
-}
-.divider {
-    border-top-style: dashed;
-    border-top-color: white;
+    padding-left: 10px;
+    padding-right: 10px;
 }
 
 /* this solves the issue with the heigh of the icons */
@@ -62,37 +80,5 @@
 
 /* this makes the buttons shorter so the space between makes more sense */
 .footer-button {
-    color: white !important;
     height: 28px !important;
-}
-
-
-.icon {
-    height: 38px;
-    width: 38px;
-    vertical-align: middle;
-}
-
-.icon-activated{
-    height: 38px;
-    width: 38px;
-    vertical-align: middle;
-    filter: brightness(120%) hue-rotate(180deg);
-}
-
-.titulo{
-    color: white;
-    text-align: center;
-    padding-top: 5px;
-    height: 29px;
-    margin-bottom: 0px;
-}
-
-a{
-    text-align: center;
-    padding: 0px;
-}
-
-.sidenav-element    {
-    padding-left: 12px;
 }

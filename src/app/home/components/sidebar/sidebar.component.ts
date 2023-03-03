@@ -28,6 +28,7 @@ export class SidebarComponent {
 
   toggle() {
     this.sidenav.toggle();
+    this.homeComponent.sidenavView = !this.homeComponent.sidenavView;
   }
 
   openUserManual() {
@@ -49,6 +50,7 @@ export class SidebarComponent {
       this.homeComponent.changeViewMixed();
     }
     this.sidenav.toggle();
+    
   }
 
   viewDashboard() {

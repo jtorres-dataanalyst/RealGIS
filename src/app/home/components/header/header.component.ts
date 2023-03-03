@@ -14,6 +14,7 @@ import { AddLayerComponent } from "../../../widgets/add-layer/add-layer.componen
 import { OverviewMapComponent } from 'src/app/widgets/overview-map/overview-map.component';
 import { PrintComponent } from 'src/app/widgets/print/print.component';
 import { ComponentType } from '@angular/cdk/portal';
+import Legend from "@arcgis/core/widgets/Legend";
 
 @Component({
   selector: 'app-header',
@@ -21,9 +22,10 @@ import { ComponentType } from '@angular/cdk/portal';
   styleUrls: ['./header.component.css']
 })
 
-export class HeaderComponent{
+export class HeaderComponent {
   @Output() sidenavOpen = new EventEmitter();;
 
+  legendView: boolean = false;
   projectEnvironment = environment;
   currentCategory: any;
   currentLayer: any;
@@ -40,12 +42,12 @@ export class HeaderComponent{
   print: ComponentType<any> = PrintComponent;
   //Posiciones predefinidas para la apertura de los widgets
   position = {
-    topRight: {top: '75px', right: '20px'},
-    bottomRight: {bottom: '60px', right: '75px'},
-    topLeft: {top: '75px', left: '20px'},
-    bottomLeft: {bottom: '60px', left: '20px'},
-    middleLeft:{ left:'20px'},
-    top:{top: '75px'}
+    topRight: { top: '75px', right: '60px' },
+    bottomRight: { bottom: '60px', right: '110px' },
+    topLeft: { top: '75px', left: '20px' },
+    bottomLeft: { bottom: '60px', left: '20px' },
+    middleLeft: { left: '20px' },
+    top: { top: '75px' }
   };
 
   constructor(
@@ -56,7 +58,7 @@ export class HeaderComponent{
     public homeComponent: HomeComponent,
 
   ) { }
-  openSidenav() {
+  toggleSidenav() {
     this.sidenavOpen.emit();
   }
 
@@ -75,19 +77,20 @@ export class HeaderComponent{
     }
   }
 
-  viewDashboard() {
-    if (this.homeComponent.activatedViewMap) {
-      this.homeComponent.activatedViewMap = false;
-      this.homeComponent.activatedViewPanoramic = false;
-      this.homeComponent.activatedViewDashboard = true;
-      document.getElementById("iconDashboard").setAttribute("src", "assets/img/SVG/geovisorIcon.svg");
-      this.tooltipDashboard = "Geovisor";
+  toggleLegend() {
+    const view = this.mapService.getViewMap()
+
+    let legend = new Legend({
+      container: document.createElement("div"),
+      view: view,
+      id: 'leyenda'
+    });
+    if (this.legendView) {
+      view.ui.remove('leyenda');
+      this.legendView = false;
     } else {
-      this.homeComponent.activatedViewMap = true;
-      this.homeComponent.activatedViewPanoramic = false;
-      this.homeComponent.activatedViewDashboard = false;
-      document.getElementById("iconDashboard").setAttribute("src", "assets/img/SVG/dashboardIcon.svg");
-      this.tooltipDashboard = "Tablero de control";
+      view.ui.add(legend, 'top-right');
+      this.legendView = true;
     }
   }
 }
