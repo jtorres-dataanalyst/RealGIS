@@ -5,6 +5,7 @@
   vertical-align: middle;
   /* background: #264b84; */
 }
+
 .first_spacer {
   flex: 1 1 auto;
 }
@@ -18,14 +19,21 @@
   width: 38px;
 }
 
+.icon-activated {
+  height: 38px;
+  width: 38px;
+  filter: brightness(120%) hue-rotate(180deg);
+}
+
 .widgetButton+.widgetButton {
   margin-left: 5px;
 }
 
 .widgetsButtons {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   flex-direction: row;
+  margin-right: 8px;
 }
 
 /* .cdk-virtual-scroll-data-source-example .example-viewport .cdk-virtual-scroll-content-wrapper {
@@ -35,8 +43,8 @@
     height: 38px;
 } */
 
-.scroll-widgets{
-  width: 440px;
+.scroll-widgets {
+  width: 450px;
   height: 38px;
 }
 
@@ -46,30 +54,29 @@
   align-items: center;
   width: 38px;
   height: 38px;
-
 }
 
-.infoIcon{
-  width: 25px ;
-  height: 25px;
+.widgetButton:hover .icon {
+  filter: brightness(130%); 
+  /* hue-rotate(200deg);  this will change the color of the icon*/
 }
 
-.menuActions{
+.menuActions {
   display: contents;
 }
 
 /* este es el divisor, las clases son priopias de angular */
 .mat-divider-vertical {
-  margin-right: 5px;
+  margin-right: 9px;
   margin-left: 10px;
-  border-right-color:white;
+  border-right-color: white;
 }
 
 /* this is deprecated, revisar en futuro. daniel silva  */
-::ng-deep .menu .mat-mdc-menu-content{
+::ng-deep .menu .mat-mdc-menu-content {
   padding: 0px !important;
 }
 
-::ng-deep .menu.mat-mdc-menu-panel{
-  top:15px;
+::ng-deep .menu.mat-mdc-menu-panel {
+  top: 15px;
 }

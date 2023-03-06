@@ -99,7 +99,7 @@ export class SearchComponent implements OnInit, OnDestroy {
     if (event.target.value != "") {
       this.validCatastral = true;
       Object.keys(this.catastralForm.controls).forEach(element => {
-        if (element != event.target.attributes[2].nodeValue) {
+        if (element != event.target.attributes[3].nodeValue) {
           this.catastralForm.controls[element].disable();
         }
       });

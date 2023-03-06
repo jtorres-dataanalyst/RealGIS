@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ViewChild } from "@angular/core";
 import { PanoramicService } from "../../../view/services/panoramic.service";
 import { MatDialog, MatDialogConfig } from "@angular/material/dialog";
 import { ModalWindowComponent } from "../modal-window/modal-window.component";
@@ -8,7 +8,7 @@ import { LoginService } from "../../services/login/login.service";
 import { MapService } from "../../../view/services/map.service";
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { SecurityContext } from "@angular/core";
-
+import { SidebarComponent } from "../sidebar/sidebar.component";
 
 @Component({
   selector: "app-home",
@@ -16,6 +16,8 @@ import { SecurityContext } from "@angular/core";
   styleUrls: ["./home.component.css"]
 })
 export class HomeComponent implements OnInit {
+  @ViewChild('sidenav') sidenav: SidebarComponent;
+
   activatedViewMap: Boolean = true;
   activatedViewPanoramic: Boolean = false;
   activatedViewDashboard: Boolean = false;
@@ -23,6 +25,9 @@ export class HomeComponent implements OnInit {
   ver = environment.version;
   proyect = environment.project;
   safeUrl: SafeResourceUrl;
+  splitAreaSizeMap = 50;
+  splitAreaSizePanoramic = 50;
+  sidenavView:boolean =  false;
 
   constructor(
     protected panoramicService: PanoramicService,
@@ -40,7 +45,11 @@ export class HomeComponent implements OnInit {
       this.openLogin();
     }
     //sanitize dashboard url
-    this.safeUrl = this.domSanitizer.bypassSecurityTrustResourceUrl(this.domSanitizer.sanitize(SecurityContext.URL, environment.dashboardUrl))
+    this.safeUrl = this.domSanitizer.bypassSecurityTrustResourceUrl(this.domSanitizer.sanitize(SecurityContext.URL, environment.dashboardUrl));
+  }
+
+  openSidenav() {
+    this.sidenav.toggle();
   }
 
   openLogin() {
@@ -63,15 +72,9 @@ export class HomeComponent implements OnInit {
     this.mapService.removeMarkers();
   }
 
-  changeViewPanoramic() {
-    this.activatedViewMap = false;
-    this.activatedViewPanoramic = true;
-  }
-
   changeViewMixed() {
     this.activatedViewMap = true;
     this.activatedViewPanoramic = true;
-
   }
 
   changeCreateActive() {
@@ -81,8 +84,8 @@ export class HomeComponent implements OnInit {
     else this.panoramicService.setCreateActive(true);
   }
 
-  selectScene(){
-
+  onDragEnd(event: any) {
+    this.splitAreaSizeMap = event.sizes[0];
+    this.splitAreaSizePanoramic = event.sizes[1];
   }
-
 }

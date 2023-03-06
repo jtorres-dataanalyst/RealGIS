@@ -33,15 +33,17 @@ body {
   font-family: Roboto, "Helvetica Neue", sans-serif;
 }
 
-.esri-collapse__icon.esri-icon-collapse:before,
-.esri-collapse__icon.esri-expand__icon--expanded.esri-icon-collapse {
-  color: #264b84;
-}
+/* this styles the legend widget from esri */
 
 .esri-collapse__icon.esri-icon-legend,
 .esri-collapse__icon.esri-icon-legend:before {
   content: " ";
-  background-image: url("src/assets/img/SVG/legendIcon_blanco.svg");
+  background-image: url("src/assets/img/SVG/legendIcon.svg");
   width: 28px;
   height: 28px;
+}
+
+/* this styles the bar located in bottom right position of the map */
+.esri-ui-bottom-right .esri-component {
+  border-radius: 15px;
 }

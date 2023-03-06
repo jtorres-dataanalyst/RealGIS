@@ -1,0 +1,84 @@
+.sidenav-container {
+    height: 100%;
+}
+
+.sidenav {
+    overflow: hidden;
+    width: 63px;
+    background-color: #264b84;
+}
+.top-content{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.sideNav-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    width: 38px;
+}
+
+.sideNav-button:hover .icon {
+    filter: brightness(130%);
+    /* hue-rotate(200deg);  this will change the color of the icon*/
+}
+
+.icon {
+    height: 38px;
+    width: 38px;
+}
+
+.icon-activated {
+    height: 38px;
+    width: 38px;
+    filter: brightness(120%) hue-rotate(180deg);
+}
+
+.sideNav-button + .sideNav-button {
+    margin-top: 5px;
+}
+
+.footer-content {
+    color: white;
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+.menu-icon {
+    display: flex;
+    justify-content: center;
+}
+
+
+.menu-title {
+    display: flex;
+    justify-content: center;
+    height: 32px;
+}
+
+.menu-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+/* this solves the issue with the heigh of the icons */
+.footer-button-icon {
+    font-size: 22px !important;
+    height: 22px !important;
+    width: 22px !important;
+}
+
+/* this makes the buttons shorter so the space between makes more sense */
+.footer-button {
+    height: 28px !important;
+}

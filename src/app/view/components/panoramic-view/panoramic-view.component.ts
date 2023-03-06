@@ -1,9 +1,10 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { PanoramicService } from '../../services/panoramic.service';
-import { ModalComponent } from '../../../home/components/modal/modal.component';
-import { ModalRemoveComponent } from '../../../home/components/modal-remove-active/modal-remove.component';
+// import { ModalComponent } from '../../../home/components/modal/modal.component';
+// import { ModalRemoveComponent } from '../../../home/components/modal-remove-active/modal-remove.component';
 import { MapService } from "../../services/map.service";
+import { environment } from 'src/environments/environment';
 
 declare function embedpano(params): any;
 
@@ -14,9 +15,13 @@ declare function embedpano(params): any;
 })
 export class PanoramicViewComponent implements OnInit, OnDestroy {
 
-  loaded: Boolean;
-
-  constructor(protected panoramicService: PanoramicService, protected dialog: MatDialog, protected mapService: MapService) { }
+  loaded: boolean;
+   
+  constructor(
+    protected panoramicService: PanoramicService, 
+    protected dialog: MatDialog, 
+    protected mapService: MapService,
+    ) {}
 
   ngOnInit() {
     if (!document.getElementById("krpanoSWFObject")) {
@@ -33,28 +38,39 @@ export class PanoramicViewComponent implements OnInit, OnDestroy {
     this.mapService.getViewMap().constraints.rotationEnabled = false;
     this.panoramicService.setPanoramic(panoramic);
     this.mapService.addMarkersLayer(panoramic);
-    panoramic.set('events.onclick', function () {
-      if (this.panoramicService.getCreateActive()) {
-        this.panoramicService.addActive(this.dialog, ModalComponent, ModalRemoveComponent);
-        this.panoramicService.setCreateActive(false);
-      }
-    }.bind(this));
+     // This variable contains the date of the virtual tour, this is passed to krpano using "set", and is shown in vtourskin.xml --DS
+    panoramic.set("myKrpVar",environment.imagesDate);
 
-    panoramic.set('events.onloadcomplete', function () {
-      if (!this.loaded) {
-        this.loaded = true;
-      }
-    }.bind(this));
-
-    panoramic.set('events.onxmlcomplete', function () {
-      this.panoramicService.addPoints(this.dialog, ModalRemoveComponent);
-      if (!this.loaded) {
-        this.loaded = true;
-      }
-    }.bind(this));
-
+    //this calls the last scene when the view is closed an re-opened --DS
+    if (this.mapService.currentScene){
+      let xml = this.mapService.currentScene.split('_')[1] + '.xml'
+      this.panoramicService.loadScene(xml, this.mapService.currentScene)
+    }       
   }
+
   ngOnDestroy() {
     this.mapService.getViewMap().constraints.rotationEnabled = true;
   }
 }
+
+ // panoramic.set('events.onclick', function () {
+      
+    //   if (this.panoramicService.getCreateActive()) {
+    //     this.panoramicService.addActive(this.dialog, ModalComponent, ModalRemoveComponent);
+    //     this.panoramicService.setCreateActive(false);
+    //   }
+    // }.bind(this));
+
+    // panoramic.set('events.onloadcomplete', function () {
+
+    //   if (!this.loaded) {
+    //     this.loaded = true;
+    //   }
+    // }.bind(this));
+
+    // panoramic.set('events.onxmlcomplete', function () {
+    //   this.panoramicService.addPoints(this.dialog, ModalRemoveComponent);
+    //   if (!this.loaded) {
+    //     this.loaded = true;
+    //   }
+    // }.bind(this));

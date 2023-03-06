@@ -36,7 +36,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { ModalNewUserComponent } from './components/modal-new-user/modal-new-user.component';
 import { ConfirmDialogComponent } from "./components/confirm-dialog/confirm-dialog.component";
 import { AngularSplitModule } from 'angular-split';
-import {ScrollingModule} from '@angular/cdk/scrolling';
+import { ScrollingModule } from '@angular/cdk/scrolling';
 
 
 

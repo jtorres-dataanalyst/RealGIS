@@ -30,6 +30,7 @@ export class MapService {
   lastHlookAt: number;
   newScene: boolean = false;
   showPano: boolean = false;
+  currentScene: any;
 
   constructor(
     private activeService: ActiveService,
@@ -45,9 +46,9 @@ export class MapService {
 
   activeScene(krpano) {
     let setActiveMarker = () => {
-      let active = krpano.get('scene[get(xml.scene)].name');
+      this.currentScene = krpano.get('scene[get(xml.scene)].name');
       let query = this.layer.createQuery();
-      query.where = `scene ='${active}'`;
+      query.where = `scene ='${this.currentScene}'`;
       this.layer.queryFeatures(query)
         .then(function (response) {
           if (response) {
@@ -56,7 +57,7 @@ export class MapService {
 
             this.getHorizontalDirection(krpano, activeMarker);
 
-            this.mapView.goTo(activeMarker); // aca se pasa la geometria del punto
+            this.mapView.goTo(activeMarker); // aca se pasa la geometria del punto --DS
             this.mapView.zoom = 19;
           }
         }.bind(this)
@@ -90,7 +91,7 @@ export class MapService {
 
     let viewChange = () => {
 
-      // this line is mandatory to get values between 0 and 360
+      // this line is mandatory to get values between 0 and 360 --DS
       krpano.call("adjusthlookat(180)");
 
       let hlookat: number = krpano.get('view.hlookat');
@@ -117,14 +118,13 @@ export class MapService {
       }
     })
 
-
-    this.mapView.layerViews
     this.view = group.layerViews.items[0]
     this.layer = this.view.layer;
     this.layer.outFields = ["*"];
     this.view.visible = true;
     this.activeScene(krpano);
 
+    //this is simbology based on zoom level --DS
     reactiveUtils.when(() => this.mapView.stationary === true, () => {
       let radius: number;
 

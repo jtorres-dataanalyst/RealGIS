@@ -14,8 +14,6 @@ import ScaleBar from '@arcgis/core/widgets/ScaleBar';
 import { environment } from "../../../../environments/environment";
 import { HomeBarComponent } from "../../../widgets/home-bar/home-bar.component";
 import { WidgetDirective } from "../../../widgets/directiva/directive-widget.directive";
-import Legend from "@arcgis/core/widgets/Legend";
-import Expand from "@arcgis/core/widgets/Expand";
 
 @Component({
   selector: 'app-view-map',
@@ -90,70 +88,27 @@ export class MapViewComponent implements OnInit {
     });
     this.view = viewMap;
     this.mapService.setViewMap(this.view);
+    //this removes the default zoom controllers
+    this.view.ui.remove('zoom');
     return this.view.when();
-
   }
 
   addWidgets() {
-    let legend = new Legend({
-      container: document.createElement("div"),
-      view: this.view,
-    });
-
-    const bgExpand = new Expand({
-      expandIconClass: "esri-icon-legend",
-      view: this.view,
-      content: legend,
-      expandTooltip: "Expandir leyenda"
-    });
-
-    this.view.ui.remove('zoom');
-    let scaleBar = new ScaleBar({
+    
+    new ScaleBar({
       view: this.view,
       container: 'scaleBar',
       unit: 'metric',
     });
+
     this.measurementWidget.view = this.view;
     this.measurementWidget.areaUnit = 'metric';
-    this.view.ui.add(bgExpand, 'top-right');
-    // this.view.ui.add('measureButtons', 'top-right');
-    // this.view.ui.add('toolsButtons', 'top-left');
+  
     this.appDirectiveWidget = new WidgetDirective(this.viewContainer);
     const elementDom = this.appDirectiveWidget.viewContainerRef.createComponent(HomeBarComponent);
     this.view.ui.add(elementDom.location.nativeElement, 'bottom-right');
     this.view.ui.add(this.measurementWidget, 'bottom-right');
     this.view.popup.dockEnabled = true;
-  }
-
-  measureChange(type) {
-    switch (type) {
-      case 'area':
-        if (this.measurePolygonActive) {
-          this.measurePolygonActive = false;
-          this.measureClear();
-        } else {
-          this.measurePolygonActive = true;
-          this.measureLineActive = false;
-          this.measurementWidget.activeTool = type;
-        }
-        break;
-      case 'distance':
-        if (this.measureLineActive) {
-          this.measureLineActive = false;
-          this.measureClear();
-        } else {
-          this.measurePolygonActive = false;
-          this.measureLineActive = true;
-          this.measurementWidget.activeTool = type;
-        }
-        break;
-    }
-  }
-
-  measureClear() {
-    this.measurePolygonActive = false;
-    this.measureLineActive = false;
-    this.measurementWidget.clear();
   }
 
   openWorkspace() {
