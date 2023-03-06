@@ -45,8 +45,7 @@ export class HomeComponent implements OnInit {
       this.openLogin();
     }
     //sanitize dashboard url
-    this.safeUrl = this.domSanitizer.bypassSecurityTrustResourceUrl(this.domSanitizer.sanitize(SecurityContext.URL, environment.dashboardUrl))
-
+    this.safeUrl = this.domSanitizer.bypassSecurityTrustResourceUrl(this.domSanitizer.sanitize(SecurityContext.URL, environment.dashboardUrl));
   }
 
   openSidenav() {
@@ -73,15 +72,9 @@ export class HomeComponent implements OnInit {
     this.mapService.removeMarkers();
   }
 
-  changeViewPanoramic() {
-    this.activatedViewMap = false;
-    this.activatedViewPanoramic = true;
-  }
-
   changeViewMixed() {
     this.activatedViewMap = true;
     this.activatedViewPanoramic = true;
-
   }
 
   changeCreateActive() {
@@ -91,12 +84,8 @@ export class HomeComponent implements OnInit {
     else this.panoramicService.setCreateActive(true);
   }
 
-  selectScene() {
-
-  }
-
   onDragEnd(event: any) {
-    this.splitAreaSizeMap = event.sizes[0]
-    this.splitAreaSizePanoramic = event.sizes[1]
+    this.splitAreaSizeMap = event.sizes[0];
+    this.splitAreaSizePanoramic = event.sizes[1];
   }
 }

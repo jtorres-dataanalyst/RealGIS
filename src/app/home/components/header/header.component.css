@@ -19,6 +19,12 @@
   width: 38px;
 }
 
+.icon-activated {
+  height: 38px;
+  width: 38px;
+  filter: brightness(120%) hue-rotate(180deg);
+}
+
 .widgetButton+.widgetButton {
   margin-left: 5px;
 }

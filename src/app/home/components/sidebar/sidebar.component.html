@@ -1,7 +1,7 @@
 <mat-sidenav-container class="sidenav-container">
   <mat-sidenav #sidenav mode="side" class="sidenav">
     <div class="top-content">
-      <button mat-icon-button (click)="changeView360()" class="sideNav-button" matTooltip="Vista 360"
+      <button mat-icon-button (click)="toggle360View()" class="sideNav-button" matTooltip="Vista 360"
         [matTooltipPosition]="'left'"
         *ngIf="projectEnvironment.modules.view360 && !homeComponent.activatedViewDashboard">
         <img src="/assets/img/SVG/360Icon.svg"
@@ -60,7 +60,7 @@
     <span style="font-size: small;">RealGIS v. {{version}}</span>
     <span style="font-size: x-small; font-style: italic;">
       Powered by
-      <a href="https://realidad5.com:8443/realidad/"> Realidad 5.0</a>
+      <a href="https://realtix.co/wordpress/"> Realidad 5.0</a>
     </span>
   </div>
 </mat-menu>
