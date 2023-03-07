@@ -8,7 +8,6 @@ import { HomeComponent } from "./components/home/home.component";
 import { HeaderComponent } from "./components/header/header.component";
 import { SidebarComponent } from "./components/sidebar/sidebar.component";
 import { FooterComponent } from "./components/footer/footer.component";
-import { AssetsComponent } from "./components/assets/assets.component";
 import { ModalComponent } from "./components/modal/modal.component";
 import { MaterialModule } from "../material/material.module";
 import { ViewModule } from "../view/view.module";
@@ -46,7 +45,6 @@ import { ScrollingModule } from '@angular/cdk/scrolling';
         HeaderComponent,
         SidebarComponent,
         FooterComponent,
-        AssetsComponent,
         ModalComponent,
         ModalRemoveComponent,
         ModalLayerComponent,

@@ -1,6 +1,7 @@
 # RealGIS
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 13.3.1.
+This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.1.2
+RealGIS es un Sistema de Información Geográfica Web orientado a la recopilación de activos geográficos, incorpora una herramienta de visualización a nivel del suelo a lo largo de distintos tramos viales (imágenes panorámicas con 360 grados de movimiento horizontal obtenidas mediante sistemas de mapeo móvil). La interfaz proporciona una vista mixta compuesta por un mapa bidimensional y una ventana de navegación interactiva para las imágenes 360°. Dicha interfaz se encuentra acompañada por diversas herramientas geoespaciales que permiten una correcta gestión y administración de la información geográfica recopilada.
 
 ## Development server
 

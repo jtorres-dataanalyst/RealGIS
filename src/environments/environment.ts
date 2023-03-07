@@ -23,6 +23,8 @@ export const environment = {
     overviewMap: true,
     print: true,
     dashboard: true,
-    mapPot: true
+    mapPot: true,
+    observatory: true,
+    lifeQuality: true
   }
 };
