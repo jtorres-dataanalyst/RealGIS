@@ -777,7 +777,7 @@
 		if(xml.scene !== null AND scene[get(xml.scene)].index GE 0,
 
 			if(skin_settings.title,
-				if(global.title, calc(layer[skin_title].html, global.title +scene[get(xml.scene)].title + ' - ' + $myKrpVar); , copy(layer[skin_title].html, scene[get(xml.scene)].title ); );
+				if(global.title, if($tourId == 0, calc(layer[skin_title].html, global.title +scene[get(xml.scene)].title + ' - ' + $dateTour0); , calc(layer[skin_title].html, global.title +scene[get(xml.scene)].title + ' - ' + $dateTour1); ); , copy(layer[skin_title].html, scene[get(xml.scene)].title ); );
 				delayedcall(0.1, set(layer[skin_title].visible,true) );
 			);
 

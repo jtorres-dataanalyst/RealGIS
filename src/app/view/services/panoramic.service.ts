@@ -32,11 +32,11 @@ export class PanoramicService {
     return this.createActive;
   }
 
-  loadScene(xml: string, scenename: string) {
+  loadScene(tourId:number ,xml:string, scenename:string) {
     this.panoramic.call(
-      `loadpanoscene(xml/${xml},${scenename}, null, MERGE, NOBLEND);`
+      `loadpanoscene(xml${tourId}/${xml},${scenename}, null, MERGE, NOBLEND);`
     );
-  }
+  } 
 
 
   //Se crean los hotspots del activo

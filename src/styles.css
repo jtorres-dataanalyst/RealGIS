@@ -47,3 +47,9 @@ body {
 .esri-ui-bottom-right .esri-component {
   border-radius: 15px;
 }
+
+/* this removes box shadow from esri button */
+.esri-ui-top-right .esri-component {
+  box-shadow: none !important;
+  border-radius: 20px;
+}

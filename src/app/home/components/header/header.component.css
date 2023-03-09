@@ -1,9 +1,39 @@
+.toolbar_public{
+  border-bottom: solid;
+  border-bottom-color: #e3322c;
+  padding-right: 6px;
+}
+
+.toolbar{
+  background-color: #264b84;
+  padding-right: 6px;
+}
+
 .logo {
   width: 50%;
   height: auto;
   border: none;
   vertical-align: middle;
   /* background: #264b84; */
+}
+
+.logo_public{
+  /* width: 10%; */
+  height: 70px;
+  border: none;
+  vertical-align: middle;
+}
+
+.logo_gob{
+  height: 80px;
+  border: none;
+  vertical-align: middle;
+}
+
+.logo_empresarial{
+  height: 50px;
+  border: none;
+  vertical-align: middle;
 }
 
 .first_spacer {
@@ -22,10 +52,14 @@
 .icon-activated {
   height: 38px;
   width: 38px;
-  filter: brightness(120%) hue-rotate(180deg);
+  filter: brightness(120%) hue-rotate(80deg);
 }
 
 .widgetButton+.widgetButton {
+  margin-left: 5px;
+}
+
+.logo + .logo{
   margin-left: 5px;
 }
 
@@ -69,8 +103,9 @@
 .mat-divider-vertical {
   margin-right: 9px;
   margin-left: 10px;
-  border-right-color: white;
+  /* border-right-color: #e3322c; */
 }
+
 
 /* this is deprecated, revisar en futuro. daniel silva  */
 ::ng-deep .menu .mat-mdc-menu-content {

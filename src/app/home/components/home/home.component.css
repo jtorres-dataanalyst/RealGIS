@@ -9,9 +9,16 @@ main {
     height: 100vh;
 }
 
-app-footer {
+.footer {
     display: flex;
     background: #264b84 !important;
+    padding: 0.3em;
+    justify-content: space-between;
+}
+
+.footer_public {
+    display: flex;
+    background: #e3322c !important;
     padding: 0.3em;
     justify-content: space-between;
 }

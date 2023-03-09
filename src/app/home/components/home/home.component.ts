@@ -18,13 +18,15 @@ import { SidebarComponent } from "../sidebar/sidebar.component";
 export class HomeComponent implements OnInit {
   @ViewChild('sidenav') sidenav: SidebarComponent;
 
-  activatedViewMap: Boolean = true;
-  activatedViewPanoramic: Boolean = false;
-  activatedViewDashboard: Boolean = false;
-  login: Boolean = environment.login;
+  projectEnvironment = environment;
+  activatedViewMap: boolean = true;
+  activatedViewPanoramic: boolean = false;
+  activatedViewDashboard: boolean = false;
+  login: boolean = environment.login;
   ver = environment.version;
   proyect = environment.project;
   safeUrl: SafeResourceUrl;
+  safeUrl2: SafeResourceUrl;
   splitAreaSizeMap = 50;
   splitAreaSizePanoramic = 50;
   sidenavView:boolean =  false;
@@ -46,6 +48,7 @@ export class HomeComponent implements OnInit {
     }
     //sanitize dashboard url
     this.safeUrl = this.domSanitizer.bypassSecurityTrustResourceUrl(this.domSanitizer.sanitize(SecurityContext.URL, environment.dashboardUrl));
+    this.safeUrl2 = this.domSanitizer.bypassSecurityTrustResourceUrl(this.domSanitizer.sanitize(SecurityContext.URL, environment.dashboardUrlPublic));
   }
 
   openSidenav() {

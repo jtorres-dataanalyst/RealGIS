@@ -1,14 +1,18 @@
 export const environment = {
-  production: false,
-  apiUrl: "http://10.0.12.10:8080/REAL_GIS_DESJava/rest",
-  project: "Desarrollo",
+  production: true,
+  apiUrl: "https://www.realidad5.com/realgiscchmain/rest",
+  project: "Camara de Comercio del Huila",
   login: false,
-  version: "3.3", //Migrated to angular v15
+  public: true,
+  version: "3.3",
   portalUrl: "https://gisrealidad5.com/portal/",
-  mapId: "59039427a90046db9ce7a8bda71154db", //Barranca_desarrollo
+  mapId: "e10de4c16c6e4df1944ef89812f81915",
+  mapIdPublic:'a861e10e0f6c495da6c946c0539d2da7',
   apiKeyArcGIS: null,
-  imagesDate: "01 enero 1990", // use this format: 01 enero 1990
-  dashboardUrl:"https://gisrealidad5.com/portal/apps/dashboards/61d7a67b96474fc09a40c89ca284bf7d",
+  imagesDateTour0: "01 enero 1990", // use this format: 01 enero 1990
+  imagesDateTour1: "01 mayo 2000", // use this format: 01 enero 1990
+  dashboardUrl:"",
+  dashboardUrlPublic:'https://gisrealidad5.com/portal/apps/dashboards/1fc124864fae4330952bb5beb502e09a',
   documentationUrl:"https://drive.google.com/file/d/1a1nHHbRTxpW2emJ2EqGXbiKfciuRICR7/view?usp=sharing",
   modules: {
     view360: true,
@@ -23,8 +27,8 @@ export const environment = {
     overviewMap: true,
     print: true,
     dashboard: true,
-    mapPot: true,
-    observatory: true,
-    lifeQuality: true
+    mapPot: false,
+    observatory: false,
+    lifeQuality: false
   }
 };

@@ -8,6 +8,16 @@
     background-color: #264b84;
 }
 
+.bar_public{
+    color: white;
+    font-size: medium;
+    display: flex;
+    height: 35px;
+    align-items: center;
+    cursor: move;
+    background-color: #e3322c;
+}
+
 .closeButton {
     margin-left: auto;
     padding-right: 0%;

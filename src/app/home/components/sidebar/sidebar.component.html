@@ -1,33 +1,37 @@
 <mat-sidenav-container class="sidenav-container">
-  <mat-sidenav #sidenav mode="side" class="sidenav">
+  <mat-sidenav #sidenav mode="side" [class]="projectEnvironment.public?'sidenav_public':'sidenav'">
     <div class="top-content">
       <button mat-icon-button (click)="toggle360View()" class="sideNav-button" matTooltip="Vista 360"
         [matTooltipPosition]="'left'"
         *ngIf="projectEnvironment.modules.view360 && !homeComponent.activatedViewDashboard">
-        <img src="/assets/img/SVG/360Icon.svg"
+        <img [src]="projectEnvironment.public?'/assets/img/SVG/360Icon_cch.svg':'/assets/img/SVG/360Icon.svg'"
           [class]="homeComponent.activatedViewPanoramic? 'icon-activated': 'icon'" />
       </button>
       <button mat-icon-button (click)="viewDashboard()" class="sideNav-button"
         matTooltip="Ver estadisticas observatorio" [matTooltipPosition]="'left'"
         *ngIf="projectEnvironment.modules.dashboard">
-        <img class="icon" src="assets/img/SVG/dashboardIcon.svg" />
+        <img class="icon"
+          [src]="projectEnvironment.public?'assets/img/SVG/dashboardIcon_cch.svg':'assets/img/SVG/dashboardIcon.svg'" />
       </button>
 
       <!-- functionality has to be added -->
       <button mat-icon-button class="widgetButton" class="sideNav-button" (click)="viewMapPot()" matTooltip="Ver POT"
         [matTooltipPosition]="'left'"
         *ngIf="projectEnvironment.modules.mapPot && !homeComponent.activatedViewDashboard">
-        <img class="icon" src="assets/img/SVG/potIcon.svg" />
+        <img class="icon"
+          [src]="projectEnvironment.public?'assets/img/SVG/potIcon_cch.svg':'assets/img/SVG/potIcon.svg'" />
       </button>
       <button mat-icon-button class="widgetButton" class="sideNav-button" (click)="viewMapPot()"
         matTooltip="Ver observaotorio inmobiliario" [matTooltipPosition]="'left'"
         *ngIf="projectEnvironment.modules.observatory && !homeComponent.activatedViewDashboard">
-        <img class="icon" src="assets/img/SVG/oCatastralIcon.svg" />
+        <img class="icon"
+          [src]="projectEnvironment.public?'assets/img/SVG/oCatastralIcon_cch.svg':'assets/img/SVG/oCatastralIcon.svg'" />
       </button>
       <button mat-icon-button class="widgetButton" class="sideNav-button" (click)="viewMapPot()"
         matTooltip="Ver observaotorio calidad vida" [matTooltipPosition]="'left'"
         *ngIf="projectEnvironment.modules.lifeQuality && !homeComponent.activatedViewDashboard">
-        <img class="icon" src="assets/img/SVG/oCalidadIcon.svg" />
+        <img class="icon"
+          [src]="projectEnvironment.public?'assets/img/SVG/oCalidadIcon_cch.svg':'assets/img/SVG/oCalidadIcon.svg'" />
       </button>
       <!-- functionality has to be added -->
     </div>
@@ -35,7 +39,8 @@
     <div class="footer-content">
       <div class="menu-icon">
         <button mat-icon-button class="sideNav-button" [matMenuTriggerFor]="menuLogin">
-          <img src="/assets/img/SVG/infoIcon.svg" class="icon" />
+          <img [src]="projectEnvironment.public?'/assets/img/SVG/infoIcon_cch.svg':'/assets/img/SVG/infoIcon.svg'"
+            class="icon" />
         </button>
       </div>
     </div>

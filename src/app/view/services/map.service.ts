@@ -7,6 +7,9 @@ import SimpleRenderer from '@arcgis/core/renderers/SimpleRenderer';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import MapView from '@arcgis/core/views/MapView';
 import * as reactiveUtils from "@arcgis/core/core/reactiveUtils";
+import Circle from "@arcgis/core/geometry/Circle";
+import { PanoramicService } from './panoramic.service';
+import { MatSnackBar } from "@angular/material/snack-bar";
 
 @Injectable({
   providedIn: 'root',
@@ -16,24 +19,28 @@ export class MapService {
   currentLayer: string = '';
   currentForm: string = '';
   currentFormId: string = '';  // este es el id del formulario
-  //depende de cuantos recorridos existan- Master asume un unico recorrido
+  //depende de cuantos recorridos existan- Para CCH se tienen 2 recorridos
   markersLayer: any;
   markersLayerView: any;
+  markersLayer2: any;
+  markersLayerView2: any;
   //depende de cuantos recorridos existan
-  dataMarkers: any;
   markersSource = new Collection();
   mapView: MapView;
   highlight: any;
-  sceneActiveStart: any;
-  view: any;
-  layer: any;
+  tourId: number = 0;
+  views: any;
+  layers: any;
   lastHlookAt: number;
   newScene: boolean = false;
   showPano: boolean = false;
   currentScene: any;
+  currentSceneCoordinates: [number, number];
 
   constructor(
     private activeService: ActiveService,
+    private panoramicService: PanoramicService,
+    private _snackBar: MatSnackBar
   ) { }
 
   setViewMap(map) {
@@ -47,12 +54,13 @@ export class MapService {
   activeScene(krpano) {
     let setActiveMarker = () => {
       this.currentScene = krpano.get('scene[get(xml.scene)].name');
-      let query = this.layer.createQuery();
+      let query = this.layers[this.tourId].createQuery();
       query.where = `scene ='${this.currentScene}'`;
-      this.layer.queryFeatures(query)
+      this.layers[this.tourId].queryFeatures(query)
         .then(function (response) {
           if (response) {
             this.newScene = true;
+            this.currentSceneCoordinates = [response.features[0].attributes.longitud, response.features[0].attributes.latitud]
             let activeMarker = response.features[0].geometry;
 
             this.getHorizontalDirection(krpano, activeMarker);
@@ -98,7 +106,7 @@ export class MapService {
       if (hlookat !== this.lastHlookAt || this.newScene) {
         this.drawMarker(feature, hlookat);
 
-      } 
+      }
     };
 
     krpano.set('events.onviewchange', viewChange)
@@ -107,8 +115,8 @@ export class MapService {
   addMarkersLayer(krpano) {
     const groups = this.mapView.layerViews as any; //retorna los grupos dentro del mapa
     let group;
-    
-    
+
+
     //busca el grupo del HotSpot
     groups.items.map(item => {
       item.layer.visible = false;
@@ -118,39 +126,40 @@ export class MapService {
       }
     })
 
-    this.view = group.layerViews.items[0]
-    this.layer = this.view.layer;
-    this.layer.outFields = ["*"];
-    this.view.visible = true;
+    this.views = group.layerViews.items
+    this.layers = this.views.map(view => view.layer);
+    this.layers.map(layer => layer.outFields = ["*"])
+    this.views[this.tourId].visible = true;
     this.activeScene(krpano);
 
     //this is simbology based on zoom level --DS
-    reactiveUtils.when(() => this.mapView.stationary === true, () => {
-      let radius: number;
+    this.layers.map(layer => {
+      reactiveUtils.when(() => this.mapView.stationary === true, () => {
+        let radius: number;
 
-      if (this.mapView.zoom > 19) {
-        radius = (this.mapView.zoom - 10);
-      } else {
-        radius = 5;
-      }
-      this.layer.renderer.symbol.size = radius;
+        if (this.mapView.zoom > 19) {
+          radius = (this.mapView.zoom - 10);
+        } else {
+          radius = 5;
+        }
+        layer.renderer.symbol.size = radius;
+      });
     });
-
 
     this.mapView.on(
       'click',
       function (event) {
         const opts = {
-          include: this.layer,
+          include: this.layers[this.tourId],
         };
         this.mapView.hitTest(event, opts).then((response) => {
           if (response.results.length) {
-            if(!this.showPano){this.showPano = true;}
+            if (!this.showPano) { this.showPano = true; }
             const graphic = response.results[0].graphic;
             let sceneXml = graphic.attributes.xml_origen;
             let sceneName = graphic.attributes.scene;
             krpano.call(
-              `loadpanoscene(xml/${sceneXml},${sceneName}, null, MERGE, NOBLEND);`
+              `loadpanoscene(xml${this.tourId}/${sceneXml},${sceneName}, null, MERGE, NOBLEND);`
             );
           }
         });
@@ -159,7 +168,7 @@ export class MapService {
   }
 
   removeMarkers() {
-    this.view.visible = false;
+    this.views.map((view: { visible: boolean; }) => view.visible = false)
     this.newScene = false
     this.mapView.graphics.removeAll();
     this.showPano = false;
@@ -251,5 +260,57 @@ export class MapService {
 
   getCurrentFormId() {
     return this.currentFormId;
+  }
+
+  changeMarkers(tourId: number, krpano) {
+    this.tourId = tourId;
+
+    this.views.map((_view: any, index: number) => {
+      index == tourId ? this.views[index].visible = true : this.views[index].visible = false
+    });
+    this.getNearestScene(this.currentSceneCoordinates, krpano)
+  }
+
+  getNearestScene(currentSceneCoordinates: [number, number], krpano) {
+    let circle = new Circle({
+      //@ts-ignore
+      center: [currentSceneCoordinates[0], currentSceneCoordinates[1]],
+      radius: 50,
+      radiusUnit: "meters"
+    });
+
+    // let tourId = this.tourId === 0 ? 1 : 0
+    this.layers[this.tourId].queryFeatures({
+      geometry: circle,
+      outFields: ['*'],
+    }).then((result) => {
+      let distances = []
+     
+      if (result.features.length !== 0) {
+        result.features.forEach(element => {
+          //OJO esta no es la distancia real, estoy usando una funcion de coordenadas planas en geograficas DS
+          //esta distancia no es real pero es equivalente
+          let distance = Math.sqrt(Math.pow((currentSceneCoordinates[0] - element.attributes.longitud), 2) + Math.pow((currentSceneCoordinates[1] - element.attributes.latitud), 2))
+          distances.push(distance)
+        });
+        let min = Math.min(...distances)
+        let index = distances.indexOf(min)
+        let nearest = result.features[index].attributes
+        //this will set the variable on the krpano object
+        krpano.set("tourId",this.tourId);
+        //this will call the nearest scene
+        krpano.call(
+          `loadpanoscene(xml${this.tourId}/${nearest.xml_origen},${nearest.scene}, null, MERGE, NOBLEND);`
+        );      
+
+      } else {
+        //Agregar snackbar 
+        this._snackBar.open("No hay escena cercana para la fecha seleccionada", "", {
+          duration: 2000,
+          horizontalPosition: "center",
+          verticalPosition: "top",
+        });
+      }
+    })
   }
 }

@@ -2,7 +2,6 @@ import { Component, OnInit, ViewChild, ElementRef, ViewContainerRef } from '@ang
 import esriConfig from '@arcgis/core/config';
 import MapView from '@arcgis/core/views/MapView';
 import WebMap from '@arcgis/core/WebMap';
-import Measurement from '@arcgis/core/widgets/Measurement';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ModalWorkspaceComponent } from '../../../home/components/modal-workspace/modal-workspace.component';
 import { PanoramicService } from '../../services/panoramic.service';
@@ -14,6 +13,7 @@ import ScaleBar from '@arcgis/core/widgets/ScaleBar';
 import { environment } from "../../../../environments/environment";
 import { HomeBarComponent } from "../../../widgets/home-bar/home-bar.component";
 import { WidgetDirective } from "../../../widgets/directiva/directive-widget.directive";
+import { HomeComponent } from "../../../home/components/home/home.component";
 
 @Component({
   selector: 'app-view-map',
@@ -23,14 +23,16 @@ import { WidgetDirective } from "../../../widgets/directiva/directive-widget.dir
 
 export class MapViewComponent implements OnInit {
   public view: any = null;
+  projectEnvironment = environment;
   measureLineActive = false;
   measurePolygonActive = false;
   idMap = environment.mapId;
   urlPortal = environment.portalUrl;
   view360 = environment.modules.view360;
   apiKey = environment.apiKeyArcGIS;
-  measurementWidget = new Measurement();
   mapReady: boolean = false;
+  activeTour: number = 0;
+  
   @ViewChild('map', { static: true }) private mapViewEl!: ElementRef;
   @ViewChild(WidgetDirective, { static: true }) private appDirectiveWidget!: WidgetDirective;
 
@@ -40,7 +42,8 @@ export class MapViewComponent implements OnInit {
     protected panoramicService: PanoramicService,
     private _snackBar: MatSnackBar,
     protected mapService: MapService,
-    protected viewContainer: ViewContainerRef
+    protected viewContainer: ViewContainerRef,
+    public homeComponent: HomeComponent,
   ) {
 
   }
@@ -56,7 +59,6 @@ export class MapViewComponent implements OnInit {
       });
     });
   }
-
 
   ngOnDestroy() {
     document.getElementById('coordenadas').innerHTML = '';
@@ -100,14 +102,11 @@ export class MapViewComponent implements OnInit {
       container: 'scaleBar',
       unit: 'metric',
     });
-
-    this.measurementWidget.view = this.view;
-    this.measurementWidget.areaUnit = 'metric';
   
     this.appDirectiveWidget = new WidgetDirective(this.viewContainer);
     const elementDom = this.appDirectiveWidget.viewContainerRef.createComponent(HomeBarComponent);
+    this.view.ui.add('tourController', 'top-right');
     this.view.ui.add(elementDom.location.nativeElement, 'bottom-right');
-    this.view.ui.add(this.measurementWidget, 'bottom-right');
     this.view.popup.dockEnabled = true;
   }
 
@@ -129,5 +128,11 @@ export class MapViewComponent implements OnInit {
         verticalPosition: 'top',
       });
     }
+  }
+
+  changeTour(tourId: number) {
+    let krpano = this.panoramicService.getPanoramic()
+    this.activeTour = tourId;
+    this.mapService.changeMarkers(tourId, krpano);
   }
 }

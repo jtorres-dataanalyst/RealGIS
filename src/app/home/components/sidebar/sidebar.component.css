@@ -7,6 +7,15 @@
     width: 63px;
     background-color: #264b84;
 }
+
+.sidenav_public{
+    border-left: solid;
+    border-left-color: #e3322c;
+    overflow: hidden;
+    width: 63px;
+    background-color: #F5F5F5;
+}
+
 .top-content{
     display: flex;
     flex-direction: column;
@@ -14,6 +23,7 @@
 }
 
 .sideNav-button {
+    margin-top: 5px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -34,7 +44,7 @@
 .icon-activated {
     height: 38px;
     width: 38px;
-    filter: brightness(120%) hue-rotate(180deg);
+    filter: brightness(120%) hue-rotate(80deg);
 }
 
 .sideNav-button + .sideNav-button {
@@ -53,6 +63,7 @@
 .menu-icon {
     display: flex;
     justify-content: center;
+    margin-bottom: 5px;
 }
 
 
@@ -60,6 +71,8 @@
     display: flex;
     justify-content: center;
     height: 32px;
+    padding-right: 10px;
+    padding-left: 10px;
 }
 
 .menu-content {

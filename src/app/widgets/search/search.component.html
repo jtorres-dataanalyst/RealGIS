@@ -1,7 +1,7 @@
 <app-title-bar [title]='"Busqueda"' [icon]="'assets/img/SVG/searchIcon.svg'"></app-title-bar>
 <div id="divSearch" class="search">
   <mat-tab-group [(selectedIndex)]="selectForm">
-    <mat-tab label="Catastral" *ngIf="viewCatastral">
+    <!-- <mat-tab label="Catastral" *ngIf="viewCatastral">
       <form class="divCatastral" [formGroup]="catastralForm" (input)="inputForm($event)">
         <mat-form-field>
           <mat-label>Cédula Catastral Anterior</mat-label>
@@ -18,7 +18,7 @@
           <input matInput placeholder="Matrícula Inmobiliaria" formControlName="matricula">
         </mat-form-field>
       </form>
-    </mat-tab>
+    </mat-tab> -->
     <mat-tab label="Avanzada ">
       <form class="divAvanzada" [formGroup]="sqlForm">
         <mat-form-field appearance="fill">

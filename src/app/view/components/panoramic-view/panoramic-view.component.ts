@@ -39,12 +39,14 @@ export class PanoramicViewComponent implements OnInit, OnDestroy {
     this.panoramicService.setPanoramic(panoramic);
     this.mapService.addMarkersLayer(panoramic);
      // This variable contains the date of the virtual tour, this is passed to krpano using "set", and is shown in vtourskin.xml --DS
-    panoramic.set("myKrpVar",environment.imagesDate);
+    panoramic.set("dateTour0",environment.imagesDateTour0);
+    panoramic.set("dateTour1",environment.imagesDateTour1);
+    panoramic.set("tourId",this.mapService.tourId);
 
     //this calls the last scene when the view is closed an re-opened --DS
     if (this.mapService.currentScene){
       let xml = this.mapService.currentScene.split('_')[1] + '.xml'
-      this.panoramicService.loadScene(xml, this.mapService.currentScene)
+      this.panoramicService.loadScene(this.mapService.tourId,xml, this.mapService.currentScene)
     }       
   }
 

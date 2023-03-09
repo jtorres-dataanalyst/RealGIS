@@ -72,12 +72,12 @@ export class FilterComponent implements OnInit {
     this.dataSource.paginator = this.paginator;
   }
 
-  cargarEscena(name, x, y) {
-    var xmlscene = name.substring(6, 16);
-    this.panoramicService.loadScene(xmlscene, name);
-    this.panoramicService.getPanoramic().call("lookat(" + x + "," + y + ")");
-    this.dialogRef.close();
-  }
+  // cargarEscena(name, x, y) {
+  //   var xmlscene = name.substring(6, 16);
+  //   this.panoramicService.loadScene(xmlscene, name);
+  //   this.panoramicService.getPanoramic().call("lookat(" + x + "," + y + ")");
+  //   this.dialogRef.close();
+  // }
 
   limpiar() {
     if (this.resultados.length != 0) {

@@ -89,7 +89,7 @@ export class HeaderComponent {
       view.ui.remove('leyenda');
       this.legendView = false;
     } else {
-      view.ui.add(legend, 'top-right');
+      view.ui.add(legend, 'top-left');
       this.legendView = true;
     }
   }
