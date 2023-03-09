@@ -43,4 +43,6 @@ Thumbs.db
 
 src.rar
 src/assets/panoramic/xml
+src/assets/panoramic/xml0
+src/assets/panoramic/xml1
 src/assets/panoramic/reemplazarXML_server.ps1

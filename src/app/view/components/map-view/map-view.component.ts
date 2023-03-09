@@ -2,7 +2,6 @@ import { Component, OnInit, ViewChild, ElementRef, ViewContainerRef } from '@ang
 import esriConfig from '@arcgis/core/config';
 import MapView from '@arcgis/core/views/MapView';
 import WebMap from '@arcgis/core/WebMap';
-import Measurement from '@arcgis/core/widgets/Measurement';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ModalWorkspaceComponent } from '../../../home/components/modal-workspace/modal-workspace.component';
 import { PanoramicService } from '../../services/panoramic.service';
@@ -29,7 +28,6 @@ export class MapViewComponent implements OnInit {
   urlPortal = environment.portalUrl;
   view360 = environment.modules.view360;
   apiKey = environment.apiKeyArcGIS;
-  measurementWidget = new Measurement();
   mapReady: boolean = false;
   @ViewChild('map', { static: true }) private mapViewEl!: ElementRef;
   @ViewChild(WidgetDirective, { static: true }) private appDirectiveWidget!: WidgetDirective;
@@ -100,14 +98,10 @@ export class MapViewComponent implements OnInit {
       container: 'scaleBar',
       unit: 'metric',
     });
-
-    this.measurementWidget.view = this.view;
-    this.measurementWidget.areaUnit = 'metric';
   
     this.appDirectiveWidget = new WidgetDirective(this.viewContainer);
     const elementDom = this.appDirectiveWidget.viewContainerRef.createComponent(HomeBarComponent);
     this.view.ui.add(elementDom.location.nativeElement, 'bottom-right');
-    this.view.ui.add(this.measurementWidget, 'bottom-right');
     this.view.popup.dockEnabled = true;
   }
 

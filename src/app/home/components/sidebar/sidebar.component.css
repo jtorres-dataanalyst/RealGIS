@@ -8,6 +8,7 @@
     background-color: #264b84;
 }
 .top-content{
+    margin-top: 5px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -53,8 +54,8 @@
 .menu-icon {
     display: flex;
     justify-content: center;
+    margin-bottom: 5px;
 }
-
 
 .menu-title {
     display: flex;
