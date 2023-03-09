@@ -3,7 +3,7 @@
     <img *ngIf="!projectEnvironment.public" class="logo" src="assets/img/Logo_RealGIS.svg" alt="logo">
     <img *ngIf="projectEnvironment.public" class="logo_gob" src="assets/img/SVG/gobHuila.png" alt="logo">
     <img *ngIf="projectEnvironment.public" class="logo_public" src="assets/img/SVG/logoCCH.png" alt="logo">
-    <img *ngIf="projectEnvironment.public" class="logo_empresarial" src="assets/img/SVG/logoHuilaEmpresarial.svg"
+    <img *ngIf="projectEnvironment.public" class="logo_empresarial" src="assets/img/SVG/logoHuilaEmpresarial.png"
       alt="logo">
   </div>
 
@@ -66,11 +66,10 @@
       <button mat-icon-button matTooltip="Imprimir" class="widgetButton" (click)="openDialog('DialogPrint',print)"
         *ngIf="projectEnvironment.modules.print && !homeComponent.activatedViewDashboard">
         <img class="icon"
-          [src]="projectEnvironment.public?'assets/img/SVG/printIcon_cch.svg':'assets/img/SVG/printIcon.svg'"
-          *ngIf="!homeComponent.activatedViewDashboard">
+          [src]="projectEnvironment.public?'assets/img/SVG/printIcon_cch.svg':'assets/img/SVG/printIcon.svg'">
       </button>
-      <button mat-icon-button matTooltip="Leyenda" class="widgetButton" (click)="toggleLegend()">
-
+      <button mat-icon-button matTooltip="Leyenda" class="widgetButton" (click)="toggleLegend()"
+        *ngIf="!homeComponent.activatedViewDashboard">
         <img [class]="legendView?'icon-activated':'icon'"
           [src]="projectEnvironment.public?'assets/img/SVG/legendIcon_cch.svg':'assets/img/SVG/legendIcon.svg'" />
       </button>

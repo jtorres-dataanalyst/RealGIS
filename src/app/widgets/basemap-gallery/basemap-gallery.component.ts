@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import BasemapGallery from "@arcgis/core/widgets/BasemapGallery";
 import { MapService } from "../../view/services/map.service";
 import Basemap from "@arcgis/core/Basemap";
+import { environment } from 'src/environments/environment';
 
 
 
@@ -11,6 +12,7 @@ import Basemap from "@arcgis/core/Basemap";
   styleUrls: ['./basemap-gallery.component.css']
 })
 export class BasemapGalleryComponent implements OnInit {
+  projectEnvironment = environment
   basemapGallery: BasemapGallery;
   constructor(public mapService: MapService) { }
 

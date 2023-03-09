@@ -1,4 +1,5 @@
-<app-title-bar [title]='"Medición"' [icon]="'assets/img/SVG/medirIcon.svg'"></app-title-bar>
+<app-title-bar [title]='"Medición"'
+  [icon]="projectEnvironment.public?'assets/img/SVG/medirIcon_cch.svg' :'assets/img/SVG/medirIcon.svg'"></app-title-bar>
 <div id="divMeasurement">
   <mat-action-list>
     <mat-list-item (click)="measureArea()">
@@ -13,7 +14,7 @@
   </mat-action-list>
 
   <div id="results" class="results">
-    <div class="titleResult"  *ngIf="this.measurementWidget.activeTool">Resultado</div>
+    <div class="titleResult" *ngIf="this.measurementWidget.activeTool">Resultado</div>
     <div id="measurementWidget" class="measurementWidget"></div>
     <!-- <div class="divClearButton" *ngIf="this.measurementWidget.activeTool">
       <button mat-icon-button (click)="measurementWidget.clear()" >

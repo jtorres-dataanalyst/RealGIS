@@ -5,6 +5,7 @@ import { MapService } from 'src/app/view/services/map.service';
 import * as promiseUtils from "@arcgis/core/core/promiseUtils";
 import Graphic from "@arcgis/core/Graphic";
 import * as reactiveUtils from "@arcgis/core/core/reactiveUtils";
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-overview-map',
@@ -14,7 +15,8 @@ import * as reactiveUtils from "@arcgis/core/core/reactiveUtils";
 export class OverviewMapComponent implements OnInit {
   view: any;
   mainView: any;
-
+  projectEnvironment = environment;
+  
   constructor(
     public mapService: MapService
   ) { }

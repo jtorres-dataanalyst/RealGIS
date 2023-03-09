@@ -31,6 +31,7 @@ export class SearchComponent implements OnInit, OnDestroy {
   searchResults: any[] = [];
   highlightItem: any;
   validCatastral = false;
+  projectEnvironment = environment;
 
   constructor(protected mapService: MapService) { }
 

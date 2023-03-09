@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import esriRequest from '@arcgis/core/request';
 import { MapService } from '../../view/services/map.service';
-import { FormControl } from '@angular/forms';
 import Graphic from '@arcgis/core/Graphic';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import Field from '@arcgis/core/layers/support/Field';
@@ -13,6 +12,7 @@ import Field from '@arcgis/core/layers/support/Field';
   styleUrls: ['./add-layer.component.css'],
 })
 export class AddLayerComponent implements OnInit {
+  projectEnvironment =  environment;
   uploadStatus: string;
   portalUrl = environment.portalUrl;
 

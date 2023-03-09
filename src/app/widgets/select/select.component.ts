@@ -6,6 +6,7 @@ import SketchViewModel from "@arcgis/core/widgets/Sketch/SketchViewModel";
 import { MapService } from "../../view/services/map.service";
 import GraphicsLayer from "@arcgis/core/layers/GraphicsLayer";
 import * as geometryEngineAsync from "@arcgis/core/geometry/geometryEngineAsync";
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-select',
@@ -20,6 +21,7 @@ export class SelectComponent implements OnInit, OnDestroy {
   sketchGraphic = new GraphicsLayer();
   resultSelect: any[] = [];
   clickButton: boolean = false;
+  projectEnvironment = environment;
 
   constructor(iconRegistry: MatIconRegistry, sanitizer: DomSanitizer, public mapService: MapService) {
     iconRegistry.addSvgIcon("circle", sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/selectbyCircle.svg"));

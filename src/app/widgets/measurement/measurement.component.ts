@@ -1,5 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import Measurement from "@arcgis/core/widgets/Measurement";
+import { environment } from 'src/environments/environment';
 import { MapService } from "../../view/services/map.service";
 
 @Component({
@@ -10,6 +11,7 @@ import { MapService } from "../../view/services/map.service";
 export class MeasurementComponent implements OnInit, OnDestroy {
 
   measurementWidget = new Measurement();
+  projectEnvironment = environment
 
   constructor(protected mapService: MapService) { }
   ngOnDestroy(): void {

@@ -1,2 +1,3 @@
-<app-title-bar [title]='"Exportar Salida Gráfica"' [icon]="'assets/img/SVG/printIcon.svg'"></app-title-bar>
+<app-title-bar [title]='"Exportar Salida Gráfica"'
+    [icon]="projectEnvironment.public?'assets/img/SVG/printIcon_cch.svg': 'assets/img/SVG/printIcon.svg'"></app-title-bar>
 <div id="printContainer"></div>

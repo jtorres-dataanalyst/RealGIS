@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MapService } from "../../view/services/map.service";
 import LayerList from "@arcgis/core/widgets/LayerList";
 import Slider from "@arcgis/core/widgets/Slider";
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-layers-list',
@@ -10,6 +11,7 @@ import Slider from "@arcgis/core/widgets/Slider";
 })
 export class LayersListComponent implements OnInit {
   layerList: LayerList;
+  projectEnvironment = environment
 
   constructor(public mapService: MapService) { }
 

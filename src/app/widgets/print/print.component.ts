@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import Print from "@arcgis/core/widgets/Print";
 import { MapService } from 'src/app/view/services/map.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-print',
@@ -8,6 +9,7 @@ import { MapService } from 'src/app/view/services/map.service';
   styleUrls: ['./print.component.css']
 })
 export class PrintComponent implements OnInit {
+  projectEnvironment =  environment;
 
   constructor(
    public  mapService: MapService
