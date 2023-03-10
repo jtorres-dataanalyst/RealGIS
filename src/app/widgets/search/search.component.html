@@ -62,9 +62,11 @@
     </mat-tab>
   </mat-tab-group>
   <div class="actionsButtons">
-    <button mat-raised-button class="buttonAction" (click)="searchFeatures()" type="submit"
-      [disabled]="!(this.sqlForm.valid || this.validCatastral)">Buscar</button>
-    <button mat-raised-button class="buttonAction" (click)="clear()">Limpiar</button>
+    <button mat-raised-button class="buttonAction"
+      [ngStyle]="{'background-color':projectEnvironment.public?'#FF0000':'#264b84' }" (click)="searchFeatures()"
+      type="submit" [disabled]="!(this.sqlForm.valid || this.validCatastral)">Buscar</button>
+    <button mat-raised-button class="buttonAction"
+      [ngStyle]="{'background-color':projectEnvironment.public?'#FF0000':'#264b84' }" (click)="clear()">Limpiar</button>
   </div>
 </div>
 
@@ -72,7 +74,7 @@
 
 
 <div *ngIf="progressBar || searchResults.length>0 || noResults">
-  <div class="titleResult">
+  <div class="titleResult" [ngStyle]="{'background-color':projectEnvironment.public?'#FF0000':'#264b84' }">
     <p id="titleResultado">Resultados
       <b *ngIf="searchResults.length > 0 && searchResults.length <= 1000"> ({{searchResults.length}}) </b>
       <b *ngIf="searchResults.length > 1000"> (>1000) </b>

@@ -75,12 +75,12 @@
       </button>
 
       <mat-divider [vertical]="true"
-        [ngStyle]="{'border-right-color':projectEnvironment.public?'#e3322c':'white'}"></mat-divider>
+        [ngStyle]="{'border-right-color':projectEnvironment.public?'#159807':'white'}"></mat-divider>
 
       <!-- boton en construccion -->
       <button mat-icon-button matTooltip="Sidenav" class="widgetButton" (click)="toggleSidenav()">
         <img class="icon"
-          [src]="projectEnvironment.public?'assets/img/SVG/menuIcon_cch.svg':'assets/img/SVG/menuIcon.svg'" />
+          [src]="!projectEnvironment.public? 'assets/img/SVG/menuIcon.svg': homeComponent.sidenavView? 'assets/img/SVG/menuIcon_cch_active.svg':'assets/img/SVG/menuIcon_cch.svg'" />
       </button>
       <!-- boton en construccion -->
     </div>

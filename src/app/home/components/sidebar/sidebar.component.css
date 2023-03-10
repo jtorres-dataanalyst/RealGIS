@@ -9,11 +9,12 @@
 }
 
 .sidenav_public{
-    border-left: solid;
-    border-left-color: #e3322c;
+    /* border-left: solid;
+    border-left-color: #e3322c; */
     overflow: hidden;
     width: 63px;
     background-color: #F5F5F5;
+    /* background:linear-gradient(#F5F5F5, lightyellow, #e3322c ) */
 }
 
 .top-content{

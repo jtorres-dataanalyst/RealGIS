@@ -1,15 +1,17 @@
 <app-header (sidenavOpen)="openSidenav()"></app-header>
 
 <main>
-    <as-split direction="horizontal" *ngIf="!activatedViewDashboard" gutterSize="3"  (dragEnd)="onDragEnd($event)">
-        <as-split-area [size]="splitAreaSizeMap" *ngIf="activatedViewMap" >
+    <as-split direction="horizontal" *ngIf="!activatedViewDashboard" gutterSize="3" (dragEnd)="onDragEnd($event)">
+        <as-split-area [size]="splitAreaSizeMap" *ngIf="activatedViewMap">
             <app-view-map></app-view-map>
         </as-split-area>
-        <as-split-area [size]="splitAreaSizePanoramic" *ngIf="activatedViewPanoramic" [ngClass]="mapService.showPano? 'show' : 'hide'" >
+        <as-split-area [size]="splitAreaSizePanoramic" *ngIf="activatedViewPanoramic"
+            [ngClass]="mapService.showPano? 'show' : 'hide'">
             <app-view-panoramic></app-view-panoramic>
         </as-split-area>
     </as-split>
-    <iframe class="dashboard" *ngIf="activatedViewDashboard" [src]="projectEnvironment.public?'safeUrl2':'safeUrl'"></iframe>
+    <iframe class="dashboard" *ngIf="activatedViewDashboard"
+        [src]="projectEnvironment.public?safeUrl2:safeUrl"></iframe>
     <app-sidebar #sidenav></app-sidebar>
 </main>
 <app-footer id="footer" [class]="projectEnvironment.public?'footer_public':'footer' "></app-footer>

@@ -18,7 +18,7 @@ main {
 
 .footer_public {
     display: flex;
-    background: #e3322c !important;
+    background: #FF0000 !important;
     padding: 0.3em;
     justify-content: space-between;
 }

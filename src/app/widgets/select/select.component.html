@@ -28,12 +28,15 @@
         </mat-select>
       </mat-form-field>
     </form>
-    <button mat-raised-button class="buttonAction" type="submit" (click)="clearResults()">Limpiar</button>
+    <button mat-raised-button class="buttonAction"
+      [ngStyle]="{'background-color': projectEnvironment.public? '#e3322c':'#264b84'}" type="submit"
+      (click)="clearResults()">Limpiar</button>
   </div>
 </div>
 <div id="results" class="listResults" *ngIf="resultSelect.length>0">
   <div id="results" class="results">
-    <div class=" titleResult">Resultados</div>
+    <div class=" titleResult" [ngStyle]="{'background-color':projectEnvironment.public?'#FF0000':'#264b84' }">Resultados
+    </div>
   </div>
   <mat-accordion>
     <mat-expansion-panel *ngFor="let group of resultSelect" [disabled]="clickButton" (click)="clickButton=false">

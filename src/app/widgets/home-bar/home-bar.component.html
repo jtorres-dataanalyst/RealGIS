@@ -1,5 +1,6 @@
 <div id="homeBar" class="styleBar" #homeBar>
-  <button mat-icon-button disableRipple class="buttonBar" (click)="resetNorth()" *ngIf="!homeComponent.activatedViewPanoramic">
+  <button mat-icon-button disableRipple class="buttonBar" (click)="resetNorth()"
+    *ngIf="!homeComponent.activatedViewPanoramic">
     <mat-icon [svgIcon]="projectEnvironment.public?'homeBar:compass_cch':'homeBar:compass'" class="iconButton"
       [ngStyle]="{'transform': 'rotate('+ compassRotation + 'deg)'}"></mat-icon>
   </button>
@@ -10,13 +11,16 @@
     <mat-icon [svgIcon]="projectEnvironment.public? 'homeBar:home_cch':'homeBar:home'" class="iconButton"></mat-icon>
   </button>
   <button mat-icon-button class="buttonBar" (click)="zoomIn()">
-    <mat-icon [svgIcon]="projectEnvironment.public?'homeBar:zoomin_cch':'homeBar:zoomin'" class="iconButton" style="BACKGROUND-COLOR: WHITE;"></mat-icon>
+    <mat-icon [svgIcon]="projectEnvironment.public?'homeBar:zoomin_cch':'homeBar:zoomin'" class="iconButton"
+      style="BACKGROUND-COLOR: WHITE;"></mat-icon>
   </button>
-   <div class="slidecontainer">
-    <input type="range" min="0" max="23" [value]="mapService.getViewMap().zoom" class="rotated" #ref
-      (input)="changeZoom(ref.value)">
-  </div> 
+  <div class="slidecontainer">
+    <input type="range"
+      [ngStyle]="{'background-color':projectEnvironment.public? '#c6c4c3': '#264b84','height':' 0.5rem','border-radius':'2rem'}"
+      min="0" max="23" [value]="mapService.getViewMap().zoom" class="rotated" #ref (input)="changeZoom(ref.value)">
+  </div>
   <button mat-icon-button class="buttonBar" (click)="zoomOut()">
-    <mat-icon [svgIcon]="projectEnvironment.public?'homeBar:zoomout_cch':'homeBar:zoomout'" class="iconButton" style="BACKGROUND-COLOR: WHITE;"></mat-icon>
+    <mat-icon [svgIcon]="projectEnvironment.public?'homeBar:zoomout_cch':'homeBar:zoomout'" class="iconButton"
+      style="BACKGROUND-COLOR: WHITE;"></mat-icon>
   </button>
 </div>

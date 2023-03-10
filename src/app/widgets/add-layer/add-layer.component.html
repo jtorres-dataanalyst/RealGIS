@@ -11,7 +11,7 @@
   </ul>
   <form id="uploadForm" class="uploadForm" (change)="uploadFile($event)">
     <input type="file" name="file" id="inFile" class="input-custom">
-    <label for="inFile" class="label-input">
+    <label for="inFile" class="label-input" [ngStyle]="{'background-color': projectEnvironment.public?'#FF0000':'#264b84'}">
       BUSCAR
     </label>
   </form>

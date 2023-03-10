@@ -12,7 +12,6 @@
 }
 
 .buttonAction {
-  background-color: rgb(0, 74, 137);
   color: white;
   border: none;
   text-decoration: none;
@@ -22,7 +21,6 @@
 }
 
 .titleResult {
-  background-color: rgb(0, 74, 137);
   color: white;
   text-align: center;
   height: 35px;

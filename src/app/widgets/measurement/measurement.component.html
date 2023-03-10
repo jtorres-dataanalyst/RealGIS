@@ -14,7 +14,7 @@
   </mat-action-list>
 
   <div id="results" class="results">
-    <div class="titleResult" *ngIf="this.measurementWidget.activeTool">Resultado</div>
+    <div class="titleResult" *ngIf="this.measurementWidget.activeTool" [ngStyle]="{'background-color':projectEnvironment.public?'#FF0000':'#264b84'}">Resultado</div>
     <div id="measurementWidget" class="measurementWidget"></div>
     <!-- <div class="divClearButton" *ngIf="this.measurementWidget.activeTool">
       <button mat-icon-button (click)="measurementWidget.clear()" >
