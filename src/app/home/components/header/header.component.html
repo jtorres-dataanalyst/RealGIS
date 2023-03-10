@@ -5,7 +5,7 @@
 
   <span class="first_spacer"></span>
 
-  <cdk-virtual-scroll-viewport  itemSize="38" class="scroll-widgets">
+  <cdk-virtual-scroll-viewport itemSize="38" class="scroll-widgets">
     <div class="widgetsButtons">
       <!-- <button mat-icon-button matTooltip="Crear un Activo" (click)="changeCreateActive()"
         *ngIf="(loginService.createActive && (homeComponent.activatedViewPanoramic && homeComponent.activatedViewMap) ||  homeComponent.activatedViewPanoramic) ">
@@ -55,7 +55,8 @@
         *ngIf="projectEnvironment.modules.print && !homeComponent.activatedViewDashboard">
         <img class="icon" src="assets/img/SVG/printIcon.svg" />
       </button>
-      <button mat-icon-button matTooltip="Leyenda" class="widgetButton" (click)="toggleLegend()">
+      <button mat-icon-button matTooltip="Leyenda" class="widgetButton" (click)="toggleLegend()"
+        *ngIf="!homeComponent.activatedViewDashboard">
         <img [class]="legendView?'icon-activated':'icon'" src="assets/img/SVG/legendIcon.svg" />
       </button>
 
