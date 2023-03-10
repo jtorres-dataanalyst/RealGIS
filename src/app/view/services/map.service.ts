@@ -78,7 +78,7 @@ export class MapService {
     this.mapView.graphics.removeAll()
     const symbol = {
       type: "picture-marker",
-      url: "assets/img/SVG/RealGISicon_compass.svg",
+      url: "assets/img/SVG/RealGISicon_compass_cch.svg",
       width: 32,
       height: 32,
       angle: hlookat
