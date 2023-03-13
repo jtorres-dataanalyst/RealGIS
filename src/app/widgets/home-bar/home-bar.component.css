@@ -55,13 +55,14 @@ input[type="range"]::-webkit-slider-thumb {
     appearance: none;
     /* Centers thumb on the track */
     margin-top: -6px;
-    background-color: transparent;
-    background-image: url("/assets/img/SVG/RealGISicon_scroll.svg");
-    border-radius: 0.5rem;
+    background-color:#F5F5F5 ;
+    box-shadow: 0 0 4px 0 black;
+    transition: background .3s ease-in-out;
+    /* background-image: url("/assets/img/SVG/RealGISicon_scroll.svg"); */
+    border-radius: 50%;
     height: 1.2rem;
     width: 1.2rem;
 }
-
 /*********** Firefox styles ***********/
 /* slider track */
 input[type="range"]::-moz-range-track {
@@ -71,11 +72,14 @@ input[type="range"]::-moz-range-track {
 }
 
 /* slider thumb */
+/* slider thumb */
 input[type="range"]::-moz-range-thumb {
-    background-color: transparent;
-    background-image: url("/assets/img/SVG/RealGISicon_scroll.svg");
+    background-color:#F5F5F5;
+    /* background-image: url("/assets/img/SVG/RealGISicon_scroll.svg"); */
     border: none;
-    border-radius: 0.5rem;
+    box-shadow: 0 0 4px 0 black;
+    transition: background .3s ease-in-out;
+    border-radius: 50%;
     height: 1.2rem;
     width: 1.2rem;
 }

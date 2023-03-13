@@ -47,3 +47,14 @@ body {
 .esri-ui-bottom-right .esri-component {
   border-radius: 15px;
 }
+
+.custom-panel{
+  margin: 0 !important;
+  position: absolute !important;
+  right: 25px;
+  top: 60px;
+  --mat-mdc-snack-bar-button-color: red;
+  --mdc-snackbar-container-color: white;
+  --mdc-snackbar-supporting-text-color: black;
+  --mdc-snackbar-supporting-text-weight: 500;
+}

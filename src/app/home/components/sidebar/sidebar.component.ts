@@ -49,10 +49,11 @@ export class SidebarComponent {
 
   displayInitial360Message(){
     if (!this.mapService.currentScene){
-      this._snackBar.open("Seleccione un marcador en el mapa para activar la vista 360", "", {
-        duration: 5000,
+      this._snackBar.open("Seleccione un marcador en el mapa para activar la vista 360", " cerrar", {
+        duration: 7000,
         horizontalPosition: "center",
         verticalPosition: "top",
+        panelClass: 'custom-panel'
       });
     }
   }
