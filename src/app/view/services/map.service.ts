@@ -10,11 +10,13 @@ import * as reactiveUtils from "@arcgis/core/core/reactiveUtils";
 import Circle from "@arcgis/core/geometry/Circle";
 import { PanoramicService } from './panoramic.service';
 import { MatSnackBar } from "@angular/material/snack-bar";
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class MapService {
+  projectEnvironment = environment;
   currentCategory: string = '';
   currentLayer: string = '';
   currentForm: string = '';
@@ -76,9 +78,10 @@ export class MapService {
 
   drawMarker(feature, hlookat) {
     this.mapView.graphics.removeAll()
+    let url = this.projectEnvironment.public ? 'assets/img/SVG/RealGISicon_compass_cch.svg' : 'assets/img/SVG/RealGISicon_compass.svg'
     const symbol = {
       type: "picture-marker",
-      url: "assets/img/SVG/RealGISicon_compass_cch.svg",
+      url: url,
       width: 32,
       height: 32,
       angle: hlookat
@@ -268,10 +271,17 @@ export class MapService {
     this.views.map((_view: any, index: number) => {
       index == tourId ? this.views[index].visible = true : this.views[index].visible = false
     });
+    //this will set the variable on the krpano object
+    krpano.set("tourId", this.tourId);
+
     this.getNearestScene(this.currentSceneCoordinates, krpano)
   }
 
   getNearestScene(currentSceneCoordinates: [number, number], krpano) {
+    if (!currentSceneCoordinates){
+      return
+    }
+
     let circle = new Circle({
       //@ts-ignore
       center: [currentSceneCoordinates[0], currentSceneCoordinates[1]],
@@ -285,7 +295,7 @@ export class MapService {
       outFields: ['*'],
     }).then((result) => {
       let distances = []
-     
+
       if (result.features.length !== 0) {
         result.features.forEach(element => {
           //OJO esta no es la distancia real, estoy usando una funcion de coordenadas planas en geograficas DS
@@ -296,19 +306,19 @@ export class MapService {
         let min = Math.min(...distances)
         let index = distances.indexOf(min)
         let nearest = result.features[index].attributes
-        //this will set the variable on the krpano object
-        krpano.set("tourId",this.tourId);
+
         //this will call the nearest scene
         krpano.call(
           `loadpanoscene(xml${this.tourId}/${nearest.xml_origen},${nearest.scene}, null, MERGE, NOBLEND);`
-        );      
+        );
 
       } else {
         //Agregar snackbar 
-        this._snackBar.open("No hay escena cercana para la fecha seleccionada", "", {
+        this._snackBar.open("No hay escena cercana para la fecha seleccionada", "cerrar", {
           duration: 2000,
           horizontalPosition: "center",
           verticalPosition: "top",
+          panelClass: '.custom-panel'
         });
       }
     })

@@ -22,12 +22,14 @@
   height: 70px;
   border: none;
   vertical-align: middle;
+  cursor:pointer;
 }
 
 .logo_gob{
   height: 80px;
   border: none;
   vertical-align: middle;
+  cursor:pointer;
 }
 
 .logo_empresarial{
@@ -52,7 +54,7 @@
 .icon-activated {
   height: 38px;
   width: 38px;
-  filter: brightness(120%) hue-rotate(80deg);
+  filter: brightness(120%) hue-rotate(180deg);
 }
 
 .widgetButton+.widgetButton {

@@ -1,16 +1,19 @@
 <div id="map" class="map" #map>
   <div id="tourController" matTooltip="Cambiar fecha imágenes 360">
-    <button mat-icon-button  [matMenuTriggerFor]="menu"
-      *ngIf="homeComponent.activatedViewPanoramic" class="widgetButton">
-      <img class="icon" [src]="projectEnvironment.public?'assets/img/SVG/changeTourIcon_cch.svg':'assets/img/SVG/changeTourIcon.svg'" />
+    <button mat-icon-button [matMenuTriggerFor]="menu" *ngIf="homeComponent.activatedViewPanoramic"
+      class="widgetButton">
+      <img class="icon"
+        [src]="projectEnvironment.public?'assets/img/SVG/changeTourIcon_cch.svg':'assets/img/SVG/changeTourIcon.svg'" />
     </button>
     <mat-menu #menu="matMenu">
       <button mat-menu-item (click)="changeTour(0)">
-        <mat-icon [ngStyle]="{'color' : activeTour === 0 ? '#264B84' : 'rgba(0,0,0,.54)' }">event</mat-icon>
+        <mat-icon
+          [ngStyle]="{'color' : activeTour === 1 ? 'rgba(0,0,0,.54)' : projectEnvironment.public?'#e3322c':'#264B84' }">event</mat-icon>
         <span>Jul 2022</span>
       </button>
       <button mat-menu-item (click)="changeTour(1)">
-        <mat-icon [ngStyle]="{'color' : activeTour === 1 ? '#264B84' : 'rgba(0,0,0,.54)' }">event</mat-icon>
+        <mat-icon
+          [ngStyle]="{'color' : activeTour === 0 ? 'rgba(0,0,0,.54)' :projectEnvironment.public?'#e3322c':'#264B84'}">event</mat-icon>
         <span>Nov 2022</span>
       </button>
     </mat-menu>

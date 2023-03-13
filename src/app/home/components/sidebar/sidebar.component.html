@@ -4,7 +4,7 @@
       <button mat-icon-button (click)="toggle360View()" class="sideNav-button" matTooltip="Vista 360"
         [matTooltipPosition]="'left'"
         *ngIf="projectEnvironment.modules.view360 && !homeComponent.activatedViewDashboard">
-        <img [src]="projectEnvironment.public?'/assets/img/SVG/360Icon_cch.svg':'/assets/img/SVG/360Icon.svg'"
+        <img [src]="projectEnvironment.public?'assets/img/SVG/360Icon_cch.svg':'/assets/img/SVG/360Icon.svg'"
           [class]="homeComponent.activatedViewPanoramic? 'icon-activated': 'icon'" />
       </button>
       <button mat-icon-button (click)="viewDashboard()" class="sideNav-button"
@@ -39,7 +39,7 @@
     <div class="footer-content">
       <div class="menu-icon">
         <button mat-icon-button class="sideNav-button" [matMenuTriggerFor]="menuLogin">
-          <img [src]="projectEnvironment.public?'/assets/img/SVG/infoIcon_cch.svg':'/assets/img/SVG/infoIcon.svg'"
+          <img [src]="projectEnvironment.public?'assets/img/SVG/infoIcon_cch.svg':'/assets/img/SVG/infoIcon.svg'"
             class="icon" />
         </button>
       </div>
@@ -60,6 +60,9 @@
     <button mat-button class="footer-button" (click)="openUserManual()">
       <span>Ayuda</span>
       <mat-icon class="footer-button-icon">help_outline</mat-icon></button>
+    <button mat-button class="footer-button"onclick="window.open('https://gisrealidad5.com/portal/sharing/rest/content/items/005c4d1b8ec243f9bd8578a023c0a7fc/data')">
+      <span>Tratamiento de datos</span>
+      <mat-icon class="footer-button-icon">announcement</mat-icon></button>
     <button mat-button *ngIf="projectEnvironment.login" class="footer-button" (click)="reload()">
       <span>Cerrar sesión</span>
       <mat-icon class="footer-button-icon">logout</mat-icon></button>

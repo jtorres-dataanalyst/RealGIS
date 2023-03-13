@@ -1,8 +1,8 @@
 <mat-toolbar [class]="projectEnvironment.public?'toolbar_public':'toolbar'">
   <div id="logoApp">
     <img *ngIf="!projectEnvironment.public" class="logo" src="assets/img/Logo_RealGIS.svg" alt="logo">
-    <img *ngIf="projectEnvironment.public" class="logo_gob" src="assets/img/SVG/gobHuila.png" alt="logo">
-    <img *ngIf="projectEnvironment.public" class="logo_public" src="assets/img/SVG/logoCCH.png" alt="logo">
+    <img *ngIf="projectEnvironment.public" class="logo_gob" src="assets/img/SVG/gobHuila.png" alt="logo" onclick="window.open('https://www.huila.gov.co/')">
+    <img *ngIf="projectEnvironment.public" class="logo_public" src="assets/img/SVG/logoCCH.png" alt="logo"  onclick="window.open('https://www.cchuila.org/')">
     <img *ngIf="projectEnvironment.public" class="logo_empresarial" src="assets/img/SVG/logoHuilaEmpresarial.png"
       alt="logo">
   </div>

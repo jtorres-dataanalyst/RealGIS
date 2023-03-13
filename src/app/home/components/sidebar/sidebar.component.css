@@ -45,7 +45,7 @@
 .icon-activated {
     height: 38px;
     width: 38px;
-    filter: brightness(120%) hue-rotate(80deg);
+    filter: brightness(120%) hue-rotate(180deg);
 }
 
 .sideNav-button + .sideNav-button {

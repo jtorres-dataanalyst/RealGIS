@@ -53,3 +53,15 @@ body {
   box-shadow: none !important;
   border-radius: 20px;
 }
+
+.custom-panel{
+  margin: 0 !important;
+  position: absolute !important;
+  right: 25px;
+  top: 60px;
+  --mat-mdc-snack-bar-button-color: red;
+  --mdc-snackbar-container-color: white;
+  --mdc-snackbar-supporting-text-color: black;
+  --mdc-snackbar-supporting-text-weight: 500;
+}
+
