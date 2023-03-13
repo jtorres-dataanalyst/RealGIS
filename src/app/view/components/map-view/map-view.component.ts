@@ -51,12 +51,15 @@ export class MapViewComponent implements OnInit {
   ngOnInit(): void {
     this.chargeMap().then(() => {
       this.addWidgets();
+      //llamar la funcion de la nueva capa desde el map service
+      this.mapService.addTestSymbologyLayer()
       //Ocultar hotSpot de la lista de layers
       this.view.map.layers.items.map(item => {
         if (item.title.includes("HotSpot")) {
           item.listMode = "hide"
         }
       });
+      
     });
   }
 

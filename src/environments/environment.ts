@@ -3,7 +3,7 @@ export const environment = {
   apiUrl: "https://www.realidad5.com/realgiscchmain/rest",
   project: "Camara de Comercio del Huila",
   login: false,
-  public: false,
+  public: true,
   version: "3.3",
   portalUrl: "https://gisrealidad5.com/portal/",
   mapId: "e10de4c16c6e4df1944ef89812f81915",

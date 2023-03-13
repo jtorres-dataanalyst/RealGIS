@@ -8,9 +8,12 @@ import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import MapView from '@arcgis/core/views/MapView';
 import * as reactiveUtils from "@arcgis/core/core/reactiveUtils";
 import Circle from "@arcgis/core/geometry/Circle";
-import { PanoramicService } from './panoramic.service';
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { environment } from 'src/environments/environment';
+import UniqueValueRenderer from '@arcgis/core/renderers/UniqueValueRenderer';
+import WebStyleSymbol from '@arcgis/core/symbols/WebStyleSymbol';
+import { MapSymbolos } from './mapSymbols';
+
 
 @Injectable({
   providedIn: 'root',
@@ -41,8 +44,8 @@ export class MapService {
 
   constructor(
     private activeService: ActiveService,
-    private panoramicService: PanoramicService,
-    private _snackBar: MatSnackBar
+    private _snackBar: MatSnackBar,
+    private mapSymbols: MapSymbolos,
   ) { }
 
   setViewMap(map) {
@@ -278,7 +281,7 @@ export class MapService {
   }
 
   getNearestScene(currentSceneCoordinates: [number, number], krpano) {
-    if (!currentSceneCoordinates){
+    if (!currentSceneCoordinates) {
       return
     }
 
@@ -322,5 +325,277 @@ export class MapService {
         });
       }
     })
+  }
+
+  addTestSymbologyLayer() {                                                                 //Funcion de simbolizion de una capa
+    const symbolsData = this.mapSymbols.elements()                                        // contenedor de diccionario de simbologia 
+    const rurales = symbolsData.rurales
+    const industriales = symbolsData.industriales
+    const construccion = symbolsData.construccion
+    const distribucion = symbolsData.distribucion
+    const tiendas = symbolsData.tiendas
+    const transporte = symbolsData.transporte
+    const hoteleria = symbolsData.hoteleria
+    const comunicaciones = symbolsData.comunicaciones
+    const financieras = symbolsData.financieras
+    const servicioTecnico = symbolsData.servicioTecnico
+    const talleres = symbolsData.talleres
+    const estatales = symbolsData.estatales
+    const comidas = symbolsData.comidas
+    const educacion = symbolsData.educacion
+    const salud = symbolsData.salud
+    const culturales = symbolsData.culturales
+    const serviciosGenerales = symbolsData.serviciosGenerales
+    const popUpFields = symbolsData.popUpFields
+    const todos = {}
+
+    Object.assign(todos, industriales, construccion, distribucion, transporte, hoteleria, comunicaciones, servicioTecnico, educacion, salud, culturales, financieras, estatales, comidas, serviciosGenerales, tiendas, distribucion, rurales)
+    let labels = [];
+    
+    let uniqueRenderer = new UniqueValueRenderer({
+      field: 'oferta_ciiu_1',
+      legendOptions : {
+        title:'Actividad económica'
+      }
+    });
+
+    let ciius = [];
+
+    function generateSymbology(ciiu, labels) {                                           //funcion de asiganción de simbolos
+      ciiu = ciiu.toString();
+
+      let generateIcons = (ciiu, iconName) => {                 
+
+        let icon = new WebStyleSymbol({
+          name: iconName,
+          styleName: 'Esri2DPointSymbolsStyle',
+        });
+
+        icon.fetchCIMSymbol().then((actualSymbol) => {
+
+          if (!todos[ciiu]) {
+            return
+          }
+          actualSymbol.data.symbol.symbolLayers[0]['markerGraphics'][0].symbol.symbolLayers[1].color = todos[ciiu][1];     //Asignación de nuevos colores
+        })
+
+        let labelciiu = ciiu + ": " + labels
+        uniqueRenderer.addUniqueValueInfo({ value: ciiu, symbol: icon, label: labelciiu });
+      };
+
+      if (Object.keys(rurales).includes(ciiu)) {                                                                                              // llamado de los iconos web para luego convertirlos 
+        generateIcons(ciiu, 'vineyard');
+      } else if (Object.keys(industriales).includes(ciiu)) {
+        generateIcons(ciiu, 'industrial-complex');
+      } else if (Object.keys(distribucion).includes(ciiu)) {
+        generateIcons(ciiu, 'grocery-store');
+      } else if (Object.keys(culturales).includes(ciiu)) {
+        generateIcons(ciiu, 'theatre');
+      } else if (Object.keys(educacion).includes(ciiu)) {
+        generateIcons(ciiu, 'university');
+      } else if (Object.keys(transporte).includes(ciiu)) {
+        generateIcons(ciiu, 'subway-station');
+      } else if (Object.keys(hoteleria).includes(ciiu)) {
+        generateIcons(ciiu, 'hotel');
+      } else if (Object.keys(tiendas).includes(ciiu)) {
+        generateIcons(ciiu, 'restaurant');
+      } else if (Object.keys(financieras).includes(ciiu)) {
+        generateIcons(ciiu, 'atm');
+      } else if (Object.keys(estatales).includes(ciiu)) {
+        generateIcons(ciiu, 'embassi');
+      } else if (Object.keys(salud).includes(ciiu)) {
+        generateIcons(ciiu, 'hospital');
+      } else if (Object.keys(distribucion).includes(ciiu)) {
+        generateIcons(ciiu, 'shopping-center');
+      } else if (Object.keys(construccion).includes(ciiu)) {
+        generateIcons(ciiu, 'radio-tower');
+      } else if (Object.keys(comunicaciones).includes(ciiu)) {
+        generateIcons(ciiu, 'live-music-venue');
+      } else if (Object.keys(servicioTecnico).includes(ciiu)) {
+        generateIcons(ciiu, 'place-of-worship')
+      } else if (Object.keys(comidas).includes(ciiu)) {
+        generateIcons(ciiu, 'restaurant')
+      } else if (Object.keys(serviciosGenerales).includes(ciiu)) {
+        generateIcons(ciiu, 'flag')
+      } else if (Object.keys(talleres).includes(ciiu)) {
+        generateIcons(ciiu, 'car-rental')
+      }
+    }
+
+    const popupSingles = {
+      title: "Empresa:  {oferta_razon_social}",
+      content: [{
+        type: "fields", // FieldsContentElement
+        fieldInfos: popUpFields
+      },]
+    }
+
+    let ofertaFeatureLayer = new FeatureLayer({                                                                                                   //Llamado del feature 
+      url: 'https://gisrealidad5.com/server/rest/services/oferta_CCH_esquemaPublic/MapServer/0',
+      popupTemplate: popupSingles
+    });
+
+    let query = ofertaFeatureLayer.createQuery();                                                                                                                       //Cursor para recorrer los atributos de la capa 
+    query.where = 'oferta_ciiu_1 is not null';
+    query.outFields = ['oferta_ciiu1_des', 'oferta_ciiu_1'];
+
+    ofertaFeatureLayer.queryFeatures(query).then((response) => {
+      for (let i = 0; i < response.features.length; i++) {
+
+        let leyend = response.features[i].attributes.oferta_ciiu1_des;
+        let ciiu = response.features[i].attributes.oferta_ciiu_1;
+
+        if (!labels.includes(leyend)) {
+          labels.push(leyend);
+        }
+        if (!ciius.includes(ciiu.toString())) {
+          ciius.push(ciiu.toString());                                                                                                           //preparación de los datos a asignar
+        }
+
+      }
+
+      for (let i = 0; i < ciius.length; i++) {
+        generateSymbology(ciius[i], labels[i]);                                                                                                 // envio de los datos a la fucnion de simbolización 
+      }
+
+      ofertaFeatureLayer.renderer = uniqueRenderer;                                                                                                 // Asignación del renderizador al Feature
+
+      //@ts-ignore
+      ofertaFeatureLayer.featureReduction = {
+
+        type: "cluster",
+
+        //  clusterMaxSize: 250,
+        clusterMinSize: 20,
+
+        maxScale: 5000,
+        // minScale: 0,
+        clusterRadius: 50,
+
+        popupTemplate: {
+          title: "{oferta_ciiu1_des}",
+          content: [{
+
+            type: "text",
+            //@ts-ignore
+            text: "Este clúster representa a {cluster_count} entidades."
+          },
+          {
+            type: "expression",
+            //@ts-ignore
+            expressionInfo: {
+              expression: `
+                Expects($aggregatedFeatures,"oferta_ciiu1_des")
+                var tamaños = GroupBy($aggregatedFeatures,
+                [
+                   {name:"type", expression:'oferta_ciiu1_des'},
+                ],
+                [
+                  {name:'num_features', expression:'1', statistic:'COUNT'}
+                ]);
+                var clases = {}
+                var fields = []
+                var ordenado = OrderBy(tamaños, 'num_features DESC');
+                for (var i in ordenado){
+                    if (i.type == Null){
+                        clases['NULL']=i.num_features;
+                        push(fields,'NULL');
+                    }else{
+                      clases[text(i.type)]=i.num_features;
+                      push(fields,i.type);
+                    }   
+                }
+                return {
+                    type: 'media',
+                    // title : 'The title for all media in the element,
+                    // description : '',
+                    attributes : clases,  // replace this dictionary with your own key-value pairs,
+                    mediaInfos: [{
+                        type : 'columnchart', //linechart | barchart | piechart | columnchart
+                        //title : 'Actividades comerciales',
+                        color: 'blue',
+                        // caption : '',
+                        value : {
+                          fields: fields,  // choose what attributes to use in the chart
+                          //normalizeField : '',  // the name of the attribute to normalize by or value 
+                        }	  
+                      }]
+                  }
+                `,
+              title: "Histograma"
+            }
+          }, {
+
+            type: "text",
+            //@ts-ignore
+            text: "Para identificar las distribución de las actividades comerciales dentro de  las {cluster_count} entidades agrupadas, ubique el puntero sobre la gráfica de su interés. "
+          },
+          {
+            type: "expression",
+            //@ts-ignore
+            expressionInfo: {
+              expression: `
+                expects($aggregatedFeatures,"oferta_tam_empresarial");
+                var tamaños = GroupBy($aggregatedFeatures,
+                [
+                  {name:"type", expression:'oferta_tam_empresarial'},
+                ],
+                [
+                  {name:'num_features', expression:'1', statistic:'COUNT'}
+                ]);
+                var clases = {}
+                var fields = []
+                var ordenado = OrderBy(tamaños, 'num_features DESC');
+                for (var i in ordenado){
+                    if (i.type == ''){
+                        clases['NO REGISTRA']=i.num_features;
+                        push(fields,'NO REGISTRA');
+                    }else{
+                      clases[text(i.type)]=i.num_features;
+                      push(fields,i.type);
+                    }                    
+                }
+                return {
+                    type: 'media',
+                    // title : 'The title for all media in the element,
+                    // description : '',
+                    attributes : clases,  // replace this dictionary with your own key-value pairs,
+                    mediaInfos: [{
+                        type : 'piechart', //linechart | barchart | piechart | columnchart
+                        title : "Tamaño de Empresa",
+                        // caption : '',
+                        altText : '', //altText will be read by screen readers
+                        value : {
+                          fields: fields,  // choose what attributes to use in the chart
+                          //normalizeField : '',  // the name of the attribute to normalize by or value 
+                        }	  
+                      }]
+                  }
+                  
+                `,
+              title: "Diagrama de torta"
+
+            }
+          }, {
+
+            type: "text",
+            //@ts-ignore
+            text: "Para identificar las distribución de los tamaños de empresa dentro de  las {cluster_count} entidades agrupadas, ubique el puntero sobre la gráfica de su interés.",
+          }],
+
+          fieldInfos: [{
+            fieldName: "oferta_ciiu1_des",
+            //@ts-ignore
+            format: {
+              digitSeparator: true,
+              places: 0
+            }
+          }]
+        },
+      };
+
+    });
+    ofertaFeatureLayer.title = "Oferta";
+    this.mapView.map.add(ofertaFeatureLayer);                                                               //   Adición del feature al mapa
   }
 }

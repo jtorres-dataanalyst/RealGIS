@@ -85,6 +85,7 @@ export class HeaderComponent {
       view: view,
       id: 'leyenda'
     });
+    
     if (this.legendView) {
       view.ui.remove('leyenda');
       this.legendView = false;
