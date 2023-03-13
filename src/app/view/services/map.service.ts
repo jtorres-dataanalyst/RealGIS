@@ -321,7 +321,7 @@ export class MapService {
           duration: 2000,
           horizontalPosition: "center",
           verticalPosition: "top",
-          panelClass: '.custom-panel'
+          panelClass: 'custom-panel'
         });
       }
     })
