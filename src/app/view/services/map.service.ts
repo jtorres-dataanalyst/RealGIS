@@ -347,6 +347,7 @@ export class MapService {
     const culturales = symbolsData.culturales
     const serviciosGenerales = symbolsData.serviciosGenerales
     const popUpFields = symbolsData.popUpFields
+    const demandaPopUpFileds = symbolsData.demandaPopUpFileds
     const todos = {}
 
     Object.assign(todos, industriales, construccion, distribucion, transporte, hoteleria, comunicaciones, servicioTecnico, educacion, salud, culturales, financieras, estatales, comidas, serviciosGenerales, tiendas, distribucion, rurales)
@@ -429,11 +430,25 @@ export class MapService {
         fieldInfos: popUpFields
       },]
     }
-
+    const popUpDemanda = {
+      title: "Empresa:  {oferta_razon_social}",
+      content: [
+    {
+      // It is also possible to set the fieldInfos outside of the content
+      // directly in the popupTemplate. If no fieldInfos is specifically set
+      // in the content, it defaults to whatever may be set within the popupTemplate.
+      type: "fields", // FieldsContentElement
+      fieldInfos: demandaPopUpFileds
+    },]
+  }
     let ofertaFeatureLayer = new FeatureLayer({                                                                                                   //Llamado del feature 
       url: 'https://gisrealidad5.com/server/rest/services/oferta_CCH_esquemaPublic/MapServer/0',
       popupTemplate: popupSingles
     });
+    let testFeatureDemandaLayer = new FeatureLayer({
+      url:'https://gisrealidad5.com/server/rest/services/Hosted/DemandaR/FeatureServer/0',
+      popupTemplate: popUpDemanda
+    })
 
     let query = ofertaFeatureLayer.createQuery();                                                                                                                       //Cursor para recorrer los atributos de la capa 
     query.where = 'oferta_ciiu_1 is not null';
@@ -458,7 +473,75 @@ export class MapService {
         generateSymbology(ciius[i], labels[i]);                                                                                                 // envio de los datos a la fucnion de simbolización 
       }
 
-      ofertaFeatureLayer.renderer = uniqueRenderer;                                                                                                 // Asignación del renderizador al Feature
+      ofertaFeatureLayer.renderer = uniqueRenderer;  
+                                                                                                     // Asignación del renderizador al Feature
+      //@ts-ignore                                                                                           // Asignación del renderizador al Feature
+      testFeatureDemandaLayer.featureReduction={
+        type:"cluster",
+       //@ts-ignore    
+        clusterMaxSize: (100),
+        //@ts-ignore    
+        clusterMinSize:(100),
+
+        //@ts-ignore
+          popupTemplate: {
+            title:"Muestra de demanda",
+            content: [{
+              type: "text", 
+              //@ts-ignore
+            text: "Este clúster representa a {cluster_count} entidades."
+          },{
+            type: "expression",
+            //@ts-ignore
+            expressionInfo: {
+              expression: `
+              Expects($aggregatedFeatures,"oferta_c_1")
+              var tamaños = GroupBy($aggregatedFeatures,
+              [
+                  {name:"type", expression:'oferta_c_1'},
+                  ],
+                  [{name:'num_features', expression:'1', statistic:'COUNT'}
+                      ]
+                  );
+              var clases = {}
+              var fields = []
+              var ordenado = OrderBy(tamaños, 'num_features DESC');
+              for (var i in ordenado){
+                  if (i.type == Null){
+                      clases['NULL']=i.num_features;
+                      push(fields,'NULL');
+                  }else{
+                  clases[text(i.type)]=i.num_features;
+                  push(fields,i.type);
+                  }
+                  
+                  
+              }
+              return {
+                  type: 'media',
+                  // title : 'The title for all media in the element,
+                  // description : '',
+                  attributes : clases,  // replace this dictionary with your own key-value pairs,
+                  mediaInfos: [{
+                      type : 'columnchart', //linechart | barchart | piechart | columnchart
+                     // title : 'Actividades comerciales Demandadas',
+                      color: 'blue',
+                      // caption : '',
+                      altText : '', //altText will be read by screen readers
+                      value : {
+                        fields: fields,  // choose what attributes to use in the chart
+                        //normalizeField : '',  // the name of the attribute to normalize by or value 
+                      }	  
+                    }]
+                }
+              `,
+              title: "Histograma"
+            }
+          },
+
+          ]
+          },
+      };
 
       //@ts-ignore
       ofertaFeatureLayer.featureReduction = {
@@ -596,6 +679,80 @@ export class MapService {
 
     });
     ofertaFeatureLayer.title = "Oferta";
-    this.mapView.map.add(ofertaFeatureLayer);                                                               //   Adición del feature al mapa
+    this.mapView.map.add(ofertaFeatureLayer);    //   Adición del feature al mapa
+
+    this.mapView.map.add(testFeatureDemandaLayer,1);
+
+    reactiveUtils.when(()=> this.mapView.stationary === true, () =>{
+      console.log( this.mapView.scale)
+      let scaleCluster = 6300000/this.mapView.scale+"px"
+      console.log(scaleCluster)
+      //@ts-ignore
+      testFeatureDemandaLayer.featureReduction={
+        type:"cluster",
+       //@ts-ignore    
+        clusterMaxSize: scaleCluster,
+        //@ts-ignore    
+        clusterMinSize:scaleCluster,
+        popupTemplate: {
+          title:"Muestra de demanda",
+          content: [{
+            type: "text", 
+            //@ts-ignore
+          text: "Este clúster representa a {cluster_count} entidades."
+        },{
+          type: "expression",
+          //@ts-ignore
+          expressionInfo: {
+            expression: `
+            Expects($aggregatedFeatures,"oferta_c_1")
+            var tamaños = GroupBy($aggregatedFeatures,
+            [
+                {name:"type", expression:'oferta_c_1'},
+                ],
+                [{name:'num_features', expression:'1', statistic:'COUNT'}
+                    ]
+                );
+            var clases = {}
+            var fields = []
+            var ordenado = OrderBy(tamaños, 'num_features DESC');
+            for (var i in ordenado){
+                if (i.type == Null){
+                    clases['NULL']=i.num_features;
+                    push(fields,'NULL');
+                }else{
+                clases[text(i.type)]=i.num_features;
+                push(fields,i.type);
+                }
+                
+                
+            }
+            return {
+                type: 'media',
+                // title : 'The title for all media in the element,
+                // description : '',
+                attributes : clases,  // replace this dictionary with your own key-value pairs,
+                mediaInfos: [{
+                    type : 'columnchart', //linechart | barchart | piechart | columnchart
+                   // title : 'Actividades comerciales Demandadas',
+                    color: 'blue',
+                    // caption : '',
+                    altText : '', //altText will be read by screen readers
+                    value : {
+                      fields: fields,  // choose what attributes to use in the chart
+                      //normalizeField : '',  // the name of the attribute to normalize by or value 
+                    }	  
+                  }]
+              }
+            `,
+            title: "Histograma"
+          }
+        },
+
+        ]
+        }
+      }
+      return this.mapView.scale})
+
   }
 }
