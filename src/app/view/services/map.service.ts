@@ -15,6 +15,7 @@ import WebStyleSymbol from '@arcgis/core/symbols/WebStyleSymbol';
 import { MapSymbolos } from './mapSymbols';
 
 
+
 @Injectable({
   providedIn: 'root',
 })
@@ -431,12 +432,9 @@ export class MapService {
       },]
     }
     const popUpDemanda = {
-      title: "Empresa:  {oferta_razon_social}",
+      title: "Intereses:  {intereses}",
       content: [
     {
-      // It is also possible to set the fieldInfos outside of the content
-      // directly in the popupTemplate. If no fieldInfos is specifically set
-      // in the content, it defaults to whatever may be set within the popupTemplate.
       type: "fields", // FieldsContentElement
       fieldInfos: demandaPopUpFileds
     },]
@@ -449,6 +447,22 @@ export class MapService {
       url:'https://gisrealidad5.com/server/rest/services/Hosted/DemandaR/FeatureServer/0',
       popupTemplate: popUpDemanda
     })
+    testFeatureDemandaLayer.renderer = {
+      type: "simple",  // autocasts as new SimpleRenderer()
+      //@ts-ignore 
+      symbol: {
+        type: "simple-marker",  // autocasts as new SimpleMarkerSymbol()
+        size: 6,
+        color: [255, 201, 8, 0.45],
+        outline: {  // autocasts as new SimpleLineSymbol()
+          width: 0.5,
+          color: [198, 224, 4, 0.8]
+        }
+      }
+    };
+
+
+    
 
     let query = ofertaFeatureLayer.createQuery();                                                                                                                       //Cursor para recorrer los atributos de la capa 
     query.where = 'oferta_ciiu_1 is not null';
@@ -473,16 +487,18 @@ export class MapService {
         generateSymbology(ciius[i], labels[i]);                                                                                                 // envio de los datos a la fucnion de simbolización 
       }
 
-      ofertaFeatureLayer.renderer = uniqueRenderer;  
+      ofertaFeatureLayer.renderer = uniqueRenderer;
+     // testFeatureDemandaLayer.renderer = {
+      
                                                                                                      // Asignación del renderizador al Feature
       //@ts-ignore                                                                                           // Asignación del renderizador al Feature
       testFeatureDemandaLayer.featureReduction={
         type:"cluster",
        //@ts-ignore    
-        clusterMaxSize: (100),
+        clusterMaxSize:'100px',
         //@ts-ignore    
-        clusterMinSize:(100),
-
+        clusterMinSize:'100px',
+        
         //@ts-ignore
           popupTemplate: {
             title:"Muestra de demanda",
@@ -542,6 +558,7 @@ export class MapService {
           ]
           },
       };
+
 
       //@ts-ignore
       ofertaFeatureLayer.featureReduction = {
@@ -683,10 +700,12 @@ export class MapService {
 
     this.mapView.map.add(testFeatureDemandaLayer,1);
 
+
+
     reactiveUtils.when(()=> this.mapView.stationary === true, () =>{
-      console.log( this.mapView.scale)
+  
       let scaleCluster = 6300000/this.mapView.scale+"px"
-      console.log(scaleCluster)
+   
       //@ts-ignore
       testFeatureDemandaLayer.featureReduction={
         type:"cluster",
