@@ -6,6 +6,7 @@ import Point from '@arcgis/core/geometry/Point';
 import SimpleRenderer from '@arcgis/core/renderers/SimpleRenderer';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import MapView from '@arcgis/core/views/MapView';
+import GroupLayer from '@arcgis/core/layers/GroupLayer';
 import * as reactiveUtils from "@arcgis/core/core/reactiveUtils";
 import Circle from "@arcgis/core/geometry/Circle";
 import { MatSnackBar } from "@angular/material/snack-bar";
@@ -460,6 +461,13 @@ export class MapService {
         }
       }
     };
+    const demographicGroupLayer = new GroupLayer({
+      title: "Entidades",
+      visible: true,
+      //visibilityMode: "exclusive",
+      layers: [testFeatureDemandaLayer,ofertaFeatureLayer],
+      opacity: 0.75
+    });
 
 
     
@@ -696,10 +704,10 @@ export class MapService {
 
     });
     ofertaFeatureLayer.title = "Oferta";
-    this.mapView.map.add(ofertaFeatureLayer);    //   Adición del feature al mapa
+    //this.mapView.map.add(ofertaFeatureLayer);    //   Adición del feature al mapa
 
-    this.mapView.map.add(testFeatureDemandaLayer,1);
-
+   // this.mapView.map.add(testFeatureDemandaLayer,1);
+    this.mapView.map.layers.add(demographicGroupLayer);
 
 
     reactiveUtils.when(()=> this.mapView.stationary === true, () =>{
