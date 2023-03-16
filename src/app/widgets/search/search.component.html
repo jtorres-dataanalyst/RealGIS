@@ -1,28 +1,19 @@
 <app-title-bar [title]='"Busqueda"'
   [icon]="projectEnvironment.public?'assets/img/SVG/searchIcon_cch.svg' :'assets/img/SVG/searchIcon.svg'"></app-title-bar>
+
 <div id="divSearch" class="search">
   <mat-tab-group [(selectedIndex)]="selectForm">
-    <!-- <mat-tab label="Catastral" *ngIf="viewCatastral">
-      <form class="divCatastral" [formGroup]="catastralForm" (input)="inputForm($event)">
+    <mat-tab label="Basico">
+      <form class="formContainer" [formGroup]="observatorioForm">
         <mat-form-field>
-          <mat-label>Cédula Catastral Anterior</mat-label>
-          <input matInput placeholder="Cédula Catastral Anterior" formControlName="codigo_ant">
-        </mat-form-field>
-        <br>
-        <mat-form-field>
-          <mat-label>Código Predial Nacional</mat-label>
-          <input matInput placeholder="Código Predial Nacional" formControlName="codigo">
-        </mat-form-field>
-        <br>
-        <mat-form-field>
-          <mat-label>Matrícula Inmobiliaria</mat-label>
-          <input matInput placeholder="Matrícula Inmobiliaria" formControlName="matricula">
+          <mat-label>Palabra clave</mat-label>
+          <input matInput placeholder="Ej. ferreteria" formControlName="palabraClave">
         </mat-form-field>
       </form>
-    </mat-tab> -->
+    </mat-tab>
     <mat-tab label="Avanzada ">
-      <form class="divAvanzada" [formGroup]="sqlForm">
-        <mat-form-field appearance="fill">
+      <form class="formContainer" [formGroup]="sqlForm">
+        <mat-form-field>
           <mat-label>Capa</mat-label>
           <mat-select formControlName="capa">
             <mat-optgroup *ngFor="let group of filterLayers(layers)" [label]="group.title">
@@ -32,8 +23,7 @@
             </mat-optgroup>
           </mat-select>
         </mat-form-field>
-        <br>
-        <mat-form-field appearance="fill">
+        <mat-form-field>
           <mat-label>Atributo</mat-label>
           <mat-select formControlName="atributo">
             <mat-option *ngFor="let field of sqlForm.value.capa.fields" [value]="field">
@@ -41,8 +31,7 @@
             </mat-option>
           </mat-select>
         </mat-form-field>
-        <br>
-        <mat-form-field appearance="fill">
+        <mat-form-field>
           <mat-label>Condición</mat-label>
           <mat-select formControlName="condicion">
             <mat-option value=">=">Mayor o igual</mat-option>
@@ -51,12 +40,28 @@
             <mat-option value="<=">Menor o igual</mat-option>
             <mat-option value="=">Igual a</mat-option>
             <mat-option value="<>">Diferente</mat-option>
+            <mat-option value="like">Contiene</mat-option>
           </mat-select>
         </mat-form-field>
-        <br>
         <mat-form-field>
           <mat-label>Valor</mat-label>
           <input matInput placeholder="Valor" formControlName="valor">
+        </mat-form-field>
+      </form>
+    </mat-tab>
+    <mat-tab label="Catastral" *ngIf="viewCatastral">
+      <form class="formContainer" [formGroup]="catastralForm" (input)="inputForm($event)">
+        <mat-form-field>
+          <mat-label>Cédula Catastral Anterior</mat-label>
+          <input matInput placeholder="Cédula Catastral Anterior" formControlName="codigo_ant">
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Código Predial Nacional</mat-label>
+          <input matInput placeholder="Código Predial Nacional" formControlName="codigo">
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Matrícula Inmobiliaria</mat-label>
+          <input matInput placeholder="Matrícula Inmobiliaria" formControlName="matricula">
         </mat-form-field>
       </form>
     </mat-tab>
@@ -64,26 +69,85 @@
   <div class="actionsButtons">
     <button mat-raised-button class="buttonAction"
       [ngStyle]="{'background-color':projectEnvironment.public?'#FF0000':'#264b84' }" (click)="searchFeatures()"
-      type="submit" [disabled]="!(this.sqlForm.valid || this.validCatastral)">Buscar</button>
+      type="submit"
+      [disabled]="!(this.sqlForm.valid || this.validCatastral || this.observatorioForm.valid)">Buscar</button>
     <button mat-raised-button class="buttonAction"
       [ngStyle]="{'background-color':projectEnvironment.public?'#FF0000':'#264b84' }" (click)="clear()">Limpiar</button>
   </div>
 </div>
 
 
-
-
-<div *ngIf="progressBar || searchResults.length>0 || noResults">
+<div *ngIf="progressBar || searchResults.length>0 || noResults || searchResultsOferta.length>0 || searchResultsDemanda.length>0 ">
   <div class="titleResult" [ngStyle]="{'background-color':projectEnvironment.public?'#FF0000':'#264b84' }">
     <p id="titleResultado">Resultados
-      <b *ngIf="searchResults.length > 0 && searchResults.length <= 1000"> ({{searchResults.length}}) </b>
+      <b *ngIf="searchResults.length > 0 && searchResults.length <= 1000"> {{searchResults.length}} </b>
       <b *ngIf="searchResults.length > 1000"> (>1000) </b>
     </p>
 
   </div>
   <div id="results" class="listResults">
+
     <mat-progress-bar mode="indeterminate" *ngIf="progressBar"></mat-progress-bar>
-    <mat-list #results>
+    
+    <mat-accordion>
+      <mat-expansion-panel *ngIf="searchResultsOferta.length>0">
+        <mat-expansion-panel-header>
+          <mat-panel-title>Oferta</mat-panel-title>
+        </mat-expansion-panel-header>
+        <mat-list style="height: 300px; overflow-y: auto;">
+          <mat-list-item *ngFor="let result of searchResultsOferta" class="itemResult">
+            {{result.layer.title}}.{{result.uid}}
+            <button mat-icon-button [matMenuTriggerFor]="menuOferta">
+              <mat-icon>more_horiz</mat-icon>
+            </button>
+            <mat-menu #menuOferta="matMenu">
+              <button mat-menu-item (click)="viewAttributesFeature(result)">
+                <mat-icon>table_rows</mat-icon>
+                <span>Ver Atributos</span>
+              </button>
+              <button mat-menu-item (click)="zoomFeature(result)">
+                <mat-icon>zoom_in_map</mat-icon>
+                <span>Acercar</span>
+              </button>
+              <button mat-menu-item (click)="removeFeature(result)">
+                <mat-icon>remove</mat-icon>
+                <span>Limpiar Selección</span>
+              </button>
+            </mat-menu>
+          </mat-list-item>
+        </mat-list>
+      </mat-expansion-panel>
+      <mat-expansion-panel *ngIf="searchResultsDemanda.length>0">
+        <mat-expansion-panel-header>
+          <mat-panel-title>Demanda</mat-panel-title>
+        </mat-expansion-panel-header>
+        <mat-list style="height: 300px; overflow-y: auto;">
+          <mat-list-item *ngFor="let result of searchResultsDemanda" class="itemResult">
+            {{result.layer.title}}.{{result.uid}}
+            <button mat-icon-button [matMenuTriggerFor]="menuDemanda">
+              <mat-icon>more_horiz</mat-icon>
+            </button>
+            <mat-menu #menuDemanda="matMenu">
+              <button mat-menu-item (click)="viewAttributesFeature(result)">
+                <mat-icon>table_rows</mat-icon>
+                <span>Ver Atributos</span>
+              </button>
+              <button mat-menu-item (click)="zoomFeature(result)">
+                <mat-icon>zoom_in_map</mat-icon>
+                <span>Acercar</span>
+              </button>
+              <button mat-menu-item (click)="removeFeature(result)">
+                <mat-icon>remove</mat-icon>
+                <span>Limpiar Selección</span>
+              </button>
+            </mat-menu>
+          </mat-list-item>
+        </mat-list>
+      </mat-expansion-panel>
+    </mat-accordion>
+
+    
+    <mat-list #results *ngIf="selectForm != 0 && searchResults.length>0" style="height: 300px; overflow-y: auto;">
       <mat-list-item *ngFor="let result of searchResults" class="itemResult">
         {{result.layer.title}}.{{result.uid}}
         <button mat-icon-button [matMenuTriggerFor]="menu">
@@ -105,7 +169,6 @@
         </mat-menu>
       </mat-list-item>
     </mat-list>
-    <p *ngIf="noResults">No se encontraron resultados</p>
-    <p *ngIf="noResults">con los parametros dados</p>
+    <p *ngIf="noResults">No se encontraron resultados <br> con los parametros dados</p>
   </div>
 </div>

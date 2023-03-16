@@ -29,19 +29,17 @@
 }
 
 .listResults {
-  height: 200px;
+  text-align: center;
+  height: auto;
   background-color: white;
   overflow-y: auto;
 }
 
-.divCatastral {
+.formContainer {
   text-align: center;
   padding: 20px;
-}
-
-.divAvanzada {
-  text-align: center;
-  padding: 20px;
+  display: flex;
+  flex-direction: column;
 }
 
 .itemResult {

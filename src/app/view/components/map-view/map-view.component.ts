@@ -22,6 +22,8 @@ import { HomeComponent } from "../../../home/components/home/home.component";
 })
 
 export class MapViewComponent implements OnInit {
+  @ViewChild('boundary') boundary: MapViewComponent;
+
   public view: any = null;
   projectEnvironment = environment;
   measureLineActive = false;

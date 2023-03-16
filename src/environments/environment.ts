@@ -19,7 +19,7 @@ export const environment = {
     baseMapGallery: true,
     layerList: true,
     search: true,
-    searchCatastral: true,
+    searchCatastral: false,
     select: true,
     measurement: true,
     tableAttribute: false,
