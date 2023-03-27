@@ -2,17 +2,15 @@
 <div id="divSearch" class="search">
   <mat-tab-group [(selectedIndex)]="selectForm">
     <mat-tab label="Catastral" *ngIf="viewCatastral">
-      <form class="divCatastral" [formGroup]="catastralForm" (input)="inputForm($event)">
+      <form class="formContainer" [formGroup]="catastralForm" (input)="inputForm($event)">
         <mat-form-field>
           <mat-label>Cédula Catastral Anterior</mat-label>
           <input matInput placeholder="Cédula Catastral Anterior" formControlName="codigo_ant">
         </mat-form-field>
-        <br>
         <mat-form-field>
           <mat-label>Código Predial Nacional</mat-label>
           <input matInput placeholder="Código Predial Nacional" formControlName="codigo">
         </mat-form-field>
-        <br>
         <mat-form-field>
           <mat-label>Matrícula Inmobiliaria</mat-label>
           <input matInput placeholder="Matrícula Inmobiliaria" formControlName="matricula">
@@ -20,8 +18,8 @@
       </form>
     </mat-tab>
     <mat-tab label="Avanzada ">
-      <form class="divAvanzada" [formGroup]="sqlForm">
-        <mat-form-field appearance="fill">
+      <form class="formContainer" [formGroup]="sqlForm">
+        <mat-form-field>
           <mat-label>Capa</mat-label>
           <mat-select formControlName="capa">
             <mat-optgroup *ngFor="let group of filterLayers(layers)" [label]="group.title">
@@ -31,8 +29,7 @@
             </mat-optgroup>
           </mat-select>
         </mat-form-field>
-        <br>
-        <mat-form-field appearance="fill">
+        <mat-form-field>
           <mat-label>Atributo</mat-label>
           <mat-select formControlName="atributo">
             <mat-option *ngFor="let field of sqlForm.value.capa.fields" [value]="field">
@@ -40,8 +37,7 @@
             </mat-option>
           </mat-select>
         </mat-form-field>
-        <br>
-        <mat-form-field appearance="fill">
+        <mat-form-field>
           <mat-label>Condición</mat-label>
           <mat-select formControlName="condicion">
             <mat-option value=">=">Mayor o igual</mat-option>
@@ -50,9 +46,9 @@
             <mat-option value="<=">Menor o igual</mat-option>
             <mat-option value="=">Igual a</mat-option>
             <mat-option value="<>">Diferente</mat-option>
+            <mat-option value="like">Contiene</mat-option>
           </mat-select>
         </mat-form-field>
-        <br>
         <mat-form-field>
           <mat-label>Valor</mat-label>
           <input matInput placeholder="Valor" formControlName="valor">
@@ -67,20 +63,17 @@
   </div>
 </div>
 
-
-
-
 <div *ngIf="progressBar || searchResults.length>0 || noResults">
   <div class="titleResult">
     <p id="titleResultado">Resultados
-      <b *ngIf="searchResults.length > 0 && searchResults.length <= 1000"> ({{searchResults.length}}) </b>
+      <b *ngIf="searchResults.length > 0 && searchResults.length <= 1000"> {{searchResults.length}} </b>
       <b *ngIf="searchResults.length > 1000"> (>1000) </b>
     </p>
 
   </div>
   <div id="results" class="listResults">
     <mat-progress-bar mode="indeterminate" *ngIf="progressBar"></mat-progress-bar>
-    <mat-list #results>
+    <mat-list #results style="height: 300px; overflow-y: auto;">
       <mat-list-item *ngFor="let result of searchResults" class="itemResult">
         {{result.layer.title}}.{{result.uid}}
         <button mat-icon-button [matMenuTriggerFor]="menu">
@@ -102,7 +95,6 @@
         </mat-menu>
       </mat-list-item>
     </mat-list>
-    <p *ngIf="noResults">No se encontraron resultados</p>
-    <p *ngIf="noResults">con los parametros dados</p>
+    <p *ngIf="noResults">No se encontraron resultados <br> con los parametros dados</p>
   </div>
 </div>

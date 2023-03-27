@@ -47,52 +47,63 @@ export class SearchComponent implements OnInit, OnDestroy {
     this.progressBar = true;
     let consulta = "";
 
-    if (this.selectForm == 0) {
-      consulta = Object.keys(this.catastralForm.value)[0] + " = '" + Object.values(this.catastralForm.value)[0] + "'";
+    switch (this.selectForm) {
+      case 0:
 
-      this.layers.forEach(group => {
-        group.layers.forEach(layer => {
-          if (layer.title.includes("Terreno") || layer.title.includes("Predios")) {
-            layer.queryFeatures({
-              returnGeometry: true,
-              outFields: ["*"],
-              where: consulta,
-              start: 0,
-              num: 1000
-            }).then((response) => {
-              if (this.searchResults.length == 0) {
-                this.progressBar = false;
-                if (response.features.length != 0) {
-                  this.searchResults = response.features;
-                  this.noResults = false;
-                } else {
-                  this.noResults = true;
+        consulta = Object.keys(this.catastralForm.value)[0] + " = '" + Object.values(this.catastralForm.value)[0] + "'";
+
+        this.layers.forEach(group => {
+          group.layers.forEach(layer => {
+            if (layer.title.includes("Terreno") || layer.title.includes("Predio")) {
+              layer.queryFeatures({
+                returnGeometry: true,
+                outFields: ["*"],
+                where: consulta,
+                start: 0,
+                num: 1000
+              }).then((response) => {
+                if (this.searchResults.length == 0) {
+                  this.progressBar = false;
+                  if (response.features.length != 0) {
+                    this.searchResults = response.features;
+                    this.noResults = false;
+                  } else {
+                    this.noResults = true;
+                  }
                 }
-              }
-            })
+              })
+            }
+          });
+        });
+        break
+    
+      case 1:
+
+        if (this.sqlForm.value.condicion == 'like') {
+          consulta = "Lower(" + this.sqlForm.value.atributo.name + ") " + this.sqlForm.value.condicion + " '%" + this.sqlForm.value.valor.toLowerCase() + "%'";
+        } else {
+          consulta = "Lower(" + this.sqlForm.value.atributo.name + ") " + this.sqlForm.value.condicion + " '" + this.sqlForm.value.valor.toLowerCase() + "'";
+        }
+
+        this.sqlForm.value.capa.outFields = ["*"];
+        this.sqlForm.value.capa.queryFeatures({
+          returnGeometry: true,
+          outFields: ["*"],
+          where: consulta,
+          start: 0,
+          num: 1000
+        }).then((response) => {
+          this.progressBar = false;
+          if (response.features.length != 0) {
+            this.searchResults = response.features;
+            this.noResults = false;
+          } else {
+            this.noResults = true;
           }
         });
-      });
 
-    } else {
-      consulta = this.sqlForm.value.atributo.name + " " + this.sqlForm.value.condicion + " '" + this.sqlForm.value.valor + "'";
-      this.sqlForm.value.capa.outFields = ["*"];
-      this.sqlForm.value.capa.queryFeatures({
-        returnGeometry: true,
-        outFields: ["*"],
-        where: consulta,
-        start: 0,
-        num: 1000
-      }).then((response) => {
-        this.progressBar = false;
-        if (response.features.length != 0) {
-          this.searchResults = response.features;
-          this.noResults = false;
-        } else {
-          this.noResults = true;
-        }
-      });
-    }
+        break
+      }
   }
 
   inputForm(event) {
