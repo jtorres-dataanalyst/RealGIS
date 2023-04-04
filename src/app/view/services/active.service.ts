@@ -33,6 +33,13 @@ export class ActiveService {
       );
   }
 
+  getFormByNic(nic): Observable<Active> {
+    return this.http.post<Active>(this.apiURL + '/getformulario_captura/', JSON.stringify(nic), this.httpOptions)
+      .pipe(
+        retry(1),
+        catchError(this.handleError)
+      );
+  }
 
   // HttpClient API get() method => Fetch active
   getActive(id): Observable<Active> {
@@ -60,12 +67,12 @@ export class ActiveService {
       );
   }
 
-  createCapture(capture): Observable<Active>{
+  createCapture(capture): Observable<Active> {
     return this.http.post<Active>(this.apiURL + '/formulario_captura_campo/0', JSON.stringify(capture), this.httpOptions)
-    .pipe(
-      retry(1),
-      catchError(this.handleError)
-    );
+      .pipe(
+        retry(1),
+        catchError(this.handleError)
+      );
   }
 
   // HttpClient API put() method => Update active

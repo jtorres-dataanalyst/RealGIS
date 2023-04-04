@@ -62,7 +62,8 @@ import { PrintComponent } from './print/print.component';
     MatExpansionModule
   ],
   exports: [
-    HomeBarComponent
+    HomeBarComponent,
+    TitleBarComponent
   ]
 })
 export class WidgetsModule { }

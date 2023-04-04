@@ -36,8 +36,9 @@ import { ModalNewUserComponent } from './components/modal-new-user/modal-new-use
 import { ConfirmDialogComponent } from "./components/confirm-dialog/confirm-dialog.component";
 import { AngularSplitModule } from 'angular-split';
 import { ScrollingModule } from '@angular/cdk/scrolling';
-
-
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { ReactiveFormsModule } from '@angular/forms';
+import { WidgetsModule } from "../widgets/widgets.module";
 
 @NgModule({
     declarations: [
@@ -61,6 +62,7 @@ import { ScrollingModule } from '@angular/cdk/scrolling';
         ConfirmDialogComponent,
     ],
     imports: [
+        WidgetsModule,
         CommonModule,
         BrowserAnimationsModule,
         MaterialModule,
@@ -79,7 +81,9 @@ import { ScrollingModule } from '@angular/cdk/scrolling';
         MatTabsModule,
         MatCheckboxModule,
         AngularSplitModule,
-        ScrollingModule
+        ScrollingModule, 
+        ReactiveFormsModule,
+        MatAutocompleteModule
     ]
 })
 export class HomeModule { }

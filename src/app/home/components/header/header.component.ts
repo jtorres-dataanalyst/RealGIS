@@ -14,6 +14,8 @@ import { AddLayerComponent } from "../../../widgets/add-layer/add-layer.componen
 import { OverviewMapComponent } from 'src/app/widgets/overview-map/overview-map.component';
 import { PrintComponent } from 'src/app/widgets/print/print.component';
 import { ComponentType } from '@angular/cdk/portal';
+import { ModalComponent } from '../modal/modal.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import Legend from "@arcgis/core/widgets/Legend";
 
 @Component({
@@ -40,6 +42,8 @@ export class HeaderComponent {
   addLayer: ComponentType<any> = AddLayerComponent;
   overView: ComponentType<any> = OverviewMapComponent;
   print: ComponentType<any> = PrintComponent;
+  modal: ComponentType<any> = ModalComponent;
+  modalOpened: boolean = false;
   //Posiciones predefinidas para la apertura de los widgets
   position = {
     topRight: { top: '75px', right: '60px' },
@@ -51,27 +55,58 @@ export class HeaderComponent {
   };
 
   constructor(
+    private _snackBar: MatSnackBar,
     public mapService: MapService,
     public loginService: LoginService,
     protected dialog: MatDialog,
     protected panoramicService: PanoramicService,
     public homeComponent: HomeComponent,
-
   ) { }
   toggleSidenav() {
     this.sidenavOpen.emit();
   }
 
-  changeCreateActive() {
-    //verificar formulario activo
-    if (this.panoramicService.getCreateActive())
-      this.panoramicService.setCreateActive(false);
-    else this.panoramicService.setCreateActive(true);
+  getPrediosLayer() {
+    const view = this.mapService.getViewMap();
+    const foundLayer = view.map.allLayers.find(function (layer) {
+      return layer.title.toLowerCase().includes('predios');
+    });
+    return foundLayer
   }
 
-  openDialog(id: string, component: ComponentType<unknown>, position?: {}) {
+  changeCreateActive() {
+    const layer = this.getPrediosLayer()
+    //@ts-ignore
+    layer.outFields = ["*"];
+    const view = this.mapService.getViewMap();
+    this.modalOpened = true;
+    // this adds the event click on predios layer
+    const eventoClick = view.on('click', (event) => {
+      view.hitTest(event, { include: layer }).then((response) => {
+        if (response.results.length) {
+          //@ts-ignore        
+          const graphic = response.results[0].graphic;
+          this.openDialog('ModalForm', this.modal, this.position['middleLeft'], { graphic }, true);
+        } else {
+          this._snackBar.open('Seleccione un elemento valido sobre el mapa', '', {
+            duration: 2000,
+            horizontalPosition: 'center',
+            verticalPosition: 'top',
+          });
+          this.modalOpened = false;
+        }
+      });
+      eventoClick.remove();
+    });
+  }
+  // data and afterClosed are optional parameters used to handle the open and close events of modalComponent
+  openDialog(id: string, component: ComponentType<unknown>, position?: {}, data?, afterClosed?: boolean) {
     if (!document.getElementById(id)) {
-      this.dialog.open(component, { id: id, autoFocus: false, hasBackdrop: false, position: position });
+      this.dialog.open(component, { id: id, autoFocus: false, hasBackdrop: false, position: position, data: data }).afterClosed().subscribe(() => {
+        if (afterClosed) {
+          this.modalOpened = false
+        }
+      });
     } else {
       this.dialog.getDialogById(id).close()
     }

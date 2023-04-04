@@ -15,7 +15,7 @@ export class MapService {
   currentCategory: string = '';
   currentLayer: string = '';
   currentForm: string = '';
-  currentFormId: string = '';  // este es el id del formulario
+  currentFormId: string = '41';  // este es el id del formulario
   //depende de cuantos recorridos existan- Master asume un unico recorrido
   markersLayer: any;
   markersLayerView: any;
@@ -108,12 +108,9 @@ export class MapService {
     const groups = this.mapView.layerViews as any; //retorna los grupos dentro del mapa
     let group;
     
-    
     //busca el grupo del HotSpot
     groups.items.map(item => {
-      item.layer.visible = false;
       if (item.layer.title.includes("HotSpot")) {
-        item.layer.visible = true;
         group = item;
       }
     })

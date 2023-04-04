@@ -1,4 +1,30 @@
 .add-active {
-    display: flex;
-    flex-direction: column;
-  }
+  display: flex;
+  flex-direction: column;
+}
+
+.dynamic-list {
+  display: grid;
+  grid-template-columns: 280px 60px;
+  gap: 10px;
+}
+.panel{
+  margin-top: 6px;
+  margin-bottom: 6px;
+}
+
+.container{
+ margin-top: 8px;
+ margin-bottom: 6px;
+}
+
+.check-element {
+  height: 70%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.file-name{
+  font-size: x-small;
+}

@@ -7,15 +7,10 @@
 
   <cdk-virtual-scroll-viewport itemSize="38" class="scroll-widgets">
     <div class="widgetsButtons">
-      <!-- <button mat-icon-button matTooltip="Crear un Activo" (click)="changeCreateActive()"
-        *ngIf="(loginService.createActive && (homeComponent.activatedViewPanoramic && homeComponent.activatedViewMap) ||  homeComponent.activatedViewPanoramic) ">
-        <mat-icon>add_location</mat-icon>
-      </button>  -->
 
-      <button mat-icon-button matTooltip="Galeria de Mapas Base"
-        (click)="openDialog('DialogBasemapGallery',baseMapGallery)" class="widgetButton"
-        *ngIf="projectEnvironment.modules.baseMapGallery && !homeComponent.activatedViewDashboard">
-        <img class="icon" src="assets/img/SVG/basemapIcon.svg" />
+      <button mat-icon-button matTooltip="Crear Encuesta Suscriptor" class="widgetButton" (click)="changeCreateActive()"
+        *ngIf="loginService.getUserRol()=='Reconocedor'">
+        <img id="iconForm" [class]="modalOpened?'icon-activated':'icon'" src="assets/img/SVG/formIcon.svg" />
       </button>
       <button mat-icon-button matTooltip="Lista de Capas" class="widgetButton"
         (click)="openDialog('DialogLayersList',layerList, position['topRight'])"

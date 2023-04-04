@@ -88,4 +88,13 @@ export class FormService {
     window.alert(errorMessage);
     return throwError(errorMessage);
   }
+
+  postImages(reqPost) {
+    const url = 'http://10.0.12.10:8080/REAL_GIS_DESJava/rest/getImagenAPP'
+    return this.http.post<Form>(url, reqPost, this.httpOptions)
+      .pipe(
+        retry(1),
+        catchError(this.handleError)
+      )
+  }
 }
