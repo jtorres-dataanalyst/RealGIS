@@ -34,6 +34,10 @@ export class ModalComponent implements OnInit {
   myFormU: FormGroup;
   myFormCheck: FormGroup;
   myFormObservacion: FormControl = new FormControl('');
+  myFormNewOrEdit: FormGroup =  new FormGroup({
+    newRecord: new FormControl(),
+    editRecord: new FormControl()
+  });
 
   lat: any;
   lng: any;
@@ -41,22 +45,14 @@ export class ModalComponent implements OnInit {
   posY: any;
   formId: any;
   fields: any[];
-  // datosFormulario: any;
   usuarioId: number;
   fieldTypes: any;
   optionsField: string[][];
   usuarioRol: string;
   fechaCaptura: string;
-  editInput: any[];
-  editValues: any[];
-  editFieldCap: any[];
+
   graphic: any;
-  editMode: boolean;
-  newNic: boolean;
-  nicList: string[];
-  referenceInput: any;
-  puntos: any;
-  formularioEdit: any;
+ 
   selectedFilesArray: any[] = [];
 
   constructor(
@@ -103,7 +99,6 @@ export class ModalComponent implements OnInit {
   }
 
   ngOnInit() {
-    // this.modalOpened =  true
     // this retrieves the NICs from suscriptor table and push them into the matAutoComplete array
     let suscriptoresArray;
     this.subscriberService.getSuscriptores().toPromise().then((data) => {
@@ -222,8 +217,17 @@ export class ModalComponent implements OnInit {
   }
   // this checks for created forms with the same nic
   checkNic(){
+    if(this.myNic.value ==''){
+      return
+    }
     this.activeService.getFormByNic({"formulario_captura_scene": this.myNic.value}).toPromise().then((data)=>{
-      console.log(data)
+      if (data['SDTformulario_captura'].length>0){
+        this.myFormNewOrEdit.get('editRecord').setValue(true)
+        this.myFormNewOrEdit.get('newRecord').setValue(false)
+      } else{
+        this.myFormNewOrEdit.get('newRecord').setValue(true)
+        this.myFormNewOrEdit.get('editRecord').setValue(false)
+      }
     })
   }
 

@@ -1,5 +1,5 @@
-<app-title-bar [title]='"Formulario Suscriptor"' [icon]="'assets/img/SVG/formIcon.svg'"></app-title-bar>
-<mat-dialog-content>
+<app-title-bar [title]='"FORMULARIO SUSCRIPTOR"' [icon]="'assets/img/SVG/formIcon.svg'"></app-title-bar>
+<mat-dialog-content class="dialogContainer">
   <div class="add-active">
     <mat-form-field appearance="outline">
       <mat-label>NIC</mat-label>
@@ -13,9 +13,14 @@
     </mat-form-field>
   </div>
   <div>
-    <button (click)="checkNic()"><mat-icon>check</mat-icon> Validar  NIC</button>
+    <button mat-raised-button class="my-button" (click)="checkNic()">
+      <mat-icon>check</mat-icon> Validar NIC
+    </button>
+    <span *ngIf="myFormNewOrEdit.get('editRecord').value" style="display: block">El predio ya fue censado</span>
+    <span *ngIf="myFormNewOrEdit.get('newRecord').value" style="display: block">El predio no ha sido censado</span>
   </div>
-  <div *ngIf="myNic.value.length>4">
+
+  <div *ngIf="myFormNewOrEdit.get('newRecord').value">
     <div class="dynamic-list">
       <span>Atributo</span>
       <span *ngIf="usuarioRol=='Reconocedor'" style="text-align:center">Campo</span>
@@ -60,7 +65,7 @@
         <mat-datepicker #picker></mat-datepicker>
       </mat-form-field>
 
-      <div class="container" *ngIf="field.type=='file'">
+      <div class="fileContainer" *ngIf="field.type=='file'">
         <span style="margin-right: 10px;">{{field.formulario_campo_nombre}} (Cargar imagen)</span>
         <button (click)="fileInput.click()" style="float:right">
           <img src="assets/img/SVG/upload.svg">
@@ -127,10 +132,9 @@
 
   </div>
 </mat-dialog-content>
-<mat-dialog-actions>
+<mat-dialog-actions *ngIf="myFormNewOrEdit.get('newRecord').value">
 
   <button *ngIf="usuarioRol=='Reconocedor'" mat-raised-button type="submit" (click)="createActive()" cdkFocusInitial
     matTooltip="Envía la encuesta con los datos ingresados">Enviar
     encuesta</button>
-  <!-- <mat-icon cdkDragHandle class="bottom-handle">gamepad</mat-icon> -->
 </mat-dialog-actions>
