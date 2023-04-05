@@ -83,10 +83,12 @@ export class HeaderComponent {
     // this adds the event click on predios layer
     const eventoClick = view.on('click', (event) => {
       view.hitTest(event, { include: layer }).then((response) => {
+
         if (response.results.length) {
           //@ts-ignore        
           const graphic = response.results[0].graphic;
-          this.openDialog('ModalForm', this.modal, this.position['middleLeft'], { graphic }, true);
+          const mapPoint = { lat: response.results[0].mapPoint.latitude, lon: response.results[0].mapPoint.longitude };
+          this.openDialog('ModalForm', this.modal, this.position['middleLeft'], { graphic, mapPoint }, true);
         } else {
           this._snackBar.open('Seleccione un elemento valido sobre el mapa', '', {
             duration: 2000,

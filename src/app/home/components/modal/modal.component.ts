@@ -34,15 +34,13 @@ export class ModalComponent implements OnInit {
   myFormU: FormGroup;
   myFormCheck: FormGroup;
   myFormObservacion: FormControl = new FormControl('');
-  myFormNewOrEdit: FormGroup =  new FormGroup({
+  myFormNewOrEdit: FormGroup = new FormGroup({
     newRecord: new FormControl(),
     editRecord: new FormControl()
   });
 
-  lat: any;
-  lng: any;
-  posX: any;
-  posY: any;
+  mapPoint: { lat: number, lon: number };
+  graphic: any;
   formId: any;
   fields: any[];
   usuarioId: number;
@@ -50,11 +48,8 @@ export class ModalComponent implements OnInit {
   optionsField: string[][];
   usuarioRol: string;
   fechaCaptura: string;
-
-  graphic: any;
- 
+  showButton: boolean = true;
   selectedFilesArray: any[] = [];
-
   constructor(
     protected mapService: MapService,
     protected loginService: LoginService,
@@ -69,14 +64,8 @@ export class ModalComponent implements OnInit {
     private formBuilder: FormBuilder,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {
-
     this.graphic = data.graphic;
-    // this.datosFormulario = data.datosFormulario;
-
-    this.lat = data.graphic.geometry.centroid.latitude; // cambiar por las coordenadas del click
-    this.lng = data.graphic.geometry.centroid.longitude;
-    this.posX = data.graphic.geometry.centroid.x;
-    this.posY = data.graphic.geometry.centroid.y;
+    this.mapPoint = data.mapPoint;
 
     this.formId = mapService.getCurrentFormId();
     this.usuarioId = loginService.getuserId();
@@ -187,7 +176,7 @@ export class ModalComponent implements OnInit {
   }
   //handler for image input
   async onFileSelected(event: any, formControlName: string) {
-    let urlService = environment.apiUrl.replace( 'rest','ImagenApp/')
+    let urlService = environment.apiUrl.replace('rest', 'ImagenApp/')
     const value = event.target.files[0];
     this.selectedFilesArray.push(value);
     this.myForm.controls[formControlName].setValue(urlService + value.name);
@@ -216,19 +205,25 @@ export class ModalComponent implements OnInit {
     return currentDate;
   }
   // this checks for created forms with the same nic
-  checkNic(){
-    if(this.myNic.value ==''){
-      return
+  async checkNic() {
+    if (!this.myNic.value) {
+      return;
     }
-    this.activeService.getFormByNic({"formulario_captura_scene": this.myNic.value}).toPromise().then((data)=>{
-      if (data['SDTformulario_captura'].length>0){
-        this.myFormNewOrEdit.get('editRecord').setValue(true)
-        this.myFormNewOrEdit.get('newRecord').setValue(false)
-      } else{
-        this.myFormNewOrEdit.get('newRecord').setValue(true)
-        this.myFormNewOrEdit.get('editRecord').setValue(false)
-      }
-    })
+    const data = await this.activeService.getFormByNic({ "formulario_captura_scene": this.myNic.value }).toPromise();
+    const hasData = data['SDTformulario_captura'].length > 0;
+    this.myFormNewOrEdit.get('editRecord').setValue(hasData);
+    this.myFormNewOrEdit.get('newRecord').setValue(!hasData);
+    this.myNic.disable();
+    this.showButton = false;
+    console.log(data)
+  }
+  // this clears myNic form  and reset values on myFormNewOrEdit
+  clearNic() {
+    this.showButton = true;
+    this.myNic.setValue('');
+    this.myNic.enable();
+    this.myFormNewOrEdit.get('editRecord').setValue(false);
+    this.myFormNewOrEdit.get('newRecord').setValue(false);
   }
 
   async getTypes(fieldsArray: any[]) {
@@ -269,21 +264,6 @@ export class ModalComponent implements OnInit {
     }
   }
 
-  // setCheckCalidadToFalse() {
-  //   if (this.usuarioRol === 'Calidad') {
-  //     this.fields.forEach(() => {
-  //       this.checkCalidad.push(false);
-  //     });
-  //   }
-  // }
-
-  // setDisableFieldsToFalse() {
-  //   if (this.usuarioRol !== 'Reconocedor') {
-  //     this.fields.forEach(() => {
-  //       this.disableFields.push(true);
-  //     });
-  //   }
-  // }
 
   getOptionsField(id): Promise<string[]> {
     var options = [];
@@ -301,8 +281,8 @@ export class ModalComponent implements OnInit {
     this.myForm.controls[formControlName].setValue(true)
     const activeDetails = {
       formulario_captura_scene: '',
-      formulario_captura_latitud: this.lat,
-      formulario_captura_longitud: this.lng,
+      formulario_captura_latitud: this.mapPoint.lat,
+      formulario_captura_longitud: this.mapPoint.lon,
       formulario_captura_x: '', //this.posX,
       formulario_captura_y: '', //this.posY,
       formulario_captura_altitud: '',
@@ -355,8 +335,8 @@ export class ModalComponent implements OnInit {
 
     const activeDetails = {
       formulario_captura_scene: this.myNic.value,
-      formulario_captura_latitud: this.lat,
-      formulario_captura_longitud: this.lng,
+      formulario_captura_latitud: this.mapPoint.lat,
+      formulario_captura_longitud: this.mapPoint.lon,
       formulario_captura_x: '', //this.posX,
       formulario_captura_y: '', //this.posY,
       formulario_captura_altitud: '', //De donde obtener la altitud?
@@ -383,31 +363,6 @@ export class ModalComponent implements OnInit {
       });
   }
 
-  // setAttributesPredio(
-  //   data: { [x: string]: any },
-  //   counter?: number,
-  //   estado?: string
-  // ) {
-  //   let graphicUpdate = this.graphic;
-  //   if (estado) {
-  //     graphicUpdate.attributes.estado = estado;
-  //     graphicUpdate.attributes.formulario_captura_id =
-  //       data['formulario_captura_id'];
-  //   }
-  //   if (counter) {
-  //     graphicUpdate.attributes.n_predios = counter;
-  //     graphicUpdate.attributes.formulario_captura_id =
-  //       data['formulario_captura_id'];
-  //   }
-  //   graphicUpdate.layer.applyEdits({
-  //     updateFeatures: [graphicUpdate],
-  //   });
-  // }
-
-  // getAttributesPredio() {
-  //   return this.graphic;
-  // }
-
   createCapture(data: { [x: string]: any }, fieldsArray, controlValues, checkControlValues?) {
     fieldsArray.forEach((field) => {
       const capture = {
@@ -418,102 +373,7 @@ export class ModalComponent implements OnInit {
       if (checkControlValues) {
         capture['formulario_captura_campo_capturaencampo'] = checkControlValues[field.formulario_campo_nombre];
       }
-      this.activeService.createCapture(capture).subscribe(() => { });
+      this.activeService.createCapture(capture).subscribe();
     });
   }
-  //Funcion de validar para el rol de calidad
-
-  // validateCapture() {
-  //   let formIds = this.formularioEdit.map((x) => x.campo_captura_id);
-
-  //   for (let fid = 0; fid < formIds.length; fid++) {
-  //     this.fieldCapFormService
-  //       .getFieldCapForm(formIds[fid])
-  //       .subscribe((data: {}) => {
-  //         //request
-  //         let req = {
-  //           formulario_captura_id: data['formulario_captura_id'],
-  //           formulario_captura_campo_valor:
-  //             data['formulario_captura_campo_valor'],
-  //           formulario_captura_campo_aprobado: this.checkCalidad[fid],
-  //           formulario_captura_campo_consecutivo:
-  //             data['formulario_captura_campo_consecutivo'],
-  //           formulario_captura_campo_tipo:
-  //             data['formulario_captura_campo_tipo'],
-  //           formulario_captura_campo_id: data['formulario_captura_campo_id'],
-  //           formulario_campo_id: data['formulario_campo_id'],
-  //           gx_md5_hash: data['gx_md5_hash'],
-  //         };
-
-  //         this.fieldCapFormService
-  //           .updateFieldCapForm(formIds[fid], req) //
-  //           .subscribe(() => {
-  //             this._snackBar.open(
-  //               'El registro: ' + this.myNic.value + ' ha sido Validado',
-  //               '',
-  //               {
-  //                 duration: 2000,
-  //                 horizontalPosition: 'center',
-  //                 verticalPosition: 'top',
-  //               }
-  //             );
-  //           }
-  //           );
-  //       });
-  //   }
-  //   this.dialogRef.close();
-  // }
-
-  // updateCapture() {
-  //   for (let i = 0; i < this.formularioEdit.length; i++) {
-  //     if (
-  //       this.formularioEdit[i].valor != this.referenceInput[i].valor &&
-  //       this.formularioEdit[i].valor != undefined
-  //     ) {
-  //       this.fieldCapFormService
-  //         .getFieldCapForm(this.formularioEdit[i].campo_captura_id)
-  //         .subscribe((data: {}) => {
-  //           // // request
-  //           let req = {
-  //             formulario_captura_id: data['formulario_captura_id'],
-  //             formulario_captura_campo_aprobado:
-  //               data['formulario_captura_campo_aprobado'],
-  //             formulario_captura_campo_valor: this.formularioEdit[i]['valor'],
-  //             formulario_captura_campo_consecutivo:
-  //               data['formulario_captura_campo_consecutivo'],
-  //             formulario_captura_campo_tipo:
-  //               data['formulario_captura_campo_tipo'],
-  //             formulario_captura_campo_id: data['formulario_captura_campo_id'],
-  //             formulario_campo_id: data['formulario_campo_id'],
-  //             gx_md5_hash: data['gx_md5_hash'],
-  //           };
-  //           //  // // update
-  //           this.fieldCapFormService
-  //             .updateFieldCapForm(data['formulario_captura_campo_id'], req)
-  //             .subscribe((resp) => {
-
-  //             });
-  //         });
-  //     }
-  //   }
-  //   this._snackBar.open(
-  //     'El registro: ' + this.myNic.value + ' ha sido actualizado con éxito',
-  //     '',
-  //     {
-  //       duration: 2000,
-  //       horizontalPosition: 'center',
-  //       verticalPosition: 'top',
-  //     }
-  //   );
-  //   this.dialogRef.close();
-  // }
-
-
-  // checkCampoFunction() {
-  //   this.disableFields = this.checkCampo;
-  // }
-
-  // checkCalidadFunction() {
-  //   console.log(this.checkCalidad);
-  // }
 }

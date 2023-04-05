@@ -2,6 +2,7 @@
 <mat-dialog-content class="dialogContainer">
   <div class="add-active">
     <mat-form-field appearance="outline">
+      <mat-icon matSuffix class="clear-icon" (click)="clearNic(); nicInput.focus();">close</mat-icon>
       <mat-label>NIC</mat-label>
       <input matInput type="text" placeholder="Digite Nic" [formControl]="myNic" [matAutocomplete]="auto"
         (input)="formNicChange()" #nicInput matAutocompleteTrigger pattern="[0-9]*" (keypress)="onKeyDown($event)">
@@ -12,24 +13,19 @@
       </mat-autocomplete>
     </mat-form-field>
   </div>
-  <div>
-    <button mat-raised-button class="my-button" (click)="checkNic()">
-      <mat-icon>check</mat-icon> Validar NIC
-    </button>
-    <span *ngIf="myFormNewOrEdit.get('editRecord').value" style="display: block">El predio ya fue censado</span>
-    <span *ngIf="myFormNewOrEdit.get('newRecord').value" style="display: block">El predio no ha sido censado</span>
-  </div>
-
+  <button *ngIf="showButton" mat-raised-button class="my-button" (click)="checkNic()">
+    <mat-icon>check</mat-icon> Validar NIC
+  </button>
+  <span *ngIf="myFormNewOrEdit.get('editRecord').value" >El predio fue censado</span>
+  <span *ngIf="myFormNewOrEdit.get('newRecord').value" style="display: block">El predio no ha sido censado</span>
+  <button *ngIf="myFormNewOrEdit.get('editRecord').value" > editar</button>
   <div *ngIf="myFormNewOrEdit.get('newRecord').value">
-    <div class="dynamic-list">
-      <span>Atributo</span>
-      <span *ngIf="usuarioRol=='Reconocedor'" style="text-align:center">Campo</span>
-    </div>
 
-    <div *ngFor="let field of filterFields(fields);" class="dynamic-list" [formGroup]="myForm">
+    <div *ngFor="let field of filterFields(fields);" [formGroup]="myForm">
 
       <mat-form-field *ngIf="field.type=='text'|| field.type=='number'" appearance="outline">
-
+        <mat-checkbox matSuffix [formControl]="myFormCheck.get(field.formulario_campo_nombre)"
+          matTooltip="Tomar en campo"></mat-checkbox>
         <mat-label>{{field.formulario_campo_nombre}}</mat-label>
 
         <input *ngIf="field.formulario_campo_nombre != 'Dirección'" matInput
@@ -49,6 +45,8 @@
       </mat-form-field>
 
       <mat-form-field *ngIf="field.type=='combo'" appearance="outline">
+        <mat-checkbox matSuffix [formControl]="myFormCheck.get(field.formulario_campo_nombre)"
+          matTooltip="Tomar en campo"></mat-checkbox>
         <mat-label>{{field.formulario_campo_nombre}}</mat-label>
         <mat-select [required]="field.formulario_campo_requerido" [formControlName]="field.formulario_campo_nombre">
           <mat-option *ngFor="let option of field.options" [value]="option">{{option}}</mat-option>
@@ -56,6 +54,8 @@
       </mat-form-field>
 
       <mat-form-field *ngIf="field.type=='date'" appearance="outline">
+        <mat-checkbox matSuffix [formControl]="myFormCheck.get(field.formulario_campo_nombre)"
+          matTooltip="Tomar en campo"></mat-checkbox>
         <mat-label>{{field.formulario_campo_nombre}}</mat-label>
 
         <input matInput [required]="field.formulario_campo_requerido" [matDatepicker]="picker"
@@ -66,12 +66,13 @@
       </mat-form-field>
 
       <div class="fileContainer" *ngIf="field.type=='file'">
-        <span style="margin-right: 10px;">{{field.formulario_campo_nombre}} (Cargar imagen)</span>
-        <button (click)="fileInput.click()" style="float:right">
+        <span style="margin-right: 10px;">{{field.formulario_campo_nombre}}</span>
+        <button (click)="fileInput.click()">
           <img src="assets/img/SVG/upload.svg">
         </button>
+        <mat-checkbox matSuffix [formControl]="myFormCheck.get(field.formulario_campo_nombre)"
+          matTooltip="Tomar en campo" style="float:right"></mat-checkbox>
         <input hidden (change)="onFileSelected($event,field.formulario_campo_nombre)" #fileInput type="file">
-        <!--accept="image/png, image/jpeg" -->
         <span class="file-name">{{this.fileInput.value.split('\\').pop()}}</span>
       </div>
 
@@ -116,12 +117,6 @@
             class="add-icon">add_circle</mat-icon>
         </mat-expansion-panel>
 
-      </div>
-
-      <div [formGroup]="myFormCheck">
-        <mat-checkbox [formControlName]="field.formulario_campo_nombre" class="check-element"
-          matTooltip="Marque si el atributo debe ser tomado en campo">
-        </mat-checkbox>
       </div>
     </div>
 
