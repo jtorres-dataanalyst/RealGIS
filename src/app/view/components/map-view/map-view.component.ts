@@ -13,6 +13,7 @@ import ScaleBar from '@arcgis/core/widgets/ScaleBar';
 import { environment } from "../../../../environments/environment";
 import { HomeBarComponent } from "../../../widgets/home-bar/home-bar.component";
 import { WidgetDirective } from "../../../widgets/directiva/directive-widget.directive";
+import Search from "@arcgis/core/widgets/Search.js";
 
 @Component({
   selector: 'app-view-map',
@@ -92,36 +93,43 @@ export class MapViewComponent implements OnInit {
   }
 
   addWidgets() {
-    
+    const searchWidget = new Search({
+      view: this.view
+    });
+
     new ScaleBar({
       view: this.view,
       container: 'scaleBar',
       unit: 'metric',
     });
-  
+
     this.appDirectiveWidget = new WidgetDirective(this.viewContainer);
     const elementDom = this.appDirectiveWidget.viewContainerRef.createComponent(HomeBarComponent);
     this.view.ui.add(elementDom.location.nativeElement, 'bottom-right');
+    this.view.ui.add(searchWidget, {
+      position: "top-left",
+      index: 2
+    });
     this.view.popup.dockEnabled = true;
   }
 
-  openWorkspace() {
-    this.dialog.open(ModalWorkspaceComponent, { data: {} });
-  }
+  // openWorkspace() {
+  //   this.dialog.open(ModalWorkspaceComponent, { data: {} });
+  // }
 
-  openFilter() {
-    const dialogConfig = new MatDialogConfig();
-    dialogConfig.disableClose = true;
-    dialogConfig.autoFocus = false;
-    dialogConfig.closeOnNavigation = false;
-    if (this.panoramicService.getPanoramic()) {
-      this.dialog.open(FilterComponent, dialogConfig);
-    } else {
-      this._snackBar.open('Active la vista mixta para buscar activos', '', {
-        duration: 1000,
-        horizontalPosition: 'center',
-        verticalPosition: 'top',
-      });
-    }
-  }
+  // openFilter() {
+  //   const dialogConfig = new MatDialogConfig();
+  //   dialogConfig.disableClose = true;
+  //   dialogConfig.autoFocus = false;
+  //   dialogConfig.closeOnNavigation = false;
+  //   if (this.panoramicService.getPanoramic()) {
+  //     this.dialog.open(FilterComponent, dialogConfig);
+  //   } else {
+  //     this._snackBar.open('Active la vista mixta para buscar activos', '', {
+  //       duration: 1000,
+  //       horizontalPosition: 'center',
+  //       verticalPosition: 'top',
+  //     });
+  //   }
+  // }
 }
