@@ -1,6 +1,6 @@
-import { Component, OnInit, Inject, ViewChild } from '@angular/core';
+import { Component, OnInit, Inject, ViewChild, ViewChildren, QueryList } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { FormGroup, FormControl, FormBuilder } from '@angular/forms';
+import { FormGroup, FormControl, FormBuilder, FormArray } from '@angular/forms';
 import { ActiveService } from '../../../view/services/active.service';
 import { FormService } from '../../services/forms/form.service';
 import { FieldFormService } from '../../services/forms/field-form.service';
@@ -14,6 +14,8 @@ import { MatAutocompleteTrigger } from '@angular/material/autocomplete';
 import { SubscriberService } from '../../services/subscriber/subscriber.service';
 import { GeocodeService } from "../../services/geocode/geocode.service";
 import { environment } from 'src/environments/environment';
+import { MatPaginator } from '@angular/material/paginator';
+import { Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-modal',
@@ -21,7 +23,7 @@ import { environment } from 'src/environments/environment';
   styleUrls: ['./modal.component.css'],
 })
 export class ModalComponent implements OnInit {
-
+  @ViewChildren(MatPaginator) paginatorList: QueryList<MatPaginator>;
   @ViewChild('nicInput', { read: MatAutocompleteTrigger }) nicAutoCompleteTrigger: MatAutocompleteTrigger;
 
   myNic = new FormControl('');
@@ -31,7 +33,8 @@ export class ModalComponent implements OnInit {
   addressFilteredOptions: any;
   ciiuFilteredOptions: any;
   myForm: FormGroup;
-  myFormU: FormGroup;
+  residencialFormGroup: any[] = [];
+  noResidencialFormGroup: any[] = [];
   myFormCheck: FormGroup;
   myFormObservacion: FormControl = new FormControl('');
   myFormNewOrEdit: FormGroup = new FormGroup({
@@ -39,6 +42,10 @@ export class ModalComponent implements OnInit {
     editRecord: new FormControl()
   });
 
+  activePageResidencial: number = 0;
+  activePageNoResidencial: number = 0;
+
+  numbeOfUnits: number = 0;
   mapPoint: { lat: number, lon: number };
   graphic: any;
   formId: any;
@@ -70,8 +77,10 @@ export class ModalComponent implements OnInit {
     this.formId = mapService.getCurrentFormId();
     this.usuarioId = loginService.getuserId();
     this.usuarioRol = loginService.getUserRol();
+    // this are arrays of formGroups used to store unidades residenciales and no residenciales
+    this.residencialFormGroup[0] = this.formBuilder.group({});
+    this.noResidencialFormGroup[0] = this.formBuilder.group({});
 
-    this.myFormU = this.formBuilder.group({});
     this.myForm = this.formBuilder.group({});
     this.myFormCheck = this.formBuilder.group({});
 
@@ -79,7 +88,7 @@ export class ModalComponent implements OnInit {
       this.fieldTypes = data;
       this.fields = await this.getFields(this.formId, this.myForm);
       this.myForm.get('Predio').setValue(this.graphic.attributes.codigo_uni);
-      this.myForm.get('Predio').disable()
+      this.myForm.get('Correo electronico').setValidators([Validators.required, Validators.email])
       this.getTypes(this.fields);
       this.fields.forEach(field => {
         this.myFormCheck.addControl(field.formulario_campo_nombre, this.formBuilder.control(false))
@@ -143,7 +152,8 @@ export class ModalComponent implements OnInit {
     if (this.myNic.value && this.myNic.value.trim().length > 3) {
       this.nicAutoCompleteTrigger.openPanel();
       this.myForm.get('NIC').setValue(this.myNic.value);
-      this.myFormU.get('NIC').setValue(this.myNic.value);
+      this.residencialFormGroup[0].get('NIC').setValue(this.myNic.value);
+      this.noResidencialFormGroup[0].get('NIC').setValue(this.myNic.value);
     } else {
       this.nicAutoCompleteTrigger.closePanel();
     }
@@ -191,7 +201,7 @@ export class ModalComponent implements OnInit {
     const dataField = await this.fieldFormService.getFieldForm({ formulario_id: formId }).toPromise();
     const fieldsArray = dataField['SDTFormularioid'];
     fieldsArray.forEach(element => {
-      formGroup.addControl(element.formulario_campo_nombre, this.formBuilder.control(''))
+      formGroup.addControl(element.formulario_campo_nombre, this.formBuilder.control(''));
     });
     return fieldsArray;
   }
@@ -225,6 +235,25 @@ export class ModalComponent implements OnInit {
     this.myFormNewOrEdit.get('editRecord').setValue(false);
     this.myFormNewOrEdit.get('newRecord').setValue(false);
   }
+  // this handles the paginator event, activePage also works as the index for the createCaptureUn function
+  changePage(event: any, formControlName) {
+    console.log('diaparado');
+    formControlName === 'Residencial' ? this.activePageResidencial = event.pageIndex : this.activePageNoResidencial = event.pageIndex;
+  }
+  // this creates a rows in formulario_captura_campo
+  createCapture(data: { [x: string]: any }, fieldsArray, controlValues, checkControlValues?) {
+    fieldsArray.forEach((field) => {
+      const capture = {
+        formulario_captura_id: data.formulario_captura_id,
+        formulario_campo_id: field.formulario_campo_id,
+        formulario_captura_campo_valor: controlValues[field.formulario_campo_nombre]
+      };
+      if (checkControlValues) {
+        capture['formulario_captura_campo_capturaencampo'] = checkControlValues[field.formulario_campo_nombre];
+      }
+      this.activeService.createCapture(capture).subscribe();
+    });
+  }
 
   async getTypes(fieldsArray: any[]) {
     for (let index = 0; index < fieldsArray.length; index++) {
@@ -252,7 +281,7 @@ export class ModalComponent implements OnInit {
               break;
             case 'table_view':
               typeconvert = 'relation';
-              fieldsArray[index].fieldsRelation = await this.getFields(element['formulario_campo_relacion'], this.myFormU);
+              fieldsArray[index].fieldsRelation = await this.getFields(element['formulario_campo_relacion'], element.formulario_campo_nombre == 'Residencial' ? this.residencialFormGroup[0] : this.noResidencialFormGroup[0]);
               await this.getTypes(fieldsArray[index].fieldsRelation);
               break;
             default:
@@ -263,7 +292,6 @@ export class ModalComponent implements OnInit {
       }
     }
   }
-
 
   getOptionsField(id): Promise<string[]> {
     var options = [];
@@ -276,9 +304,39 @@ export class ModalComponent implements OnInit {
       });
     });
   }
+  //this creates a new formGroup for every unit is created in the form
+  createNewForm(arrayOfFormGroups, index: number) {
+    const controlKeys = Object.keys(arrayOfFormGroups[index].controls);
 
+    const formPage = this.formBuilder.group({});
+
+    controlKeys.forEach(key => {
+      if (key.toLowerCase() === "nic") {
+        formPage.addControl(key, this.formBuilder.control(this.myNic.value))
+      } else {
+        formPage.addControl(key, this.formBuilder.control(''))
+      }
+
+    })
+    arrayOfFormGroups[index].disable()
+    arrayOfFormGroups.push(formPage)
+
+  }
+  //this creates the residencial and no residencial forms and handles the paginator
   createActiveUn(formId, fieldsArray, formControlName) {
-    this.myForm.controls[formControlName].setValue(true)
+    const isResidencial = formControlName === 'Residencial'
+    const index = isResidencial ? this.activePageResidencial : this.activePageNoResidencial
+    this.myForm.get(formControlName).setValue(true)
+    this.createNewForm(isResidencial ? this.residencialFormGroup : this.noResidencialFormGroup, index)
+    // Index is hard coded !!!
+    const paginatorIndex = isResidencial ? 0 : 1;
+    this.paginatorList.toArray()[paginatorIndex].pageIndex = index + 1;
+    if (isResidencial) {
+      this.activePageResidencial++;
+    } else {
+      this.activePageNoResidencial++;
+    }
+
     const activeDetails = {
       formulario_captura_scene: '',
       formulario_captura_latitud: this.mapPoint.lat,
@@ -295,85 +353,73 @@ export class ModalComponent implements OnInit {
     this.activeService
       .createActive(activeDetails)
       .subscribe(responseData => {
-        //console.log(responseData)
-        this.createCapture(responseData, fieldsArray, this.myFormU.value);
-        this.myFormU.reset()
-
+        this.createCapture(responseData, fieldsArray, this.residencialFormGroup[index].value);
+        this.numbeOfUnits++
         this._snackBar.open(
           'La unidad ha sido creada con éxito',
-          'cerrar',
-          {
-            horizontalPosition: 'center',
-            verticalPosition: 'top',
-          }
+          'cerrar', {
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+        }
         );
       })
   }
 
   public createActive() {
-    const toBase64 = file => new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.readAsDataURL(file);
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = error => reject(error);
-    });
 
-    //  Conversion del blob y envio
-
-    let Main = async () => {
-      //@ts-ignore
-      let nameFile = this.selectedFilesArray[0].name
-
-      for (let i = 0; i < this.selectedFilesArray.length; i++) {
-        const convertedFile = await toBase64(this.selectedFilesArray[i]);
-
-        const reqPost = { "NombreImagen": nameFile, "ImagenBase64": convertedFile.toString().split(',')[1] }
-        this.formService.postImages(reqPost).subscribe((res) => { console.log(res) })
-      }
-    };
-    Main.call(this);
-
-    const activeDetails = {
-      formulario_captura_scene: this.myNic.value,
-      formulario_captura_latitud: this.mapPoint.lat,
-      formulario_captura_longitud: this.mapPoint.lon,
-      formulario_captura_x: '', //this.posX,
-      formulario_captura_y: '', //this.posY,
-      formulario_captura_altitud: '', //De donde obtener la altitud?
-      formulario_captura_estado: 1,
-      formulario_captura_fecha: this.getCurrentDate(),
-      formulario_id: this.formId,
-      usuario_realgisId: this.usuarioId,
-      formulario_captura_observacion: this.myFormObservacion.value, //Aqui va la observacion de Calidad
-    };
-    this.activeService
-      .createActive(activeDetails)
-      .subscribe(responseData => {
-        this.dialogRef.close({ data: responseData });
-        this.createCapture(responseData, this.fields, this.myForm.value, this.myFormCheck.value);
-        this._snackBar.open(
-          'El registro: ' + this.myNic.value + ' ha sido creado con éxito',
-          'cerrar',
-          {
-            horizontalPosition: 'center',
-            verticalPosition: 'top',
-          }
-        );
-        this.dialogRef.close();
+    if (this.myForm.valid) {
+      const toBase64 = file => new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = error => reject(error);
       });
-  }
-
-  createCapture(data: { [x: string]: any }, fieldsArray, controlValues, checkControlValues?) {
-    fieldsArray.forEach((field) => {
-      const capture = {
-        formulario_captura_id: data.formulario_captura_id,
-        formulario_campo_id: field.formulario_campo_id,
-        formulario_captura_campo_valor: controlValues[field.formulario_campo_nombre]
+      let Main = async () => {
+        //@ts-ignore
+        let nameFile = this.selectedFilesArray[0].name
+        for (let i = 0; i < this.selectedFilesArray.length; i++) {
+          const convertedFile = await toBase64(this.selectedFilesArray[i]);
+          const reqPost = { "NombreImagen": nameFile, "ImagenBase64": convertedFile.toString().split(',')[1] }
+          this.formService.postImages(reqPost).subscribe((res) => { console.log(res) })
+        }
       };
-      if (checkControlValues) {
-        capture['formulario_captura_campo_capturaencampo'] = checkControlValues[field.formulario_campo_nombre];
-      }
-      this.activeService.createCapture(capture).subscribe();
-    });
+      Main.call(this);
+
+      const activeDetails = {
+        formulario_captura_scene: this.myNic.value,
+        formulario_captura_latitud: this.mapPoint.lat,
+        formulario_captura_longitud: this.mapPoint.lon,
+        formulario_captura_x: '', //this.posX,
+        formulario_captura_y: '', //this.posY,
+        formulario_captura_altitud: '', //De donde obtener la altitud?
+        formulario_captura_estado: 1,
+        formulario_captura_fecha: this.getCurrentDate(),
+        formulario_id: this.formId,
+        usuario_realgisId: this.usuarioId,
+        formulario_captura_observacion: this.myFormObservacion.value, //Aqui va la observacion de Calidad
+      };
+      this.activeService
+        .createActive(activeDetails)
+        .subscribe(responseData => {
+          this.dialogRef.close({ data: responseData });
+          this.createCapture(responseData, this.fields, this.myForm.value, this.myFormCheck.value);
+          this._snackBar.open(
+            'El registro: ' + this.myNic.value + ' ha sido creado con éxito',
+            'cerrar',
+            {
+              // horizontalPosition: 'center',
+              verticalPosition: 'top',
+            }
+          );
+          this.dialogRef.close();
+        });
+    } else {
+      this._snackBar.open(
+        'Verifique los datos ingresados', 'X', {
+          verticalPosition:'top'
+        }
+      );
+    }
+
   }
 }

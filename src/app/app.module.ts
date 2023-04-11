@@ -9,6 +9,8 @@ import { HomeComponent } from './home/components/home/home.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { getSpanishPaginatorIntl } from './spanish_paginator';
+import { MatPaginatorIntl } from '@angular/material/paginator';
 
 
 const routes: Routes = [
@@ -32,7 +34,7 @@ const routes: Routes = [
     exports: [
         MatSnackBarModule
     ],
-    providers: [MatSnackBarModule],
+    providers: [MatSnackBarModule, { provide: MatPaginatorIntl, useValue: getSpanishPaginatorIntl() }],
     bootstrap: [AppComponent]
 })
 export class AppModule { }

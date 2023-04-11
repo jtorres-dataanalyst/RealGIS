@@ -90,8 +90,7 @@ export class FormService {
   }
 
   postImages(reqPost) {
-    const url = 'http://10.0.12.10:8080/REAL_GIS_DESJava/rest/getImagenAPP'
-    return this.http.post<Form>(url, reqPost, this.httpOptions)
+    return this.http.post<Form>(this.apiURL+'/getImagenAPP', reqPost, this.httpOptions)
       .pipe(
         retry(1),
         catchError(this.handleError)
