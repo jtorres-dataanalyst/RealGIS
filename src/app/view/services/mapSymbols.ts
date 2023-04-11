@@ -91,7 +91,50 @@ export class MapSymbolos {
                               label: "Descripción CIIU",
                             }
         
-            ]
+            ],demandaReferencePopUpFileds:[
+                
+                {
+                  fieldName: "demanda_municipio",
+                  visible: true,
+                  label: "Municipio",
+                  
+                },{
+                  fieldName: "demanda_genero",
+                  visible: true,
+                  label: "Genero ",
+                },
+              {
+                  fieldName: "demanda_interes",
+                  visible: true,
+                  label: "Intereses Demandados  ",
+                },
+                {
+                    fieldName: "demanda_rangoedad ",
+                    visible: true,
+                    label: "Rangos de edad  ",
+                  },
+                  {
+                      fieldName: "demanda_plataforma ",
+                      visible: true,
+                      label: "Plataforma  ",
+                    },
+                    {
+                        fieldName: "demanda_nrousuario",
+                        visible: true,
+                        label: "Número de interacciones",
+                      },
+                      {
+                          fieldName: "demanda_ciiu_1",
+                          visible: true,
+                          label: "Código CIIU ",
+                        },
+                        {
+                            fieldName: "demanda_ciiu1_des",
+                            visible: true,
+                            label: "Descripción CIIU",
+                          }
+      
+          ]
             , popUpFields: [
                 {
                     fieldName: "Point_Count",

@@ -350,6 +350,7 @@ export class MapService {
     const serviciosGenerales = symbolsData.serviciosGenerales
     const popUpFields = symbolsData.popUpFields
     const demandaPopUpFileds = symbolsData.demandaPopUpFileds
+    const demandaReferencePopUpFileds = symbolsData.demandaReferencePopUpFileds
     const todos = {}
 
     Object.assign(todos, industriales, construccion, distribucion, transporte, hoteleria, comunicaciones, servicioTecnico, educacion, salud, culturales, financieras, estatales, comidas, serviciosGenerales, tiendas, distribucion, rurales)
@@ -440,32 +441,45 @@ export class MapService {
       fieldInfos: demandaPopUpFileds
     },]
   }
+  const popUpDemandaReference = {
+    title: "Intereses:  {demanda_interes}",
+    content: [
+  {
+    type: "fields", // FieldsContentElement
+    fieldInfos: demandaReferencePopUpFileds
+  },]
+    
+    
+  }
     let ofertaFeatureLayer = new FeatureLayer({                                                                                                   //Llamado del feature 
       url: 'https://gisrealidad5.com/server/rest/services/oferta_CCH_esquemaPublic/MapServer/0',
       popupTemplate: popupSingles
     });
-    let testFeatureDemandaLayer = new FeatureLayer({
-      url:'https://gisrealidad5.com/server/rest/services/Hosted/DemandaR/FeatureServer/0',
-      popupTemplate: popUpDemanda
+    let testReferenceDemanda = new FeatureLayer({
+      url: 'https://gisrealidad5.com/server/rest/services/referencia_a_demanda/MapServer/0',
+      popupTemplate: popUpDemandaReference
+
     })
-    testFeatureDemandaLayer.renderer = {
+
+    testReferenceDemanda.renderer = {
       type: "simple",  // autocasts as new SimpleRenderer()
       //@ts-ignore 
       symbol: {
         type: "simple-marker",  // autocasts as new SimpleMarkerSymbol()
         size: 6,
-        color: [255, 201, 8, 0.45],
+        color: [255, 0, 8, 0.45],
         outline: {  // autocasts as new SimpleLineSymbol()
           width: 0.5,
           color: [198, 224, 4, 0.8]
         }
       }
     };
+
     const demographicGroupLayer = new GroupLayer({
       title: "Entidades",
       visible: true,
       //visibilityMode: "exclusive",
-      layers: [testFeatureDemandaLayer,ofertaFeatureLayer],
+      layers: [ofertaFeatureLayer, testReferenceDemanda],
       opacity: 0.75
     });
 
@@ -497,76 +511,7 @@ export class MapService {
 
       ofertaFeatureLayer.renderer = uniqueRenderer;
      // testFeatureDemandaLayer.renderer = {
-      
-                                                                                                     // Asignación del renderizador al Feature
-      //@ts-ignore                                                                                           // Asignación del renderizador al Feature
-      testFeatureDemandaLayer.featureReduction={
-        type:"cluster",
-       //@ts-ignore    
-        clusterMaxSize:'100px',
-        //@ts-ignore    
-        clusterMinSize:'100px',
-        
-        //@ts-ignore
-          popupTemplate: {
-            title:"Muestra de demanda",
-            content: [{
-              type: "text", 
-              //@ts-ignore
-            text: "Este clúster representa a {cluster_count} entidades."
-          },{
-            type: "expression",
-            //@ts-ignore
-            expressionInfo: {
-              expression: `
-              Expects($aggregatedFeatures,"oferta_c_1")
-              var tamaños = GroupBy($aggregatedFeatures,
-              [
-                  {name:"type", expression:'oferta_c_1'},
-                  ],
-                  [{name:'num_features', expression:'1', statistic:'COUNT'}
-                      ]
-                  );
-              var clases = {}
-              var fields = []
-              var ordenado = OrderBy(tamaños, 'num_features DESC');
-              for (var i in ordenado){
-                  if (i.type == Null){
-                      clases['NULL']=i.num_features;
-                      push(fields,'NULL');
-                  }else{
-                  clases[text(i.type)]=i.num_features;
-                  push(fields,i.type);
-                  }
-                  
-                  
-              }
-              return {
-                  type: 'media',
-                  // title : 'The title for all media in the element,
-                  // description : '',
-                  attributes : clases,  // replace this dictionary with your own key-value pairs,
-                  mediaInfos: [{
-                      type : 'columnchart', //linechart | barchart | piechart | columnchart
-                     // title : 'Actividades comerciales Demandadas',
-                      color: 'blue',
-                      // caption : '',
-                      altText : '', //altText will be read by screen readers
-                      value : {
-                        fields: fields,  // choose what attributes to use in the chart
-                        //normalizeField : '',  // the name of the attribute to normalize by or value 
-                      }	  
-                    }]
-                }
-              `,
-              title: "Histograma"
-            }
-          },
-
-          ]
-          },
-      };
-
+                                                                                                       // Asignación del renderizador al Feature
 
       //@ts-ignore
       ofertaFeatureLayer.featureReduction = {
@@ -714,13 +659,16 @@ export class MapService {
   
       let scaleCluster = 6300000/this.mapView.scale+"px"
    
+  //@ts-ignore
+  testReferenceDemanda.featureReduction={
+    type:"cluster",
+    clusterRadius: 50,
+    //@ts-ignore    
+    clusterMaxSize: scaleCluster,
+    //@ts-ignore    
+    clusterMinSize:scaleCluster,
+      
       //@ts-ignore
-      testFeatureDemandaLayer.featureReduction={
-        type:"cluster",
-       //@ts-ignore    
-        clusterMaxSize: scaleCluster,
-        //@ts-ignore    
-        clusterMinSize:scaleCluster,
         popupTemplate: {
           title:"Muestra de demanda",
           content: [{
@@ -732,10 +680,10 @@ export class MapService {
           //@ts-ignore
           expressionInfo: {
             expression: `
-            Expects($aggregatedFeatures,"oferta_c_1")
+            Expects($aggregatedFeatures,"demanda_ciiu1_des")
             var tamaños = GroupBy($aggregatedFeatures,
             [
-                {name:"type", expression:'oferta_c_1'},
+                {name:"type", expression:'demanda_ciiu1_des'},
                 ],
                 [{name:'num_features', expression:'1', statistic:'COUNT'}
                     ]
@@ -777,8 +725,11 @@ export class MapService {
         },
 
         ]
-        }
-      }
+        },
+    };
+
+
+
       return this.mapView.scale})
 
   }
