@@ -167,13 +167,17 @@ export class ModalComponent implements OnInit {
       return optionsArray.filter(option => option.toLowerCase().includes(filterValue));
     }
   }
-  // this function filter this.fields so Nic is not rendered, some fields are shown based on device
+  // this function filter this.fields so Nic is not rendered, some fields are shown based on device, the filtered fields are also disabled in the formControl
   filterFields(fields) {
     const isMobile = this.isMobileDevice();
     const filterPredicate = (field) => {
       const isDesktop = !isMobile;
       const isMobileFilter = field.formulario_campo_filtro.toLowerCase() === 'mobile' || field.formulario_campo_filtro === '';
       const isDesktopFilter = field.formulario_campo_filtro.toLowerCase() === 'desktop' || field.formulario_campo_filtro === '';
+      const shouldDisableControl = (isMobile && isDesktopFilter && field.formulario_campo_filtro !== '') || (isDesktop && isMobileFilter && field.formulario_campo_filtro !== '');
+      if (shouldDisableControl && this.myForm.contains(field.formulario_campo_nombre)) {
+        this.myForm.get(field.formulario_campo_nombre).disable(); // disable the formControl in myForm
+      }
       const isExcludedField = field.formulario_campo_nombre.toLowerCase() === 'nic' || field.formulario_campo_nombre.toLowerCase() === 'predio';
       return (isMobile && isMobileFilter || isDesktop && isDesktopFilter) && !isExcludedField;
     };
@@ -225,7 +229,6 @@ export class ModalComponent implements OnInit {
     this.myFormNewOrEdit.get('newRecord').setValue(!hasData);
     this.myNic.disable();
     this.showButton = false;
-    console.log(data)
   }
   // this clears myNic form  and reset values on myFormNewOrEdit
   clearNic() {
@@ -237,7 +240,6 @@ export class ModalComponent implements OnInit {
   }
   // this handles the paginator event, activePage also works as the index for the createCaptureUn function
   changePage(event: any, formControlName) {
-    console.log('diaparado');
     formControlName === 'Residencial' ? this.activePageResidencial = event.pageIndex : this.activePageNoResidencial = event.pageIndex;
   }
   // this creates a rows in formulario_captura_campo
@@ -254,7 +256,14 @@ export class ModalComponent implements OnInit {
       this.activeService.createCapture(capture).subscribe();
     });
   }
-
+  // this handles the change on matcheckbox elements when user selects the "tomar en campo option"
+  onCheckboxChange(event, controlName) {
+    if (event.checked) {
+      this.myForm.get(controlName).disable();
+    } else {
+      this.myForm.get(controlName).enable();
+    }
+  }
   async getTypes(fieldsArray: any[]) {
     for (let index = 0; index < fieldsArray.length; index++) {
       const element = fieldsArray[index];
@@ -375,8 +384,7 @@ export class ModalComponent implements OnInit {
         reader.onerror = error => reject(error);
       });
       let Main = async () => {
-        //@ts-ignore
-        let nameFile = this.selectedFilesArray[0].name
+        let nameFile = this.selectedFilesArray[0].name // revisar
         for (let i = 0; i < this.selectedFilesArray.length; i++) {
           const convertedFile = await toBase64(this.selectedFilesArray[i]);
           const reqPost = { "NombreImagen": nameFile, "ImagenBase64": convertedFile.toString().split(',')[1] }
@@ -416,8 +424,8 @@ export class ModalComponent implements OnInit {
     } else {
       this._snackBar.open(
         'Verifique los datos ingresados', 'X', {
-          verticalPosition:'top'
-        }
+        verticalPosition: 'top'
+      }
       );
     }
 

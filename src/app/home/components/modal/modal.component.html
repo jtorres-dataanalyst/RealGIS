@@ -25,7 +25,8 @@
 
       <mat-form-field *ngIf="field.type=='text'|| field.type=='number'" appearance="outline">
         <mat-checkbox *ngIf="!isMobileDevice()" matSuffix [formControl]="myFormCheck.get(field.formulario_campo_nombre)"
-          matTooltip="Tomar en campo"></mat-checkbox>
+          matTooltip="Tomar en campo"
+          (change)="onCheckboxChange($event, field.formulario_campo_nombre)"></mat-checkbox>
         <mat-label>{{field.formulario_campo_nombre}}</mat-label>
 
         <input *ngIf="field.formulario_campo_nombre != 'Dirección'" matInput
@@ -47,7 +48,7 @@
 
       <mat-form-field *ngIf="field.type=='combo'" appearance="outline">
         <mat-checkbox *ngIf="!isMobileDevice()" matSuffix [formControl]="myFormCheck.get(field.formulario_campo_nombre)"
-          matTooltip="Tomar en campo"></mat-checkbox>
+          matTooltip="Tomar en campo" (input)="formInputChange($event,field.formulario_campo_nombre)" ></mat-checkbox>
         <mat-label>{{field.formulario_campo_nombre}}</mat-label>
         <mat-select [required]="field.formulario_campo_requerido" [formControlName]="field.formulario_campo_nombre">
           <mat-option *ngFor="let option of field.options" [value]="option">{{option}}</mat-option>
@@ -56,7 +57,7 @@
 
       <mat-form-field *ngIf="field.type=='date'" appearance="outline">
         <mat-checkbox *ngIf="!isMobileDevice()" matSuffix [formControl]="myFormCheck.get(field.formulario_campo_nombre)"
-          matTooltip="Tomar en campo"></mat-checkbox>
+          matTooltip="Tomar en campo" (input)="formInputChange($event,field.formulario_campo_nombre)"></mat-checkbox>
         <mat-label>{{field.formulario_campo_nombre}}</mat-label>
 
         <input matInput [required]="field.formulario_campo_requerido" [matDatepicker]="picker"
@@ -72,7 +73,7 @@
           <img src="assets/img/SVG/upload.svg">
         </button>
         <mat-checkbox *ngIf="!isMobileDevice()" matSuffix [formControl]="myFormCheck.get(field.formulario_campo_nombre)"
-          matTooltip="Tomar en campo" style="float:right"></mat-checkbox>
+          matTooltip="Tomar en campo" style="float:right" (input)="formInputChange($event,field.formulario_campo_nombre)"></mat-checkbox>
         <input hidden (change)="onFileSelected($event,field.formulario_campo_nombre)" #fileInput type="file">
         <span class="file-name">{{this.fileInput.value.split('\\').pop()}}</span>
       </div>
