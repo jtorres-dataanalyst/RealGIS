@@ -9,8 +9,8 @@
     <div class="widgetsButtons">
 
       <button mat-icon-button matTooltip="Crear Encuesta Suscriptor" class="widgetButton" (click)="changeCreateActive()"
-        *ngIf="loginService.getUserRol()=='Reconocedor'">
-        <img id="iconForm" [class]="modalOpened?'icon-activated':'icon'" src="assets/img/SVG/formIcon.svg" />
+        *ngIf="loginService.getUserRol()=='Reconocedor'" [disabled]="isDialogOpened">
+        <img id="iconForm" [class]="listeningClick?'icon-activated':'icon'" src="assets/img/SVG/formIcon.svg" />
       </button>
       <button mat-icon-button matTooltip="Lista de Capas" class="widgetButton"
         (click)="openDialog('DialogLayersList',layerList, position['topRight'])"

@@ -43,7 +43,9 @@ export class HeaderComponent {
   overView: ComponentType<any> = OverviewMapComponent;
   print: ComponentType<any> = PrintComponent;
   modal: ComponentType<any> = ModalComponent;
-  modalOpened: boolean = false;
+  isDialogOpened: boolean = false;
+  listeningClick: boolean = false;
+  eventoClick:any
   //Posiciones predefinidas para la apertura de los widgets
   position = {
     topRight: { top: '75px', right: '60px' },
@@ -75,13 +77,18 @@ export class HeaderComponent {
   }
 
   changeCreateActive() {
+    this.listeningClick = !this.listeningClick;
+    if (!this.listeningClick) {
+      this.eventoClick.remove()
+      return
+    }
+    console.log('hello')
     const layer = this.getPrediosLayer()
     //@ts-ignore
     layer.outFields = ["*"];
     const view = this.mapService.getViewMap();
-    this.modalOpened = true;
     // this adds the event click on predios layer
-    const eventoClick = view.on('click', (event) => {
+    this.eventoClick = view.on('click', (event) => {
       view.hitTest(event, { include: layer }).then((response) => {
 
         if (response.results.length) {
@@ -89,24 +96,26 @@ export class HeaderComponent {
           const graphic = response.results[0].graphic;
           const mapPoint = { lat: response.results[0].mapPoint.latitude, lon: response.results[0].mapPoint.longitude };
           this.openDialog('ModalForm', this.modal, this.position['middleLeft'], { graphic, mapPoint }, true);
+          this.listeningClick = false;
+          this.isDialogOpened = true;
+
         } else {
           this._snackBar.open('Seleccione un elemento valido sobre el mapa', '', {
             duration: 2000,
             horizontalPosition: 'center',
             verticalPosition: 'top',
           });
-          this.modalOpened = false;
         }
       });
-      eventoClick.remove();
+      this.eventoClick.remove();
     });
   }
   // data and afterClosed are optional parameters used to handle the open and close events of modalComponent
-  openDialog(id: string, component: ComponentType<unknown>, position?: {}, data?, afterClosed?: boolean) {
+  openDialog(id: string, component: ComponentType<unknown>, position?: {}, data?, afterClosed?) {
     if (!document.getElementById(id)) {
       this.dialog.open(component, { id: id, autoFocus: false, hasBackdrop: false, position: position, data: data }).afterClosed().subscribe(() => {
         if (afterClosed) {
-          this.modalOpened = false
+          this.isDialogOpened = false;
         }
       });
     } else {
