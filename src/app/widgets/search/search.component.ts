@@ -3,8 +3,6 @@ import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { MapService } from "../../view/services/map.service";
 import { environment } from "../../../environments/environment";
 
-
-
 @Component({
   selector: 'app-search',
   templateUrl: './search.component.html',
@@ -34,7 +32,7 @@ export class SearchComponent implements OnInit, OnDestroy {
   layerControl = new FormControl('');
   selectForm = 0;
   progressBar = false;
-  noResults = false;
+  noResults:boolean;
   searchResults: any[] = [];
   searchResultsOferta: any[] = [];
   searchResultsDemanda: any[] = [];
@@ -45,7 +43,7 @@ export class SearchComponent implements OnInit, OnDestroy {
   constructor(protected mapService: MapService) { }
 
   ngOnInit(): void {
-    this.layers = this.mapService.getViewMap().map.layers;
+    this.layers = this.mapService.getViewMap().map.allLayers;
   }
 
   ngOnDestroy() {
@@ -60,55 +58,45 @@ export class SearchComponent implements OnInit, OnDestroy {
     switch (this.selectForm) {
 
       case 0:
-        //OJO EL VALOR ESTA QUEMADO DS
-        const layerOferta = this.layers.items[2].layers.items[1]
-        const layerDemanda = this.layers.items[2].layers.items[0]
+      
+        const layerOferta = this.layers.find(function (layer) {
+          return layer.title.toLowerCase().includes('oferta');
+        });
+        const layerDemanda = this.layers.find(function (layer) {
+          return layer.title.toLowerCase().includes('demanda');
+        });
 
-        let consulta_oferta = "Lower(oferta_ciiu1_des) LIKE '%"
-          + this.observatorioForm.value.palabraClave.toLowerCase()
-          + "%' OR Lower(oferta_ciiu2_des) LIKE '%"
-          + this.observatorioForm.value.palabraClave.toLowerCase()
-          + "%' OR Lower(oferta_ciiu3_des) LIKE '%"
-          + this.observatorioForm.value.palabraClave.toLowerCase()
-          + "%' OR Lower(oferta_ciiu4_des) LIKE '%"
-          + this.observatorioForm.value.palabraClave.toLowerCase()
-          + "%'";
+        const observePalabraClave = this.observatorioForm.value.palabraClave.toLowerCase();
 
-        let consulta_demanda = "Lower(intereses) LIKE '%"
-          + this.observatorioForm.value.palabraClave.toLowerCase()
-          + "%' OR Lower( oferta_c_1) LIKE '%"
-          + this.observatorioForm.value.palabraClave.toLowerCase()
-          + "%'";
+        const consulta_oferta = `Lower(oferta_ciiu1_des) LIKE '%${observePalabraClave}%' OR Lower(oferta_ciiu2_des) LIKE '%${observePalabraClave}%' OR Lower(oferta_ciiu3_des) LIKE '%${observePalabraClave}%' OR Lower(oferta_ciiu4_des) LIKE '%${observePalabraClave}%'`;
+        const consulta_demanda = `Lower(demanda_interes) LIKE '%${observePalabraClave}%' OR Lower( demanda_ciiu1_des) LIKE '%${observePalabraClave}%'`;
 
         layerOferta.queryFeatures({
           returnGeometry: true,
           outFields: ["*"],
           where: consulta_oferta,
-        }
-        ).then((response_oferta) => {
+        }).then((response_oferta) => {
           this.progressBar = false;
           if (response_oferta.features.length != 0) {
             this.searchResultsOferta = response_oferta.features;
-            this.noResults = false;
+            this.noResults = this.searchResultsOferta.length === 0 && this.searchResultsDemanda.length === 0;
+
           }
         });
-
+       
         layerDemanda.queryFeatures({
           returnGeometry: true,
           outFields: ["*"],
           where: consulta_demanda,
-        }
-        ).then((response_demanda) => {
+        }).then((response_demanda) => {
           this.progressBar = false;
           if (response_demanda.features.length != 0) {
             this.searchResultsDemanda = response_demanda.features;
-            this.noResults = false;
+            this.noResults = this.searchResultsOferta.length === 0 && this.searchResultsDemanda.length === 0;
+
           }
         });
-
-        if (this.searchResultsOferta.length == 0 && this.searchResultsDemanda.length == 0){
-          this.noResults = true;
-        }
+        
         break
 
       case 1:

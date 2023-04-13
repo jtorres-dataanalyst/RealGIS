@@ -77,7 +77,8 @@
 </div>
 
 
-<div *ngIf="progressBar || searchResults.length>0 || noResults || searchResultsOferta.length>0 || searchResultsDemanda.length>0 ">
+<div
+  *ngIf="progressBar || searchResults.length>0 || noResults || searchResultsOferta.length>0 || searchResultsDemanda.length>0 ">
   <div class="titleResult" [ngStyle]="{'background-color':projectEnvironment.public?'#FF0000':'#264b84' }">
     <p id="titleResultado">Resultados
       <b *ngIf="searchResults.length > 0 && searchResults.length <= 1000"> {{searchResults.length}} </b>
@@ -88,7 +89,7 @@
   <div id="results" class="listResults">
 
     <mat-progress-bar mode="indeterminate" *ngIf="progressBar"></mat-progress-bar>
-    
+
     <mat-accordion>
       <mat-expansion-panel *ngIf="searchResultsOferta.length>0">
         <mat-expansion-panel-header>
@@ -146,7 +147,7 @@
       </mat-expansion-panel>
     </mat-accordion>
 
-    
+
     <mat-list #results *ngIf="selectForm != 0 && searchResults.length>0" style="height: 300px; overflow-y: auto;">
       <mat-list-item *ngFor="let result of searchResults" class="itemResult">
         {{result.layer.title}}.{{result.uid}}
