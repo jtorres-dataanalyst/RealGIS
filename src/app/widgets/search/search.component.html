@@ -1,6 +1,15 @@
 <app-title-bar [title]='"Busqueda"' [icon]="'assets/img/SVG/searchIcon.svg'"></app-title-bar>
 <div id="divSearch" class="search">
   <mat-tab-group [(selectedIndex)]="selectForm">
+    <!--search NIC-->
+    <mat-tab label="Basica">
+      <form class="formContainer" [formGroup]="nicForm">
+        <mat-form-field>
+          <mat-label>NIC</mat-label>
+          <input matInput placeholder="Ej. 1079470" formControlName="nic">
+        </mat-form-field>
+      </form>
+    </mat-tab>
     <mat-tab label="Catastral" *ngIf="viewCatastral">
       <form class="formContainer" [formGroup]="catastralForm" (input)="inputForm($event)">
         <mat-form-field>
@@ -58,12 +67,12 @@
   </mat-tab-group>
   <div class="actionsButtons">
     <button mat-raised-button class="buttonAction" (click)="searchFeatures()" type="submit"
-      [disabled]="!(this.sqlForm.valid || this.validCatastral)">Buscar</button>
+      [disabled]="!(this.nicForm || this.sqlForm.valid || this.validCatastral)">Buscar</button>
     <button mat-raised-button class="buttonAction" (click)="clear()">Limpiar</button>
   </div>
 </div>
 
-<div *ngIf="progressBar || searchResults.length>0 || noResults">
+<div *ngIf="progressBar || searchResults.length>0 || searchResultsNic.length>0 || noResults">
   <div class="titleResult">
     <p id="titleResultado">Resultados
       <b *ngIf="searchResults.length > 0 && searchResults.length <= 1000"> {{searchResults.length}} </b>
@@ -73,6 +82,37 @@
   </div>
   <div id="results" class="listResults">
     <mat-progress-bar mode="indeterminate" *ngIf="progressBar"></mat-progress-bar>
+
+    <mat-accordion>
+      <mat-expansion-panel *ngIf="searchResultsNic.length>0">
+        <mat-expansion-panel-header>
+          <mat-panel-title>busqueda por NIC</mat-panel-title>
+        </mat-expansion-panel-header>
+        <mat-list style="height: 300px; overflow-y: auto;">
+         <mat-list-item *ngFor="let resultNic of searchResultsNic" class="itemResult">
+          {{'formulario id.'}}{{resultNic.uid}}
+        <button mat-icon-button [matMenuTriggerFor]="menuNic">
+          <mat-icon>more_horiz</mat-icon>
+        </button>
+        <mat-menu #menuNic="matMenu">
+          <button mat-menu-item (click)="viewAttributesFeature(resultNic)">
+            <mat-icon>table_rows</mat-icon>
+            <span>Ver Atributos</span>
+          </button>
+          <button mat-menu-item (click)="zoomFeature(resultNic)">
+            <mat-icon>zoom_in_map</mat-icon>
+            <span>Acercar</span>
+          </button>
+          <button mat-menu-item (click)="removeFeature(resultNic)">
+            <mat-icon>remove</mat-icon>
+            <span>Limpiar Selección</span>
+          </button>
+        </mat-menu>
+      </mat-list-item> 
+        </mat-list>
+      </mat-expansion-panel>
+    </mat-accordion>
+
     <mat-list #results style="height: 300px; overflow-y: auto;">
       <mat-list-item *ngFor="let result of searchResults" class="itemResult">
         {{result.layer.title}}.{{result.uid}}

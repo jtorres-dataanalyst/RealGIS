@@ -16,6 +16,10 @@ export class SearchComponent implements OnInit, OnDestroy {
     valor: new FormControl('', Validators.required) as any,
   });
 
+  nicForm = new FormGroup({
+    nic: new FormControl('')
+  });
+
   catastralForm = new FormGroup({
     codigo_ant: new FormControl(''),
     codigo: new FormControl(''),
@@ -29,6 +33,7 @@ export class SearchComponent implements OnInit, OnDestroy {
   progressBar = false;
   noResults = false;
   searchResults: any[] = [];
+  searchResultsNic: any[] = [];
   highlightItem: any;
   validCatastral = false;
 
@@ -49,9 +54,30 @@ export class SearchComponent implements OnInit, OnDestroy {
 
     switch (this.selectForm) {
       case 0:
+        const layerCaptura = this.layers.find(function (layer) {
+          return layer.title.toLowerCase().includes('captura');
+        });
+        // console.log(layerCaptura.sublayers.items[0]);
+        consulta = `formulario_captura_scene = '${this.nicForm.value.nic}'` 
+              layerCaptura.sublayers.items[0].queryFeatures({
+                returnGeometry: true,
+                outFields: ["*"],
+                where: consulta,
+              }).then((response_nic) => {
+                this.progressBar = false;
+                  if (response_nic.features.length != 0) {
+                    // console.log(response_nic);
+                   this.searchResultsNic = response_nic.features;
+                   this.noResults = this.searchResultsNic.length === 0;
+                  } else {
+                    this.noResults = true;
+                  }
+                });
+        break
 
+      case 1:
         consulta = Object.keys(this.catastralForm.value)[0] + " = '" + Object.values(this.catastralForm.value)[0] + "'";
-
+        
         this.layers.forEach(group => {
           group.layers.forEach(layer => {
             if (layer.title.includes("Terreno") || layer.title.includes("Predio")) {
@@ -77,7 +103,7 @@ export class SearchComponent implements OnInit, OnDestroy {
         });
         break
     
-      case 1:
+      case 2:
 
         if (this.sqlForm.value.condicion == 'like') {
           consulta = "Lower(" + this.sqlForm.value.atributo.name + ") " + this.sqlForm.value.condicion + " '%" + this.sqlForm.value.valor.toLowerCase() + "%'";
@@ -140,7 +166,7 @@ export class SearchComponent implements OnInit, OnDestroy {
   }
 
   zoomFeature(feature) {
-    var featureLayerView;
+    let featureLayerView;
     this.mapService.getViewMap().goTo(feature);
     if (this.mapService.getViewMap().popup.visible) {
       this.mapService.getViewMap().popup.visible = false;
@@ -157,9 +183,11 @@ export class SearchComponent implements OnInit, OnDestroy {
 
   clear() {
     this.searchResults = [];
+    this.searchResultsNic = [];
     this.progressBar = false;
     this.validCatastral = false;
     this.noResults = false;
+    this.nicForm.setValue({ nic: ""});
     this.sqlForm.setValue({ capa: "", atributo: "", condicion: "", valor: "" });
     this.catastralForm.setValue({ codigo_ant: "", codigo: "", matricula: "" });
     Object.keys(this.catastralForm.controls).forEach(element => {
@@ -173,6 +201,8 @@ export class SearchComponent implements OnInit, OnDestroy {
 
   removeFeature(feature) {
     this.searchResults = this.searchResults.filter(item => item !== feature)
+    this.searchResultsNic = this.searchResultsNic.filter(item => item !== feature)
+
   }
 
   //filtra la capa de HotSpot para que no salga en la busqueda
