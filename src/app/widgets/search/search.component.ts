@@ -10,9 +10,9 @@ import { environment } from "../../../environments/environment";
 })
 export class SearchComponent implements OnInit, OnDestroy {
   sqlForm = new FormGroup({
-    capa: new FormControl('', Validators.required) as any, 
+    capa: new FormControl('', Validators.required) as any,
     atributo: new FormControl('', Validators.required) as any,
-    condicion: new FormControl('', Validators.required)as any,
+    condicion: new FormControl('', Validators.required) as any,
     valor: new FormControl('', Validators.required) as any,
   });
 
@@ -41,7 +41,7 @@ export class SearchComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     this.clear();
   }
-
+  // this searchs for features based on user inputs
   searchFeatures() {
     this.searchResults = [];
     this.progressBar = true;
@@ -50,51 +50,50 @@ export class SearchComponent implements OnInit, OnDestroy {
     switch (this.selectForm) {
       case 0:
 
-        consulta = Object.keys(this.catastralForm.value)[0] + " = '" + Object.values(this.catastralForm.value)[0] + "'";
+        consulta = `${Object.keys(this.catastralForm.value)[0]} = '${Object.values(this.catastralForm.value)[0]}'`;
 
-        this.layers.forEach(group => {
-          group.layers.forEach(layer => {
-            if (layer.title.includes("Terreno") || layer.title.includes("Predio")) {
-              layer.queryFeatures({
-                returnGeometry: true,
-                outFields: ["*"],
-                where: consulta,
-                start: 0,
-                num: 1000
-              }).then((response) => {
-                if (this.searchResults.length == 0) {
-                  this.progressBar = false;
-                  if (response.features.length != 0) {
-                    this.searchResults = response.features;
-                    this.noResults = false;
-                  } else {
-                    this.noResults = true;
-                  }
-                }
-              })
-            }
-          });
+        this.layers.forEach(layer => {
+          if (layer.title.includes("Terreno") || layer.title.includes("Predio")) {
+            layer.queryFeatures({
+              returnGeometry: true,
+              outFields: ["*"],
+              where: consulta,
+              start: 0,
+              num: 1000
+            }).then((response) => {
+              if (response.features.length != 0) {
+                this.searchResults = response.features;
+                this.noResults = false;
+              } else {
+                this.noResults = true;
+              }
+              this.progressBar = false;
+            })
+          }
         });
         break
-    
+
       case 1:
 
-        if (this.sqlForm.value.condicion == 'like') {
-          consulta = "Lower(" + this.sqlForm.value.atributo.name + ") " + this.sqlForm.value.condicion + " '%" + this.sqlForm.value.valor.toLowerCase() + "%'";
-        } else {
-          consulta = "Lower(" + this.sqlForm.value.atributo.name + ") " + this.sqlForm.value.condicion + " '" + this.sqlForm.value.valor.toLowerCase() + "'";
-        }
+        const { atributo } = this.sqlForm.value;
+        const searchValue = this.sqlForm.value.valor.toLowerCase();
+        const fieldName = atributo.type === 'string'
+          ? `Lower(${atributo.name}) ${this.sqlForm.value.condicion}`
+          : `${atributo.name} ${this.sqlForm.value.condicion}`;
 
-        this.sqlForm.value.capa.outFields = ["*"];
+        consulta = searchValue && fieldName
+          ? `${fieldName} ${this.sqlForm.value.condicion == 'like' ? `'%${searchValue}%'` : `'${searchValue}'`}`
+          : '';
+
         this.sqlForm.value.capa.queryFeatures({
           returnGeometry: true,
           outFields: ["*"],
-          where: consulta,
+          where: consulta || "1=1",
           start: 0,
           num: 1000
         }).then((response) => {
           this.progressBar = false;
-          if (response.features.length != 0) {
+          if (response.features.length) {
             this.searchResults = response.features;
             this.noResults = false;
           } else {
@@ -103,7 +102,7 @@ export class SearchComponent implements OnInit, OnDestroy {
         });
 
         break
-      }
+    }
   }
 
   inputForm(event) {
@@ -138,21 +137,19 @@ export class SearchComponent implements OnInit, OnDestroy {
       features: [feature]
     });
   }
-
+  // this zooms to the found feature
   zoomFeature(feature) {
-    var featureLayerView;
-    this.mapService.getViewMap().goTo(feature);
-    if (this.mapService.getViewMap().popup.visible) {
-      this.mapService.getViewMap().popup.visible = false;
-    }
-    this.mapService.getViewMap().whenLayerView(feature.layer)
-      .then(function (layerView) {
-        featureLayerView = layerView;
-        if (this.highlightItem) {
-          this.highlightItem.remove();
-        }
-        this.highlightItem = layerView.highlight(feature);
-      }.bind(this));
+    const viewMap = this.mapService.getViewMap();
+    const popup = viewMap.popup;
+    const layer = feature.layer || feature.sourceLayer.layer;
+
+    viewMap.goTo(feature);
+
+    popup.visible ? popup.close() : null
+    viewMap.whenLayerView(layer).then(layerView => {
+      this.highlightItem ? this.highlightItem.remove() : null
+      this.highlightItem = layerView.highlight(feature)
+    });
   }
 
   clear() {
@@ -175,10 +172,10 @@ export class SearchComponent implements OnInit, OnDestroy {
     this.searchResults = this.searchResults.filter(item => item !== feature)
   }
 
-  //filtra la capa de HotSpot para que no salga en la busqueda
+  //this filters shown layers so hotspot is not visible 
   filterLayers(layers) {
     let filteredLayers = layers.items.filter(item => {
-      return !item.title.includes("HotSpot")
+      return !item.title.toLowerCase().includes("hotspot")
     })
     return filteredLayers
   }

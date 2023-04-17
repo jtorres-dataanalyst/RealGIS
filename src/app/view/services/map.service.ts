@@ -25,7 +25,6 @@ export class MapService {
   mapView: MapView;
   highlight: any;
   sceneActiveStart: any;
-  view: any;
   layer: any;
   lastHlookAt: number;
   newScene: boolean = false;
@@ -105,23 +104,13 @@ export class MapService {
   }
 
   addMarkersLayer(krpano) {
-    const groups = this.mapView.layerViews as any; //retorna los grupos dentro del mapa
-    let group;
-    
-    
-    //busca el grupo del HotSpot
-    groups.items.map(item => {
-      item.layer.visible = false;
-      if (item.layer.title.includes("HotSpot")) {
-        item.layer.visible = true;
-        group = item;
-      }
-    })
+  
+    this.layer = this.mapView.map.allLayers.find(function (layer) {
+      return layer.title.toLowerCase().includes('hotspot') && layer.type === 'feature';
+    });
 
-    this.view = group.layerViews.items[0]
-    this.layer = this.view.layer;
+    this.layer.visible=true
     this.layer.outFields = ["*"];
-    this.view.visible = true;
     this.activeScene(krpano);
 
     //this is simbology based on zoom level --DS
@@ -159,7 +148,7 @@ export class MapService {
   }
 
   removeMarkers() {
-    this.view.visible = false;
+    this.layer.visible = false;
     this.newScene = false
     this.mapView.graphics.removeAll();
     this.showPano = false;

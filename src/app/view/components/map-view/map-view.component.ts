@@ -46,12 +46,11 @@ export class MapViewComponent implements OnInit {
   ngOnInit(): void {
     this.chargeMap().then(() => {
       this.addWidgets();
-      //Ocultar hotSpot de la lista de layers
-      this.view.map.layers.items.map(item => {
-        if (item.title.includes("HotSpot")) {
-          item.listMode = "hide"
-        }
+      //this hides hotspot layer from the layer list
+      const hotSpotLayer = this.view.map.allLayers.find(function (layer) {
+        return layer.title.toLowerCase().includes('hotspot');
       });
+      hotSpotLayer.listMode = 'hide'
     });
   }
 
