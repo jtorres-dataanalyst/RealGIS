@@ -10,9 +10,9 @@ import { environment } from "../../../environments/environment";
 })
 export class SearchComponent implements OnInit, OnDestroy {
   sqlForm = new FormGroup({
-    capa: new FormControl('', Validators.required) as any, 
+    capa: new FormControl('', Validators.required) as any,
     atributo: new FormControl('', Validators.required) as any,
-    condicion: new FormControl('', Validators.required)as any,
+    condicion: new FormControl('', Validators.required) as any,
     valor: new FormControl('', Validators.required) as any,
   });
 
@@ -57,70 +57,43 @@ export class SearchComponent implements OnInit, OnDestroy {
         const layerCaptura = this.layers.find(function (layer) {
           return layer.title.toLowerCase().includes('captura');
         });
-        // console.log(layerCaptura.sublayers.items[0]);
-        consulta = `formulario_captura_scene = '${this.nicForm.value.nic}'` 
-              layerCaptura.sublayers.items[0].queryFeatures({
-                returnGeometry: true,
-                outFields: ["*"],
-                where: consulta,
-              }).then((response_nic) => {
-                this.progressBar = false;
-                  if (response_nic.features.length != 0) {
-                    // console.log(response_nic);
-                   this.searchResultsNic = response_nic.features;
-                   this.noResults = this.searchResultsNic.length === 0;
-                  } else {
-                    this.noResults = true;
-                  }
-                });
-        break
 
-      case 1:
-        consulta = Object.keys(this.catastralForm.value)[0] + " = '" + Object.values(this.catastralForm.value)[0] + "'";
-        
-        this.layers.forEach(group => {
-          group.layers.forEach(layer => {
-            if (layer.title.includes("Terreno") || layer.title.includes("Predio")) {
-              layer.queryFeatures({
-                returnGeometry: true,
-                outFields: ["*"],
-                where: consulta,
-                start: 0,
-                num: 1000
-              }).then((response) => {
-                if (this.searchResults.length == 0) {
-                  this.progressBar = false;
-                  if (response.features.length != 0) {
-                    this.searchResults = response.features;
-                    this.noResults = false;
-                  } else {
-                    this.noResults = true;
-                  }
-                }
-              })
-            }
-          });
-        });
-        break
-    
-      case 2:
-
-        if (this.sqlForm.value.condicion == 'like') {
-          consulta = "Lower(" + this.sqlForm.value.atributo.name + ") " + this.sqlForm.value.condicion + " '%" + this.sqlForm.value.valor.toLowerCase() + "%'";
-        } else {
-          consulta = "Lower(" + this.sqlForm.value.atributo.name + ") " + this.sqlForm.value.condicion + " '" + this.sqlForm.value.valor.toLowerCase() + "'";
-        }
-
-        this.sqlForm.value.capa.outFields = ["*"];
-        this.sqlForm.value.capa.queryFeatures({
+        consulta = `formulario_captura_scene = '${this.nicForm.value.nic}'`
+        layerCaptura.sublayers.items[0].queryFeatures({
           returnGeometry: true,
           outFields: ["*"],
           where: consulta,
+        }).then((response_nic) => {
+          this.progressBar = false;
+          if (response_nic.features.length != 0) {
+            this.searchResultsNic = response_nic.features;
+            this.noResults = this.searchResultsNic.length === 0;
+          } else {
+            this.noResults = true;
+          }
+        });
+        break
+
+      case 1:
+        const { atributo } = this.sqlForm.value;
+        const searchValue = this.sqlForm.value.valor.toLowerCase();
+        const fieldName = atributo.type === 'string'
+          ? `Lower(${atributo.name}) ${this.sqlForm.value.condicion}`
+          : `${atributo.name} ${this.sqlForm.value.condicion}`;
+
+        consulta = searchValue && fieldName
+          ? `${fieldName} ${this.sqlForm.value.condicion == 'like' ? `'%${searchValue}%'` : `'${searchValue}'`}`
+          : '';
+
+        this.sqlForm.value.capa.queryFeatures({
+          returnGeometry: true,
+          outFields: ["*"],
+          where: consulta || "1=1",
           start: 0,
           num: 1000
         }).then((response) => {
           this.progressBar = false;
-          if (response.features.length != 0) {
+          if (response.features.length) {
             this.searchResults = response.features;
             this.noResults = false;
           } else {
@@ -129,7 +102,31 @@ export class SearchComponent implements OnInit, OnDestroy {
         });
 
         break
-      }
+
+      case 2:
+        consulta = `${Object.keys(this.catastralForm.value)[0]} = '${Object.values(this.catastralForm.value)[0]}'`;
+
+        this.layers.forEach(layer => {
+          if (layer.title.includes("Terreno") || layer.title.includes("Predio")) {
+            layer.queryFeatures({
+              returnGeometry: true,
+              outFields: ["*"],
+              where: consulta,
+              start: 0,
+              num: 1000
+            }).then((response) => {
+              if (response.features.length != 0) {
+                this.searchResults = response.features;
+                this.noResults = false;
+              } else {
+                this.noResults = true;
+              }
+              this.progressBar = false;
+            })
+          }
+        });
+        break
+    }
   }
 
   inputForm(event) {
@@ -166,19 +163,17 @@ export class SearchComponent implements OnInit, OnDestroy {
   }
 
   zoomFeature(feature) {
-    let featureLayerView;
-    this.mapService.getViewMap().goTo(feature);
-    if (this.mapService.getViewMap().popup.visible) {
-      this.mapService.getViewMap().popup.visible = false;
-    }
-    this.mapService.getViewMap().whenLayerView(feature.layer)
-      .then(function (layerView) {
-        featureLayerView = layerView;
-        if (this.highlightItem) {
-          this.highlightItem.remove();
-        }
-        this.highlightItem = layerView.highlight(feature);
-      }.bind(this));
+    const viewMap = this.mapService.getViewMap();
+    const popup = viewMap.popup;
+    const layer = feature.layer || feature.sourceLayer.layer;
+
+    viewMap.goTo(feature);
+
+    popup.visible ? popup.close() : null
+    viewMap.whenLayerView(layer).then(layerView => {
+      this.highlightItem ? this.highlightItem.remove() : null
+      this.highlightItem = layerView.highlight(feature)
+    });
   }
 
   clear() {
@@ -187,7 +182,7 @@ export class SearchComponent implements OnInit, OnDestroy {
     this.progressBar = false;
     this.validCatastral = false;
     this.noResults = false;
-    this.nicForm.setValue({ nic: ""});
+    this.nicForm.setValue({ nic: "" });
     this.sqlForm.setValue({ capa: "", atributo: "", condicion: "", valor: "" });
     this.catastralForm.setValue({ codigo_ant: "", codigo: "", matricula: "" });
     Object.keys(this.catastralForm.controls).forEach(element => {
