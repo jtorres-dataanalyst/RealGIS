@@ -32,7 +32,7 @@ export class SearchComponent implements OnInit, OnDestroy {
   layerControl = new FormControl('');
   selectForm = 0;
   progressBar = false;
-  noResults:boolean;
+  noResults: boolean;
   searchResults: any[] = [];
   searchResultsOferta: any[] = [];
   searchResultsDemanda: any[] = [];
@@ -58,7 +58,7 @@ export class SearchComponent implements OnInit, OnDestroy {
     switch (this.selectForm) {
 
       case 0:
-      
+
         const layerOferta = this.layers.find(function (layer) {
           return layer.title.toLowerCase().includes('oferta');
         });
@@ -83,7 +83,7 @@ export class SearchComponent implements OnInit, OnDestroy {
 
           }
         });
-       
+
         layerDemanda.queryFeatures({
           returnGeometry: true,
           outFields: ["*"],
@@ -96,27 +96,30 @@ export class SearchComponent implements OnInit, OnDestroy {
 
           }
         });
-        
+
         break
 
       case 1:
 
-        if (this.sqlForm.value.condicion == 'like') {
-          consulta = "Lower(" + this.sqlForm.value.atributo.name + ") " + this.sqlForm.value.condicion + " '%" + this.sqlForm.value.valor.toLowerCase() + "%'";
-        } else {
-          consulta = "Lower(" + this.sqlForm.value.atributo.name + ") " + this.sqlForm.value.condicion + " '" + this.sqlForm.value.valor.toLowerCase() + "'";
-        }
+        const { atributo } = this.sqlForm.value;
+        const searchValue = this.sqlForm.value.valor.toLowerCase();
+        const fieldName = atributo.type === 'string'
+          ? `Lower(${atributo.name}) ${this.sqlForm.value.condicion}`
+          : `${atributo.name} ${this.sqlForm.value.condicion}`;
 
-        this.sqlForm.value.capa.outFields = ["*"];
+        consulta = searchValue && fieldName
+          ? `${fieldName} ${this.sqlForm.value.condicion == 'like' ? `'%${searchValue}%'` : `'${searchValue}'`}`
+          : '';
+
         this.sqlForm.value.capa.queryFeatures({
           returnGeometry: true,
           outFields: ["*"],
-          where: consulta,
+          where: consulta || "1=1",
           start: 0,
           num: 1000
         }).then((response) => {
           this.progressBar = false;
-          if (response.features.length != 0) {
+          if (response.features.length) {
             this.searchResults = response.features;
             this.noResults = false;
           } else {
@@ -128,30 +131,26 @@ export class SearchComponent implements OnInit, OnDestroy {
 
       case 2:
 
-        consulta = Object.keys(this.catastralForm.value)[0] + " = '" + Object.values(this.catastralForm.value)[0] + "'";
+        consulta = `${Object.keys(this.catastralForm.value)[0]} = '${Object.values(this.catastralForm.value)[0]}'`;
 
-        this.layers.forEach(group => {
-          group.layers.forEach(layer => {
-            if (layer.title.includes("Terreno") || layer.title.includes("Predios")) {
-              layer.queryFeatures({
-                returnGeometry: true,
-                outFields: ["*"],
-                where: consulta,
-                start: 0,
-                num: 1000
-              }).then((response) => {
-                if (this.searchResults.length == 0) {
-                  this.progressBar = false;
-                  if (response.features.length != 0) {
-                    this.searchResults = response.features;
-                    this.noResults = false;
-                  } else {
-                    this.noResults = true;
-                  }
-                }
-              })
-            }
-          });
+        this.layers.forEach(layer => {
+          if (layer.title.includes("Terreno") || layer.title.includes("Predio")) {
+            layer.queryFeatures({
+              returnGeometry: true,
+              outFields: ["*"],
+              where: consulta,
+              start: 0,
+              num: 1000
+            }).then((response) => {
+              if (response.features.length != 0) {
+                this.searchResults = response.features;
+                this.noResults = false;
+              } else {
+                this.noResults = true;
+              }
+              this.progressBar = false;
+            })
+          }
         });
         break
     }
@@ -191,19 +190,18 @@ export class SearchComponent implements OnInit, OnDestroy {
   }
 
   zoomFeature(feature) {
-    var featureLayerView;
-    this.mapService.getViewMap().goTo(feature);
-    if (this.mapService.getViewMap().popup.visible) {
-      this.mapService.getViewMap().popup.visible = false;
-    }
-    this.mapService.getViewMap().whenLayerView(feature.layer)
-      .then(function (layerView) {
-        featureLayerView = layerView;
-        if (this.highlightItem) {
-          this.highlightItem.remove();
-        }
-        this.highlightItem = layerView.highlight(feature);
-      }.bind(this));
+    console.log(feature)
+    const viewMap = this.mapService.getViewMap();
+    const popup = viewMap.popup;
+    const layer = feature.layer || feature.sourceLayer.layer;
+
+    viewMap.goTo(feature);
+
+    popup.visible ? popup.close() : null
+    viewMap.whenLayerView(layer).then(layerView => {
+      this.highlightItem ? this.highlightItem.remove() : null
+      this.highlightItem = layerView.highlight(feature)
+    });
   }
 
   clear() {
