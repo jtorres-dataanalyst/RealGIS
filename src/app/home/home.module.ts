@@ -39,6 +39,7 @@ import { ScrollingModule } from '@angular/cdk/scrolling';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { ReactiveFormsModule } from '@angular/forms';
 import { WidgetsModule } from "../widgets/widgets.module";
+import { TableReportComponent } from './components/table-report/table-report.component';
 
 @NgModule({
     declarations: [
@@ -60,6 +61,7 @@ import { WidgetsModule } from "../widgets/widgets.module";
         ModalFormUserComponent,
         ModalNewUserComponent,
         ConfirmDialogComponent,
+        TableReportComponent,
     ],
     imports: [
         WidgetsModule,

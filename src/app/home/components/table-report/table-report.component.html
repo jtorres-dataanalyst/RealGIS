@@ -1,0 +1,83 @@
+<app-title-bar [title]='"VISTA TABULAR"' [icon]="'assets/img/SVG/formIcon.svg'"></app-title-bar>
+<mat-accordion>
+    <mat-expansion-panel
+        *ngFor="let object of list  | slice: pageIndex * pageSize : (pageIndex + 1) * pageSize; let i = index"
+        [expanded]="expandedPanel === i" (expandedChange)="togglePanel(i)">
+        <mat-expansion-panel-header>
+           
+            <mat-panel-title>
+                <mat-icon [ngClass]="object.formulario_captura_estado===1?'yellow-circle':''">circle</mat-icon>
+                NIC : {{ object.formulario_captura_scene }}
+            </mat-panel-title>
+            
+        </mat-expansion-panel-header>
+
+        <ul>
+            <li>
+                <span class="label">Usuario_realgisid:</span>
+                <span class="value accent">{{ object.Usuario_realgisid }}</span>
+            </li>
+            <li>
+                <span class="label">Altitud:</span>
+                <span class="value">{{ object.formulario_captura_altitud }}</span>
+            </li>
+            <li>
+                <span class="label">Estado:</span>
+                <span class="value">{{ object.formulario_captura_estado }}</span>
+            </li>
+            <li>
+                <span class="label">Fecha:</span>
+                <span class="value">{{ object.formulario_captura_fecha }}</span>
+            </li>
+            <li>
+                <span class="label">Fecha de creación:</span>
+                <span class="value">{{ object.formulario_captura_fecha_creacion }}</span>
+            </li>
+            <li>
+                <span class="label">Fecha de modificación:</span>
+                <span class="value">{{ object.formulario_captura_fecha_modificacion }}</span>
+            </li>
+            <li>
+                <span class="label">ID:</span>
+                <span class="value">{{ object.formulario_captura_id }}</span>
+            </li>
+            <li>
+                <span class="label">Latitud:</span>
+                <span class="value">{{ object.formulario_captura_latitud }}</span>
+            </li>
+            <li>
+                <span class="label">Longitud:</span>
+                <span class="value">{{ object.formulario_captura_longitud }}</span>
+            </li>
+            <li>
+                <span class="label">Observación:</span>
+                <span class="value">{{ object.formulario_captura_observacion }}</span>
+            </li>
+            <li>
+                <span class="label">Scene:</span>
+                <span class="value">{{ object.formulario_captura_scene }}</span>
+            </li>
+            <li>
+                <span class="label">Usuario de creación:</span>
+                <span class="value">{{ object.formulario_captura_usuario_creacion }}</span>
+            </li>
+            <li>
+                <span class="label">Usuario de modificación:</span>
+                <span class="value">{{ object.formulario_captura_usuario_modificacion }}</span>
+            </li>
+            <li>
+                <span class="label">X:</span>
+                <span class="value">{{ object.formulario_captura_x }}</span>
+            </li>
+            <li>
+                <span class="label">Y:</span>
+                <span class="value">{{ object.formulario_captura_y }}</span>
+            </li>
+        </ul>
+
+    </mat-expansion-panel>
+</mat-accordion>
+
+<mat-paginator [length]="length" [pageSize]="pageSize" [pageIndex]="pageIndex" [pageSizeOptions]="[5, 10, 25, 50]"
+    (page)="onPageChange($event)">
+</mat-paginator>

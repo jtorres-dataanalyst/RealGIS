@@ -30,10 +30,21 @@
 }
 
 .widgetsButtons {
+  overflow-x: scroll;
+  overflow-y: hidden;
+  -ms-overflow-style: none;
+  /* Internet Explorer 10+ */
+  scrollbar-width: none;
+  /* Firefox */
   display: flex;
   justify-content: flex-end;
   flex-direction: row;
   margin-right: 8px;
+}
+
+.widgetsButtons::-webkit-scrollbar {
+  display: none;
+  /* Safari and Chrome */
 }
 
 /* .cdk-virtual-scroll-data-source-example .example-viewport .cdk-virtual-scroll-content-wrapper {
@@ -57,7 +68,7 @@
 }
 
 .widgetButton:hover .icon {
-  filter: brightness(130%); 
+  filter: brightness(130%);
   /* hue-rotate(200deg);  this will change the color of the icon*/
 }
 

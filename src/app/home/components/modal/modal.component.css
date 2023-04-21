@@ -68,3 +68,11 @@
 .add-icon{
   cursor: pointer;
 }
+
+.icon-red{
+ color: red;
+}
+
+.icon-green{
+  color:green
+}

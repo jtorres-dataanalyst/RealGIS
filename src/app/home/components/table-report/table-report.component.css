@@ -1,0 +1,32 @@
+.mat-paginator-page-size-label,
+.mat-paginator-range-label {
+    font-size: 14px;
+}
+
+/* Change the font family and color of the panel headers */
+.mat-expansion-panel-header {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 500;
+    color: #333;
+    border-bottom: 1px solid #ddd;
+}
+
+  .label {
+    display: inline-block;
+    width: 120px;
+    color: #4285f4; /* blue color from the palette */
+  }
+  
+  .value {
+    display: inline-block;
+    color: #333; /* default text color */
+  }
+  
+  .value.accent {
+    color: #fbbc05; /* orange accent color from the palette */
+  }
+
+  .yellow-circle{
+    color:yellow;
+    padding-right: 5px;
+  }
