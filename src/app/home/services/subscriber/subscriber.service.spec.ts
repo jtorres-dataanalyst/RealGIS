@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ActiveService } from './active.service';
+import { SubscriberService } from './subscriber.service';
 
-describe('ActiveService', () => {
+describe('ObjectTypesService', () => {
   beforeEach(() => TestBed.configureTestingModule({}));
 
   it('should be created', () => {
-    const service: ActiveService = TestBed.get(ActiveService);
+    const service: SubscriberService = TestBed.get(SubscriberService);
     expect(service).toBeTruthy();
   });
 });

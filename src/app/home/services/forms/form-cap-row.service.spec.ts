@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { MarkerService } from './marker.service';
+import { FormCapRowService } from './form-cap-row.service';
 
-describe('MarkerService', () => {
-  let service: MarkerService;
+describe('FormCapRowService', () => {
+  let service: FormCapRowService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(MarkerService);
+    service = TestBed.inject(FormCapRowService);
   });
 
   it('should be created', () => {

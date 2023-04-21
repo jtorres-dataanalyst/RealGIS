@@ -1,6 +1,5 @@
 import { Injectable } from "@angular/core";
-import { MapService } from "./map.service";
-import { ActiveService } from "./active.service";
+import { MapService } from "./map.service"
 import { MatDialogConfig } from "@angular/material/dialog";
 
 
@@ -13,7 +12,7 @@ export class PanoramicService {
 
   constructor(
     protected mapService: MapService,
-    protected activeService: ActiveService
+    // protected activeService: ActiveService
   ) { }
 
   setPanoramic(panoramic) {
@@ -91,129 +90,129 @@ export class PanoramicService {
    } */
 
 
-  addActive(dialog, ModalComponent, ModalRemoveComponent) {
-    this.panoramic.call("screentosphere(mouse.x,mouse.y,m_ath,m_atv);");
-    var posX = this.panoramic.get("m_ath");
-    var posY = this.panoramic.get("m_atv");
-    var uniqname = "hs" + Date.now();
+//   addActive(dialog, ModalComponent, ModalRemoveComponent) {
+//     this.panoramic.call("screentosphere(mouse.x,mouse.y,m_ath,m_atv);");
+//     var posX = this.panoramic.get("m_ath");
+//     var posY = this.panoramic.get("m_atv");
+//     var uniqname = "hs" + Date.now();
 
-    var scene = this.panoramic.get("scene[get(xml.scene)]");
-    var view = this.panoramic.get("view");
+//     var scene = this.panoramic.get("scene[get(xml.scene)]");
+//     var view = this.panoramic.get("view");
 
-    var hlookat = view.hlookat;
-    var vlookat = view.vlookat;
-    var fov = view.fov;
-    var lat = scene.lat;
-    var lng = scene.lng;
-    var name = scene.name;
+//     var hlookat = view.hlookat;
+//     var vlookat = view.vlookat;
+//     var fov = view.fov;
+//     var lat = scene.lat;
+//     var lng = scene.lng;
+//     var name = scene.name;
 
-    dialog
-      .open(ModalComponent, {
-        data: {
-          scene: name,
-          posX: posX,
-          posY: posY,
-          lat: lat,
-          lng: lng,
-        },
-      })
-      .afterClosed()
-      .subscribe((response) => {
-        if (response) {
-          let id = response.data.formulario_captura_id;
-          let nameActive = response.data.formulario_captura_nombre;
-          this.panoramic.call("addhotspot( hs_" + id + ");");
-          this.panoramic.set(
-            "hotspot[ hs_" + id + "].url",
-            "./assets/img/property.png"
-          );
-          this.panoramic.call("set(hotspot[ hs_" + id + "].ath," + posX + ");");
-          this.panoramic.call(
-            "set(hotspot[ hs_" + id + "].atv, " + posY + ");"
-          );
-          this.panoramic.call(
-            "hotspot[ hs_" + id + "].loadstyle('hotspot_ani_white');"
-          );
-          this.panoramic.set(
-            "hotspot[ hs_" + id + "].onclick",
-            function () {
-              const dialogConfig = new MatDialogConfig();
-              dialogConfig.disableClose = true;
-              dialogConfig.autoFocus = false;
-              dialogConfig.closeOnNavigation = false;
-              dialogConfig.data = {
-                id: id,
-                name: nameActive,
-                lat: lat,
-                lng: lng,
-              };
-              dialog.open(ModalRemoveComponent, dialogConfig);
-            }.bind(this)
-          );
-        }
-      });
-  }
+//     dialog
+//       .open(ModalComponent, {
+//         data: {
+//           scene: name,
+//           posX: posX,
+//           posY: posY,
+//           lat: lat,
+//           lng: lng,
+//         },
+//       })
+//       .afterClosed()
+//       .subscribe((response) => {
+//         if (response) {
+//           let id = response.data.formulario_captura_id;
+//           let nameActive = response.data.formulario_captura_nombre;
+//           this.panoramic.call("addhotspot( hs_" + id + ");");
+//           this.panoramic.set(
+//             "hotspot[ hs_" + id + "].url",
+//             "./assets/img/property.png"
+//           );
+//           this.panoramic.call("set(hotspot[ hs_" + id + "].ath," + posX + ");");
+//           this.panoramic.call(
+//             "set(hotspot[ hs_" + id + "].atv, " + posY + ");"
+//           );
+//           this.panoramic.call(
+//             "hotspot[ hs_" + id + "].loadstyle('hotspot_ani_white');"
+//           );
+//           this.panoramic.set(
+//             "hotspot[ hs_" + id + "].onclick",
+//             function () {
+//               const dialogConfig = new MatDialogConfig();
+//               dialogConfig.disableClose = true;
+//               dialogConfig.autoFocus = false;
+//               dialogConfig.closeOnNavigation = false;
+//               dialogConfig.data = {
+//                 id: id,
+//                 name: nameActive,
+//                 lat: lat,
+//                 lng: lng,
+//               };
+//               dialog.open(ModalRemoveComponent, dialogConfig);
+//             }.bind(this)
+//           );
+//         }
+//       });
+//   }
 
-  //Crea los hotspots en el tour de los activos creados
-  addPoints(dialog, ModalRemoveComponent) {
-    var filter = {
-      "formulario_id": this.mapService.getCurrentFormId()
-    }
-    this.activeService.getActivesFilter(filter).subscribe((data: {}) => {
-      var panoramic = this.panoramic;
-      Object.entries(data["SDTFormularioCapturaFiltro"]).forEach(function ([key, val]) {
-        var scene = panoramic.get("scene[get(xml.scene)]");
-        if (scene) {
-          if (scene.name == val["formulario_captura_scene"]) {
-            panoramic.call(
-              "addhotspot( hs_" + val["formulario_captura_id"] + ");"
-            );
-            panoramic.set(
-              "hotspot[ hs_" + val["formulario_captura_id"] + "].url",
-              "./assets/img/property.png"
-            );
-            panoramic.call(
-              "set(hotspot[ hs_" +
-              val["formulario_captura_id"] +
-              "].atv," +
-              val["formulario_captura_y"] +
-              ");"
-            );
-            panoramic.call(
-              "set(hotspot[ hs_" +
-              val["formulario_captura_id"] +
-              "].ath, " +
-              val["formulario_captura_x"] +
-              ");"
-            );
-            panoramic.call(
-              "hotspot[ hs_" +
-              val["formulario_captura_id"] +
-              "].loadstyle('hotspot_ani_white');"
-            );
-            panoramic.set(
-              "hotspot[ hs_" + val["formulario_captura_id"] + "].onclick",
-              function () {
-                dialog.open(ModalRemoveComponent, {
-                  autoFocus: false,
-                  data: {
-                    id: val["formulario_captura_id"],
-                    name: val["formulario_captura_nombre"],
-                    lat: val["formulario_captura_latitud"],
-                    lng: val["formulario_captura_longitud"],
-                    hash: val["gx_md5_hash"],
-                  },
-                });
-              }.bind(this)
-            );
-          }
-        }
+//   //Crea los hotspots en el tour de los activos creados
+//   addPoints(dialog, ModalRemoveComponent) {
+//     var filter = {
+//       "formulario_id": this.mapService.getCurrentFormId()
+//     }
+//     this.activeService.getActivesFilter(filter).subscribe((data: {}) => {
+//       var panoramic = this.panoramic;
+//       Object.entries(data["SDTFormularioCapturaFiltro"]).forEach(function ([key, val]) {
+//         var scene = panoramic.get("scene[get(xml.scene)]");
+//         if (scene) {
+//           if (scene.name == val["formulario_captura_scene"]) {
+//             panoramic.call(
+//               "addhotspot( hs_" + val["formulario_captura_id"] + ");"
+//             );
+//             panoramic.set(
+//               "hotspot[ hs_" + val["formulario_captura_id"] + "].url",
+//               "./assets/img/property.png"
+//             );
+//             panoramic.call(
+//               "set(hotspot[ hs_" +
+//               val["formulario_captura_id"] +
+//               "].atv," +
+//               val["formulario_captura_y"] +
+//               ");"
+//             );
+//             panoramic.call(
+//               "set(hotspot[ hs_" +
+//               val["formulario_captura_id"] +
+//               "].ath, " +
+//               val["formulario_captura_x"] +
+//               ");"
+//             );
+//             panoramic.call(
+//               "hotspot[ hs_" +
+//               val["formulario_captura_id"] +
+//               "].loadstyle('hotspot_ani_white');"
+//             );
+//             panoramic.set(
+//               "hotspot[ hs_" + val["formulario_captura_id"] + "].onclick",
+//               function () {
+//                 dialog.open(ModalRemoveComponent, {
+//                   autoFocus: false,
+//                   data: {
+//                     id: val["formulario_captura_id"],
+//                     name: val["formulario_captura_nombre"],
+//                     lat: val["formulario_captura_latitud"],
+//                     lng: val["formulario_captura_longitud"],
+//                     hash: val["gx_md5_hash"],
+//                   },
+//                 });
+//               }.bind(this)
+//             );
+//           }
+//         }
 
-      });
-    });
-  }
+//       });
+//     });
+//   }
 
-  deleteHotspot(id) {
-    this.panoramic.call("removehotspot( hs_" + id + ");");
-  }
-}
+//   deleteHotspot(id) {
+//     this.panoramic.call("removehotspot( hs_" + id + ");");
+//   }
+ }

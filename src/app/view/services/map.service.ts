@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { ActiveService } from './active.service';
+import { AssetService } from 'src/app/home/services/forms/form-cap.service';
 import Graphic from '@arcgis/core/Graphic';
 import Collection from '@arcgis/core/core/Collection';
 import Point from '@arcgis/core/geometry/Point';
@@ -7,6 +7,7 @@ import SimpleRenderer from '@arcgis/core/renderers/SimpleRenderer';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import MapView from '@arcgis/core/views/MapView';
 import * as reactiveUtils from "@arcgis/core/core/reactiveUtils";
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -15,7 +16,7 @@ export class MapService {
   currentCategory: string = '';
   currentLayer: string = '';
   currentForm: string = '';
-  currentFormId: string = '41';  // este es el id del formulario
+  currentFormId: string = environment.formId;  // este es el id del formulario
   //depende de cuantos recorridos existan- Master asume un unico recorrido
   markersLayer: any;
   markersLayerView: any;
@@ -33,7 +34,7 @@ export class MapService {
   currentScene: any;
 
   constructor(
-    private activeService: ActiveService,
+    private activeService: AssetService,
   ) { }
 
   setViewMap(map) {

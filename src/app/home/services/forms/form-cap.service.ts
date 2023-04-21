@@ -2,14 +2,14 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { retry, catchError } from 'rxjs/operators';
-import { Active } from '../entities/active';
-import { environment } from "../../../environments/environment";
+import { Asset } from '../../entities/assets/asset'
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 
-export class ActiveService {
+export class AssetService {
   // Define API
   apiURL = environment.apiUrl;
 
@@ -25,16 +25,16 @@ export class ActiveService {
   };
 
   // HttpClient API get() method => Fetch active list
-  getAllActives(): Observable<Active> {
-    return this.http.get<Active>(this.apiURL + '/getformulariocaptura')
+  getAllActives(): Observable<Asset> {
+    return this.http.get<Asset>(this.apiURL + '/getformulariocaptura')
       .pipe(
         retry(1),
         catchError(this.handleError)
       );
   }
 
-  getFormByNic(nic): Observable<Active> {
-    return this.http.post<Active>(this.apiURL + '/getformulario_captura/', JSON.stringify(nic), this.httpOptions)
+  getFormByNic(nic): Observable<Asset> {
+    return this.http.post<Asset>(this.apiURL + '/getformulario_captura/', JSON.stringify(nic), this.httpOptions)
       .pipe(
         retry(1),
         catchError(this.handleError)
@@ -42,8 +42,8 @@ export class ActiveService {
   }
 
   // HttpClient API get() method => Fetch active
-  getActive(id): Observable<Active> {
-    return this.http.get<Active>(this.apiURL + '/formulario_captura/' + id)
+  getActive(id): Observable<Asset> {
+    return this.http.get<Asset>(this.apiURL + '/formulario_captura/' + id)
       .pipe(
         retry(1),
         catchError(this.handleError)
@@ -51,24 +51,16 @@ export class ActiveService {
   }
 
   // HttpClient API post() method => Create active
-  createActive(active): Observable<Active> {
-    return this.http.post<Active>(this.apiURL + '/formulario_captura/0', JSON.stringify(active), this.httpOptions)
+  createActive(active): Observable<Asset> {
+    return this.http.post<Asset>(this.apiURL + '/formulario_captura/0', JSON.stringify(active), this.httpOptions)
       .pipe(
         retry(1),
         catchError(this.handleError)
       );
   }
 
-  getActivesFilter(filters): Observable<Active> {
-    return this.http.post<Active>(this.apiURL + '/pBuscarFormularioCaptura', JSON.stringify(filters), this.httpOptions)
-      .pipe(
-        retry(1),
-        catchError(this.handleError)
-      );
-  }
-
-  createCapture(capture): Observable<Active> {
-    return this.http.post<Active>(this.apiURL + '/formulario_captura_campo/0', JSON.stringify(capture), this.httpOptions)
+  getActivesFilter(filters): Observable<Asset> {
+    return this.http.post<Asset>(this.apiURL + '/pBuscarFormularioCaptura', JSON.stringify(filters), this.httpOptions)
       .pipe(
         retry(1),
         catchError(this.handleError)
@@ -76,8 +68,8 @@ export class ActiveService {
   }
 
   // HttpClient API put() method => Update active
-  updateActive(id, active): Observable<Active> {
-    return this.http.put<Active>(this.apiURL + '/formulario_captura/' + id, JSON.stringify(active), this.httpOptions)
+  updateActive(id, active): Observable<Asset> {
+    return this.http.put<Asset>(this.apiURL + '/formulario_captura/' + id, JSON.stringify(active), this.httpOptions)
       .pipe(
         retry(1),
         catchError(this.handleError)
@@ -85,7 +77,7 @@ export class ActiveService {
   }
   // HttpClient API delete() method => Delete active
   deleteActive(id) {
-    return this.http.delete<Active>(this.apiURL + '/formulario_captura/' + id, this.httpOptions)
+    return this.http.delete<Asset>(this.apiURL + '/formulario_captura/' + id, this.httpOptions)
       .pipe(
         retry(1),
         catchError(this.handleError)

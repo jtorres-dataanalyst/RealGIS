@@ -16,17 +16,17 @@
   <button *ngIf="showButton" mat-raised-button class="my-button" (click)="checkNic()">
     <mat-icon>check</mat-icon> Validar NIC
   </button>
-  <span *ngIf="myFormNewOrEdit.get('editRecord').value">El suscriptor fue censado</span>
-  <span *ngIf="myFormNewOrEdit.get('newRecord').value" style="display: block">El suscriptor no ha sido censado</span>
-  <!-- <button *ngIf="myFormNewOrEdit.get('editRecord').value" > editar</button> -->
-  <div *ngIf="myFormNewOrEdit.get('newRecord').value">
+  <span *ngIf="existingRecord">El suscriptor fue censado</span>
+  <span *ngIf="newRecord" style="display: block">El suscriptor no ha sido censado</span>
+  <button *ngIf="displayEditButton && (creationUser === usuarioId)" mat-raised-button class="my-button"
+    (click)="displayExistingData()"> editar</button>
+  <div *ngIf="newRecord || editRecord">
 
-    <div *ngFor="let field of filterFields(fields);" [formGroup]="myForm">
+    <div *ngFor="let field of filterFields(fields);" [formGroup]="editRecord?existingDataForm:myForm">
 
       <mat-form-field *ngIf="field.type=='text'|| field.type=='number'" appearance="outline">
         <mat-checkbox *ngIf="!isMobileDevice()" matSuffix [formControl]="myFormCheck.get(field.formulario_campo_nombre)"
-          matTooltip="Tomar en campo"
-          (change)="onCheckboxChange($event, field.formulario_campo_nombre)"></mat-checkbox>
+          matTooltip="Tomar en campo" (change)="onCheckboxChange($event, field.formulario_campo_nombre)"></mat-checkbox>
         <mat-label>{{field.formulario_campo_nombre}}</mat-label>
 
         <input *ngIf="field.formulario_campo_nombre != 'Dirección'" matInput
@@ -48,7 +48,7 @@
 
       <mat-form-field *ngIf="field.type=='combo'" appearance="outline">
         <mat-checkbox *ngIf="!isMobileDevice()" matSuffix [formControl]="myFormCheck.get(field.formulario_campo_nombre)"
-          matTooltip="Tomar en campo" (input)="formInputChange($event,field.formulario_campo_nombre)" ></mat-checkbox>
+          matTooltip="Tomar en campo" (input)="formInputChange($event,field.formulario_campo_nombre)"></mat-checkbox>
         <mat-label>{{field.formulario_campo_nombre}}</mat-label>
         <mat-select [required]="field.formulario_campo_requerido" [formControlName]="field.formulario_campo_nombre">
           <mat-option *ngFor="let option of field.options" [value]="option">{{option}}</mat-option>
@@ -73,14 +73,17 @@
           <img src="assets/img/SVG/upload.svg">
         </button>
         <mat-checkbox *ngIf="!isMobileDevice()" matSuffix [formControl]="myFormCheck.get(field.formulario_campo_nombre)"
-          matTooltip="Tomar en campo" style="float:right" (input)="formInputChange($event,field.formulario_campo_nombre)"></mat-checkbox>
+          matTooltip="Tomar en campo" style="float:right"
+          (input)="formInputChange($event,field.formulario_campo_nombre)"></mat-checkbox>
         <input hidden (change)="onFileSelected($event,field.formulario_campo_nombre)" #fileInput type="file">
-        <span class="file-name">{{this.fileInput.value.split('\\').pop()}}</span>
+        <span class="file-name" *ngIf="!editRecord">{{this.fileInput.value.split('\\').pop()}}</span>
+        <span class="file-name" *ngIf="editRecord">{{
+          existingDataForm.get(field.formulario_campo_nombre).value.split('/').pop()}}</span>
       </div>
 
       <div *ngIf="field.type=='relation'">
 
-        <mat-expansion-panel class="panel">
+        <mat-expansion-panel class="panel" (opened)="isLastPage(field.formulario_campo_nombre)">
           <mat-expansion-panel-header>{{field.formulario_campo_nombre}}</mat-expansion-panel-header>
           <ng-container
             *ngFor="let page of (field.formulario_campo_nombre=='Residencial'?residencialFormGroup:noResidencialFormGroup); let i = index">
@@ -98,11 +101,11 @@
 
                   <input *ngIf="fieldUn.formulario_campo_nombre =='Actividad Económica'" matInput
                     [required]="fieldUn.formulario_campo_requerido" [type]="fieldUn.type"
-                    [formControlName]="fieldUn.formulario_campo_nombre"
-                    [matAutocomplete]="fieldUn.formulario_campo_nombre == 'Actividad Económica'?economicActivity:null"
+                    [formControlName]="fieldUn.formulario_campo_nombre" [matAutocomplete]="economicActivity"
                     (input)="formInputChange($event,fieldUn.formulario_campo_nombre)" />
 
-                  <mat-autocomplete #economicActivity="matAutocomplete" [displayWith]="displayCiiu.bind(this)">
+                  <mat-autocomplete #economicActivity="matAutocomplete"
+                    [displayWith]="displayCiiuDescription.bind(this)">
                     <mat-option *ngFor="let option of ciiuFilteredOptions" [value]="option.Ciiu_Codigo">
                       {{option.Ciiu_DescripcionActividad}}
                     </mat-option>
@@ -121,12 +124,15 @@
 
             </div>
           </ng-container>
-          <mat-icon matTooltip="Adicionar unidad"
-            (click)="createActiveUn(field.formulario_campo_relacion,field['fieldsRelation'],field.formulario_campo_nombre)"
+          <mat-icon matTooltip="Adicionar unidad" *ngIf="isPaginatorLastPage"
+            (click)="createFormUn(field.formulario_campo_relacion,field['fieldsRelation'],field.formulario_campo_nombre)"
             class="add-icon">add_circle</mat-icon>
+          <mat-icon matTooltip="Editar unidad" *ngIf="editRecord && !isPaginatorLastPage"
+            (click)="updateUnits(field.formulario_campo_nombre)" class="add-icon">edit</mat-icon>
           <mat-paginator hidePageSize="true"
             [length]="field.formulario_campo_nombre=='Residencial'?residencialFormGroup.length:noResidencialFormGroup.length"
-            [pageSize]="1" (page)="changePage($event, field.formulario_campo_nombre)">
+            [pageSize]="1"
+            (page)="changePage($event, field.formulario_campo_nombre); isLastPage(field.formulario_campo_nombre)">
           </mat-paginator>
         </mat-expansion-panel>
       </div>
@@ -138,10 +144,13 @@
     </mat-form-field>
 
   </div>
-</mat-dialog-content>
-<mat-dialog-actions *ngIf="myFormNewOrEdit.get('newRecord').value">
 
-  <button  class="my-button" *ngIf="usuarioRol=='Reconocedor'" mat-raised-button type="submit" (click)="createActive()" cdkFocusInitial
+</mat-dialog-content>
+<mat-dialog-actions *ngIf="newRecord || editRecord">
+
+  <button class="my-button" *ngIf="newRecord" mat-raised-button type="submit" (click)="createForm()" cdkFocusInitial
     matTooltip="Envía la encuesta con los datos ingresados">Enviar
     encuesta</button>
+  <button class="my-button" *ngIf="editRecord" mat-raised-button type="submit" (click)="updateFormAttributes()"
+    cdkFocusInitial matTooltip="Envía la encuesta con los datos ingresados">Confirmar</button>
 </mat-dialog-actions>

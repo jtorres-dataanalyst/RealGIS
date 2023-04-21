@@ -8,21 +8,17 @@ export class GeocodeService {
 
   constructor(private http: HttpClient) { }
 
-  geocodeAddress(address: string){
-  const params = new HttpParams()
-  .set('f', "json")
-  .set('city', "Riohacha")
-  .set('address', address)
-  .set('category', "Address")
-  .set('countryCode', "COL")
-  .set('sourceCountry', "COL")
-  .set('maxLocations', 3);
+  geocodeAddress(address: string) {
+    const params = new HttpParams()
+      .set('f', "json")
+      .set('city', "Riohacha")
+      .set('address', address)
+      .set('category', "Address")
+      .set('countryCode', "COL")
+      .set('sourceCountry', "COL")
+      .set('maxLocations', 3);
 
-const url = "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates";
-  return this.http.get(url, {params});
+    const url = "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates";
+    return this.http.get(url, { params });
+  }
 }
-
-
-
-}
-

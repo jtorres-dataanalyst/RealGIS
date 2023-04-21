@@ -71,7 +71,7 @@ export class HeaderComponent {
   getPrediosLayer() {
     const view = this.mapService.getViewMap();
     const foundLayer = view.map.allLayers.find(function (layer) {
-      return layer.title.toLowerCase().includes('predios');
+      return layer.title.toLowerCase().includes('predios') && layer.type === 'feature';
     });
     return foundLayer
   }
@@ -82,7 +82,6 @@ export class HeaderComponent {
       this.eventoClick.remove()
       return
     }
-    console.log('hello')
     const layer = this.getPrediosLayer()
     //@ts-ignore
     layer.outFields = ["*"];
