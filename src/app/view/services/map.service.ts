@@ -355,11 +355,11 @@ export class MapService {
 
     Object.assign(todos, industriales, construccion, distribucion, transporte, hoteleria, comunicaciones, servicioTecnico, educacion, salud, culturales, financieras, estatales, comidas, serviciosGenerales, tiendas, distribucion, rurales)
     let labels = [];
-    
+
     let uniqueRenderer = new UniqueValueRenderer({
       field: 'oferta_ciiu_1',
-      legendOptions : {
-        title:'Actividad económica'
+      legendOptions: {
+        title: 'Actividad económica'
       }
     });
 
@@ -368,7 +368,7 @@ export class MapService {
     function generateSymbology(ciiu, labels) {                                           //funcion de asiganción de simbolos
       ciiu = ciiu.toString();
 
-      let generateIcons = (ciiu, iconName) => {                 
+      let generateIcons = (ciiu, iconName) => {
 
         let icon = new WebStyleSymbol({
           name: iconName,
@@ -426,42 +426,42 @@ export class MapService {
       }
     }
 
-    const popupSingles = {
+    const popUpSinglesOferta = {
       title: "Empresa:  {oferta_razon_social}",
       content: [{
         type: "fields", // FieldsContentElement
         fieldInfos: popUpFields
       },]
     }
+    // const popUpDemanda = {
+    //   title: "Intereses:  {intereses}",
+    //   content: [
+    //     {
+    //       type: "fields", // FieldsContentElement
+    //       fieldInfos: demandaPopUpFileds
+    //     },]
+    // }
     const popUpDemanda = {
-      title: "Intereses:  {intereses}",
+      title: "Intereses:  {demanda_interes}",
       content: [
-    {
-      type: "fields", // FieldsContentElement
-      fieldInfos: demandaPopUpFileds
-    },]
-  }
-  const popUpDemandaReference = {
-    title: "Intereses:  {demanda_interes}",
-    content: [
-  {
-    type: "fields", // FieldsContentElement
-    fieldInfos: demandaReferencePopUpFileds
-  },]
-    
-    
-  }
+        {
+          type: "fields", // FieldsContentElement
+          fieldInfos: demandaReferencePopUpFileds
+        },]
+
+
+    }
     let ofertaFeatureLayer = new FeatureLayer({                                                                                                   //Llamado del feature 
       url: 'https://gisrealidad5.com/server/rest/services/oferta_CCH_esquemaPublic/MapServer/0',
-      popupTemplate: popupSingles
+      popupTemplate: popUpSinglesOferta
     });
-    let testReferenceDemanda = new FeatureLayer({
-      url: 'https://gisrealidad5.com/server/rest/services/referencia_a_demanda/MapServer/0',
-      popupTemplate: popUpDemandaReference
+    let demandaFeatureLayer = new FeatureLayer({
+      url: 'https://gisrealidad5.com/server/rest/services/layer_demanda/MapServer/0',
+      popupTemplate: popUpDemanda
 
     })
 
-    testReferenceDemanda.renderer = {
+    demandaFeatureLayer.renderer = {
       type: "simple",  // autocasts as new SimpleRenderer()
       //@ts-ignore 
       symbol: {
@@ -475,43 +475,39 @@ export class MapService {
       }
     };
 
-    const demographicGroupLayer = new GroupLayer({
-      title: "Entidades",
+    const ofertaDemandaGroupLayer = new GroupLayer({
+      title: "Oferta y Demanda",
       visible: true,
       //visibilityMode: "exclusive",
-      layers: [ofertaFeatureLayer, testReferenceDemanda],
+      layers: [ofertaFeatureLayer, demandaFeatureLayer],
       opacity: 0.75
     });
-
-
-    
 
     let query = ofertaFeatureLayer.createQuery();                                                                                                                       //Cursor para recorrer los atributos de la capa 
     query.where = 'oferta_ciiu_1 is not null';
     query.outFields = ['oferta_ciiu1_des', 'oferta_ciiu_1'];
 
     ofertaFeatureLayer.queryFeatures(query).then((response) => {
-      for (let i = 0; i < response.features.length; i++) {
+      const labels = [];
+      const ciius = [];
 
-        let leyend = response.features[i].attributes.oferta_ciiu1_des;
-        let ciiu = response.features[i].attributes.oferta_ciiu_1;
+      response.features.forEach((feature) => {
+        const legend = feature.attributes.oferta_ciiu1_des;
+        const ciiu = feature.attributes.oferta_ciiu_1;
 
-        if (!labels.includes(leyend)) {
-          labels.push(leyend);
+        if (!labels.includes(legend)) {
+          labels.push(legend);
         }
         if (!ciius.includes(ciiu.toString())) {
-          ciius.push(ciiu.toString());                                                                                                           //preparación de los datos a asignar
+          ciius.push(ciiu.toString());
         }
-
-      }
+      });
 
       for (let i = 0; i < ciius.length; i++) {
         generateSymbology(ciius[i], labels[i]);                                                                                                 // envio de los datos a la fucnion de simbolización 
       }
 
       ofertaFeatureLayer.renderer = uniqueRenderer;
-     // testFeatureDemandaLayer.renderer = {
-                                                                                                       // Asignación del renderizador al Feature
 
       //@ts-ignore
       ofertaFeatureLayer.featureReduction = {
@@ -528,7 +524,6 @@ export class MapService {
         popupTemplate: {
           title: "{oferta_ciiu1_des}",
           content: [{
-
             type: "text",
             //@ts-ignore
             text: "Este clúster representa a {cluster_count} entidades."
@@ -560,8 +555,6 @@ export class MapService {
                 }
                 return {
                     type: 'media',
-                    // title : 'The title for all media in the element,
-                    // description : '',
                     attributes : clases,  // replace this dictionary with your own key-value pairs,
                     mediaInfos: [{
                         type : 'columnchart', //linechart | barchart | piechart | columnchart
@@ -627,7 +620,6 @@ export class MapService {
                   
                 `,
               title: "Diagrama de torta"
-
             }
           }, {
 
@@ -649,37 +641,36 @@ export class MapService {
 
     });
     ofertaFeatureLayer.title = "Oferta";
-    //this.mapView.map.add(ofertaFeatureLayer);    //   Adición del feature al mapa
-
-   // this.mapView.map.add(testFeatureDemandaLayer,1);
-    this.mapView.map.layers.add(demographicGroupLayer);
+    demandaFeatureLayer.title = "Demanda"
+    this.mapView.map.layers.add(ofertaDemandaGroupLayer);
 
 
-    reactiveUtils.when(()=> this.mapView.stationary === true, () =>{
-  
-      let scaleCluster = 6300000/this.mapView.scale+"px"
-   
-  //@ts-ignore
-  testReferenceDemanda.featureReduction={
-    type:"cluster",
-    clusterRadius: 50,
-    //@ts-ignore    
-    clusterMaxSize: scaleCluster,
-    //@ts-ignore    
-    clusterMinSize:scaleCluster,
-      
+    reactiveUtils.when(() => this.mapView.stationary === true, () => {
+      let scaleCluster = 5000 / (this.mapView.scale/100) * 37.795275591 +'px'
+      // let scaleCluster = (this.mapView.scale/100 * scaleMultiplier)*37.795275591 +'px';
+      console.log(scaleCluster)
+
       //@ts-ignore
+      demandaFeatureLayer.featureReduction = {
+        type: "cluster",
+        clusterRadius: 50,
+        //@ts-ignore    
+        clusterMaxSize: scaleCluster,
+        //@ts-ignore    
+        clusterMinSize: scaleCluster,
+
+        //@ts-ignore
         popupTemplate: {
-          title:"Muestra de demanda",
+          title: "Muestra de demanda",
           content: [{
-            type: "text", 
+            type: "text",
             //@ts-ignore
-          text: "Este clúster representa a {cluster_count} entidades."
-        },{
-          type: "expression",
-          //@ts-ignore
-          expressionInfo: {
-            expression: `
+            text: "Este clúster representa a {cluster_count} entidades."
+          }, {
+            type: "expression",
+            //@ts-ignore
+            expressionInfo: {
+              expression: `
             Expects($aggregatedFeatures,"demanda_ciiu1_des")
             var tamaños = GroupBy($aggregatedFeatures,
             [
@@ -720,17 +711,14 @@ export class MapService {
                   }]
               }
             `,
-            title: "Histograma"
-          }
+              title: "Histograma"
+            }
+          },
+
+          ]
         },
-
-        ]
-        },
-    };
-
-
-
-      return this.mapView.scale})
-
+      };
+      return this.mapView.scale
+    })
   }
 }
