@@ -58,7 +58,7 @@ export class SearchComponent implements OnInit, OnDestroy {
           return layer.title.toLowerCase().includes('captura');
         });
 
-        consulta = `formulario_captura_scene = '${this.nicForm.value.nic}'`
+        consulta = `formulario_captura_scene = '${this.nicForm.value.nic}' AND formulario_id =${environment.formId}`
         layerCaptura.sublayers.items[0].queryFeatures({
           returnGeometry: true,
           outFields: ["*"],
