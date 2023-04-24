@@ -60,16 +60,16 @@ export class SearchComponent implements OnInit, OnDestroy {
       case 0:
 
         const layerOferta = this.layers.find(function (layer) {
-          return layer.title.toLowerCase().includes('oferta');
+          return layer.title.toLowerCase().includes('oferta') && layer.type === 'feature';
         });
         const layerDemanda = this.layers.find(function (layer) {
-          return layer.title.toLowerCase().includes('demanda');
+          return layer.title.toLowerCase().includes('demanda') && layer.type === 'feature';
         });
 
         const observePalabraClave = this.observatorioForm.value.palabraClave.toLowerCase();
 
         const consulta_oferta = `Lower(oferta_ciiu1_des) LIKE '%${observePalabraClave}%' OR Lower(oferta_ciiu2_des) LIKE '%${observePalabraClave}%' OR Lower(oferta_ciiu3_des) LIKE '%${observePalabraClave}%' OR Lower(oferta_ciiu4_des) LIKE '%${observePalabraClave}%'`;
-        const consulta_demanda = `Lower(demanda_interes) LIKE '%${observePalabraClave}%' OR Lower( demanda_ciiu1_des) LIKE '%${observePalabraClave}%'`;
+        const consulta_demanda = `Lower(intereses) LIKE '%${observePalabraClave}%' OR Lower( demanda_ciiu1_des) LIKE '%${observePalabraClave}%'`;
 
         layerOferta.queryFeatures({
           returnGeometry: true,

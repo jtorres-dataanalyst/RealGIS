@@ -647,9 +647,6 @@ export class MapService {
 
     reactiveUtils.when(() => this.mapView.stationary === true, () => {
       let scaleCluster = 5000 / (this.mapView.scale/100) * 37.795275591 +'px'
-      // let scaleCluster = (this.mapView.scale/100 * scaleMultiplier)*37.795275591 +'px';
-      console.log(scaleCluster)
-
       //@ts-ignore
       demandaFeatureLayer.featureReduction = {
         type: "cluster",
