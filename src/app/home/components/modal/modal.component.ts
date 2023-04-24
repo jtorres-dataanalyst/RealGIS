@@ -329,11 +329,14 @@ export class ModalComponent implements OnInit {
   }
   // this handles the change on matcheckbox elements when user selects the "tomar en campo option"
   onCheckboxChange(event, controlName) {
-    if (event.checked) {
-      this.editRecord ? this.existingDataForm.get(controlName).disable() : this.myForm.get(controlName).disable();
+    const formGroup = this.editRecord ? this.existingDataForm : this.myForm;
+    const control = formGroup.get(controlName);
 
+    if (event.checked) {
+      control.disable();
+      if (this.editRecord) control.reset();
     } else {
-      this.editRecord ? this.existingDataForm.get(controlName).enable() : this.myForm.get(controlName).enable();
+      control.enable();
     }
   }
 
