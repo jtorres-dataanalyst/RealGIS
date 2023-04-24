@@ -56,7 +56,7 @@
         <mat-select [required]="field.formulario_campo_requerido" [formControlName]="field.formulario_campo_nombre">
           <mat-option *ngFor="let option of field.options" [value]="option">{{option}}</mat-option>
         </mat-select>
-        <mat-icon matSuffix *ngIf="editRecord">circle</mat-icon>
+        <mat-icon matSuffix *ngIf="editRecord && isMobileDevice()">circle</mat-icon>
       </mat-form-field>
 
       <mat-form-field *ngIf="field.type=='date'" appearance="outline">
@@ -69,7 +69,7 @@
 
         <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
         <mat-datepicker #picker></mat-datepicker>
-        <mat-icon matSuffix *ngIf="editRecord">circle</mat-icon>
+        <mat-icon matSuffix *ngIf="editRecord && isMobileDevice()">circle</mat-icon>
       </mat-form-field>
 
       <div class="fileContainer" *ngIf="field.type=='file'">
@@ -84,7 +84,7 @@
         <span class="file-name" *ngIf="!editRecord">{{this.fileInput.value.split('\\').pop()}}</span>
         <span class="file-name" *ngIf="editRecord">{{
           existingDataForm.get(field.formulario_campo_nombre).value.split('/').pop()}}</span>
-        <mat-icon matSuffix *ngIf="editRecord">circle</mat-icon>
+        <mat-icon matSuffix *ngIf="editRecord && isMobileDevice()">circle</mat-icon>
       </div>
 
       <div *ngIf="field.type=='relation'">
