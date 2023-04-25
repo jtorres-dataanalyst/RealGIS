@@ -69,7 +69,7 @@ export class SearchComponent implements OnInit, OnDestroy {
         const observePalabraClave = this.observatorioForm.value.palabraClave.toLowerCase();
 
         const consulta_oferta = `Lower(oferta_ciiu1_des) LIKE '%${observePalabraClave}%' OR Lower(oferta_ciiu2_des) LIKE '%${observePalabraClave}%' OR Lower(oferta_ciiu3_des) LIKE '%${observePalabraClave}%' OR Lower(oferta_ciiu4_des) LIKE '%${observePalabraClave}%'`;
-        const consulta_demanda = `Lower(intereses) LIKE '%${observePalabraClave}%' OR Lower( demanda_ciiu1_des) LIKE '%${observePalabraClave}%'`;
+        const consulta_demanda = `Lower(interes) LIKE '%${observePalabraClave}%' OR Lower(descripcion_ciiu) LIKE '%${observePalabraClave}%'`;
 
         layerOferta.queryFeatures({
           returnGeometry: true,

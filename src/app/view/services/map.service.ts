@@ -43,6 +43,7 @@ export class MapService {
   showPano: boolean = false;
   currentScene: any;
   currentSceneCoordinates: [number, number];
+  demandaClusterSize: any
 
   constructor(
     private activeService: ActiveService,
@@ -433,16 +434,9 @@ export class MapService {
         fieldInfos: popUpFields
       },]
     }
-    // const popUpDemanda = {
-    //   title: "Intereses:  {intereses}",
-    //   content: [
-    //     {
-    //       type: "fields", // FieldsContentElement
-    //       fieldInfos: demandaPopUpFileds
-    //     },]
-    // }
+
     const popUpDemanda = {
-      title: "Intereses:  {demanda_interes}",
+      title: "Interes:  {descripcion_ciiu}",
       content: [
         {
           type: "fields", // FieldsContentElement
@@ -456,7 +450,7 @@ export class MapService {
       popupTemplate: popUpSinglesOferta
     });
     let demandaFeatureLayer = new FeatureLayer({
-      url: 'https://gisrealidad5.com/server/rest/services/layer_demanda/MapServer/0',
+      url: 'https://gisrealidad5.com/server/rest/services/demanda_cch/MapServer/0',
       popupTemplate: popUpDemanda
 
     })
@@ -479,7 +473,7 @@ export class MapService {
       title: "Oferta y Demanda",
       visible: true,
       //visibilityMode: "exclusive",
-      layers: [ofertaFeatureLayer, demandaFeatureLayer],
+      layers: [demandaFeatureLayer, ofertaFeatureLayer],
       opacity: 0.75
     });
 
@@ -646,76 +640,25 @@ export class MapService {
 
 
     reactiveUtils.when(() => this.mapView.stationary === true, () => {
-      let scaleCluster = 5000 / (this.mapView.scale/100) * 37.795275591 +'px'
-      //@ts-ignore
+      let demandaClusterSize = 1500 / (this.mapView.scale / 100) * 37.795275591 + 'px'
+
       demandaFeatureLayer.featureReduction = {
         type: "cluster",
         clusterRadius: 50,
-        //@ts-ignore    
-        clusterMaxSize: scaleCluster,
-        //@ts-ignore    
-        clusterMinSize: scaleCluster,
-
         //@ts-ignore
+        clusterMaxSize: demandaClusterSize,
+        //@ts-ignore
+        clusterMinSize: demandaClusterSize,
+
         popupTemplate: {
           title: "Muestra de demanda",
           content: [{
             type: "text",
             //@ts-ignore
             text: "Este clúster representa a {cluster_count} entidades."
-          }, {
-            type: "expression",
-            //@ts-ignore
-            expressionInfo: {
-              expression: `
-            Expects($aggregatedFeatures,"demanda_ciiu1_des")
-            var tamaños = GroupBy($aggregatedFeatures,
-            [
-                {name:"type", expression:'demanda_ciiu1_des'},
-                ],
-                [{name:'num_features', expression:'1', statistic:'COUNT'}
-                    ]
-                );
-            var clases = {}
-            var fields = []
-            var ordenado = OrderBy(tamaños, 'num_features DESC');
-            for (var i in ordenado){
-                if (i.type == Null){
-                    clases['NULL']=i.num_features;
-                    push(fields,'NULL');
-                }else{
-                clases[text(i.type)]=i.num_features;
-                push(fields,i.type);
-                }
-                
-                
-            }
-            return {
-                type: 'media',
-                // title : 'The title for all media in the element,
-                // description : '',
-                attributes : clases,  // replace this dictionary with your own key-value pairs,
-                mediaInfos: [{
-                    type : 'columnchart', //linechart | barchart | piechart | columnchart
-                   // title : 'Actividades comerciales Demandadas',
-                    color: 'blue',
-                    // caption : '',
-                    altText : '', //altText will be read by screen readers
-                    value : {
-                      fields: fields,  // choose what attributes to use in the chart
-                      //normalizeField : '',  // the name of the attribute to normalize by or value 
-                    }	  
-                  }]
-              }
-            `,
-              title: "Histograma"
-            }
-          },
-
-          ]
+          }]
         },
       };
-      return this.mapView.scale
     })
   }
 }
