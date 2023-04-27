@@ -1,32 +1,66 @@
 .mat-paginator-page-size-label,
 .mat-paginator-range-label {
-    font-size: 14px;
+  font-size: 12px;
 }
 
 /* Change the font family and color of the panel headers */
 .mat-expansion-panel-header {
-    font-family: 'Open Sans', sans-serif;
-    font-weight: 500;
-    color: #333;
-    border-bottom: 1px solid #ddd;
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 500;
 }
 
-  .label {
-    display: inline-block;
-    width: 120px;
-    color: #4285f4; /* blue color from the palette */
-  }
-  
-  .value {
-    display: inline-block;
-    color: #333; /* default text color */
-  }
-  
-  .value.accent {
-    color: #fbbc05; /* orange accent color from the palette */
-  }
+.mat-expansion-panel-body {
+  padding: 0 24px 16px !important;
+}
 
-  .yellow-circle{
-    color:yellow;
-    padding-right: 5px;
-  }
+/* search input styles */
+.input-container {
+  display: flex;
+  align-items: center;
+  border: 1px solid #264b84;
+  border-radius: 4px;
+  padding: 8px;
+  margin: 5px;
+}
+
+.nic-filter {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 14px;
+}
+
+.material-icons {
+  font-size: 24px;
+  color: #555;
+}
+
+/* table styles */
+table {
+  width: 100%;
+}
+
+th {
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+td {
+  background-color: #fff;
+  color: #333;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.center-data {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.button-container{
+  display: flex;
+  align-items: center;
+}

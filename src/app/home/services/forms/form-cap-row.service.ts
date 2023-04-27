@@ -32,8 +32,8 @@ export class FormCapRowService {
   }
 
 
-  getFormularioCapturaCampoByFormId(formulario_captura_id): Observable<FormCapRow> {
-    return this.http.post<FormCapRow>(this.apiURL + '/getformulario_captura_campo', JSON.stringify(formulario_captura_id), this.httpOptions)
+  getFormularioCapturaCampoByFormId(formulario_captura_id): Observable<[FormCapRow]> {
+    return this.http.post<[FormCapRow]>(this.apiURL + '/getformulario_captura_campo', JSON.stringify(formulario_captura_id), this.httpOptions)
       .pipe(
         retry(1),
         catchError(this.handleError)

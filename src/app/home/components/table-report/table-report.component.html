@@ -1,83 +1,56 @@
 <app-title-bar [title]='"VISTA TABULAR"' [icon]="'assets/img/SVG/formIcon.svg'"></app-title-bar>
-<mat-accordion>
-    <mat-expansion-panel
-        *ngFor="let object of list  | slice: pageIndex * pageSize : (pageIndex + 1) * pageSize; let i = index"
-        [expanded]="expandedPanel === i" (expandedChange)="togglePanel(i)">
+
+<div class="input-container">
+    <input type="text" placeholder="Busqueda por NIC" (input)="filterPanels($event.target.value)" class="nic-filter">
+    <mat-icon matSuffix>search</mat-icon>
+</div>
+
+<mat-accordion #accordion="matAccordion">
+    <mat-expansion-panel class="remove-mat-expansion-panel-padding"
+        *ngFor="let object of filteredList   | slice: pageIndex * pageSize : (pageIndex + 1) * pageSize; let i = index"
+        [expanded]="expandedPanel === i" (expandedChange)="togglePanel(i, object.formulario_captura_id, $event)">
         <mat-expansion-panel-header>
-           
+
             <mat-panel-title>
-                <mat-icon [ngClass]="object.formulario_captura_estado===1?'yellow-circle':''">circle</mat-icon>
+                <mat-icon [ngStyle]="{'color':setClass(object.formulario_captura_estado_capt)}">circle</mat-icon>
                 NIC : {{ object.formulario_captura_scene }}
+
             </mat-panel-title>
-            
+
         </mat-expansion-panel-header>
 
-        <ul>
-            <li>
-                <span class="label">Usuario_realgisid:</span>
-                <span class="value accent">{{ object.Usuario_realgisid }}</span>
-            </li>
-            <li>
-                <span class="label">Altitud:</span>
-                <span class="value">{{ object.formulario_captura_altitud }}</span>
-            </li>
-            <li>
-                <span class="label">Estado:</span>
-                <span class="value">{{ object.formulario_captura_estado }}</span>
-            </li>
-            <li>
-                <span class="label">Fecha:</span>
-                <span class="value">{{ object.formulario_captura_fecha }}</span>
-            </li>
-            <li>
-                <span class="label">Fecha de creación:</span>
-                <span class="value">{{ object.formulario_captura_fecha_creacion }}</span>
-            </li>
-            <li>
-                <span class="label">Fecha de modificación:</span>
-                <span class="value">{{ object.formulario_captura_fecha_modificacion }}</span>
-            </li>
-            <li>
-                <span class="label">ID:</span>
-                <span class="value">{{ object.formulario_captura_id }}</span>
-            </li>
-            <li>
-                <span class="label">Latitud:</span>
-                <span class="value">{{ object.formulario_captura_latitud }}</span>
-            </li>
-            <li>
-                <span class="label">Longitud:</span>
-                <span class="value">{{ object.formulario_captura_longitud }}</span>
-            </li>
-            <li>
-                <span class="label">Observación:</span>
-                <span class="value">{{ object.formulario_captura_observacion }}</span>
-            </li>
-            <li>
-                <span class="label">Scene:</span>
-                <span class="value">{{ object.formulario_captura_scene }}</span>
-            </li>
-            <li>
-                <span class="label">Usuario de creación:</span>
-                <span class="value">{{ object.formulario_captura_usuario_creacion }}</span>
-            </li>
-            <li>
-                <span class="label">Usuario de modificación:</span>
-                <span class="value">{{ object.formulario_captura_usuario_modificacion }}</span>
-            </li>
-            <li>
-                <span class="label">X:</span>
-                <span class="value">{{ object.formulario_captura_x }}</span>
-            </li>
-            <li>
-                <span class="label">Y:</span>
-                <span class="value">{{ object.formulario_captura_y }}</span>
-            </li>
-        </ul>
+        <table>
+            <tr>
+                <th>Atributo</th>
+                <th>Valor</th>
+                <th>Revisar</th>
+                <th> Observacion</th>
+            </tr>
+            <tr *ngFor="let data of formData">
+                <td>{{ data.formulario_campo_nombre }}</td>
+                <td>
+                    <span [ngSwitch]="isValidUrl(data.formulario_captura_campo_valor)">
+                        <ng-container *ngSwitchCase="true">
+                            <a href="{{data.formulario_captura_campo_valor }}" target="_blank">Ver</a>
+                        </ng-container>
+                        <ng-container *ngSwitchDefault>
+                            {{ data.formulario_captura_campo_valor }}
+                        </ng-container>
+                    </span>
+                </td>
+                <td class="center-data"><mat-checkbox [formControl]="approval.get(data.formulario_campo_nombre)"
+                        (change)="onCheckBoxChange($event, data.formulario_campo_nombre)"></mat-checkbox></td>
+                <td> <input type="text" [formControl]="observation.get(data.formulario_campo_nombre)"></td>
+            </tr>
+        </table>
+        <div  class="button-container"> <button mat-stroked-button (click)="approveForm(object.formulario_captura_id)"> <span
+                    *ngIf="!correctionNeeded()">Aprobar</span> <span *ngIf="correctionNeeded()">Enviar
+                    correcciones</span></button>
+            <!-- <button> Editar</button> --></div>
 
     </mat-expansion-panel>
 </mat-accordion>
 
 <mat-paginator [length]="length" [pageSize]="pageSize" [pageIndex]="pageIndex" [pageSizeOptions]="[5, 10, 25, 50]"
-    (page)="onPageChange($event)">
+    (page)="onPageChange($event); accordion.closeAll()">
 </mat-paginator>

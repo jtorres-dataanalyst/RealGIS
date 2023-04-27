@@ -11,11 +11,11 @@
       *ngIf="loginService.getUserRol()=='Reconocedor'" [disabled]="isDialogOpened">
       <img id="iconForm" [class]="listeningClick?'icon-activated':'icon'" src="assets/img/SVG/formIcon.svg" />
     </button>
-    <!-- <button mat-icon-button matTooltip="Abrir vista tabular" class="widgetButton" 
+    <button mat-icon-button matTooltip="Abrir vista tabular" class="widgetButton" 
     (click)="openDialog('DialogTableReport',tableReport, position['topRight'])"
       *ngIf="loginService.getUserRol()=='Reconocedor'" [disabled]="isDialogOpened">
-      <img id="iconForm" class="icon" src="assets/img/SVG/formIcon.svg" />
-    </button> -->
+      <img id="iconForm" class="icon" src="assets/img/SVG/qualityIcon.svg" />
+    </button>
     <button mat-icon-button matTooltip="Lista de Capas" class="widgetButton"
       (click)="openDialog('DialogLayersList',layerList, position['topRight'])"
       *ngIf="projectEnvironment.modules.layerList && !homeComponent.activatedViewDashboard">

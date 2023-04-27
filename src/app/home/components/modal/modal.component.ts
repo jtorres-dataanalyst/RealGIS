@@ -468,6 +468,7 @@ export class ModalComponent implements OnInit {
         formulario_id: this.formId,
         usuario_realgisId: this.usuarioId,
         formulario_captura_observacion: this.myFormObservacion.value, //Aqui va la observacion de Calidad
+        formulario_captura_estado_captura: 'Creado'
       };
       this.assetService
         .createActive(formDetails)
@@ -502,20 +503,21 @@ export class ModalComponent implements OnInit {
       }
 
     })
-    this.updateFormObservationField()
+    this.updateFormCaptura()
     this.displaySnackBar('successEdit')
     this.dialogRef.close()
   }
-  // this method updates the field "observacion" in formulario_captura_table
-  async updateFormObservationField() {
+  // this method updates the field "observacion" and "estado_captura" in formulario_captura table
+  async updateFormCaptura() {
 
     const hashRequest = await this.assetService.getActive(this.formularioCapturaId).toPromise();
     const previous = hashRequest.formulario_captura_observacion;
     const current = this.myFormObservacion.value;
     if (previous !== current) {
-      hashRequest.formulario_captura_observacion = this.myFormObservacion.value
-      this.assetService.updateActive(this.formularioCapturaId, hashRequest).subscribe(response => { console.log(response) })
+      hashRequest.formulario_captura_observacion = current;
     }
+    hashRequest.formulario_captura_estado_captura = 'Corregido';
+    this.assetService.updateActive(this.formularioCapturaId, hashRequest).subscribe(response => { console.log(response) })
   }
 
   // this shows a message when an action is triggered (insert, upadte)

@@ -58,3 +58,7 @@ body {
   --mdc-snackbar-supporting-text-color: black;
   --mdc-snackbar-supporting-text-weight: 500;
 }
+
+.remove-mat-expansion-panel-padding .mat-expansion-panel-content .mat-expansion-panel-body{
+  padding: 0px 8px 0px !important;
+}

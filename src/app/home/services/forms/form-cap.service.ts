@@ -25,8 +25,8 @@ export class AssetService {
   };
 
   // HttpClient API get() method => Fetch active list
-  getAllActives(): Observable<Asset> {
-    return this.http.get<Asset>(this.apiURL + '/getformulariocaptura')
+  getAllActives(): Observable<[Asset]> {
+    return this.http.get<[Asset]>(this.apiURL + '/getformulariocaptura')
       .pipe(
         retry(1),
         catchError(this.handleError)
