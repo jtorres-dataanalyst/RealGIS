@@ -330,7 +330,7 @@ export class MapService {
     })
   }
 
-  addTestSymbologyLayer() {                                                                 //Funcion de simbolizion de una capa
+  addLayers() {                                                                 //Funcion de simbolizion de una capa
     const symbolsData = this.mapSymbols.elements()                                        // contenedor de diccionario de simbologia 
     const rurales = symbolsData.rurales
     const industriales = symbolsData.industriales
@@ -445,14 +445,14 @@ export class MapService {
 
 
     }
-    let ofertaFeatureLayer = new FeatureLayer({                                                                                                   //Llamado del feature 
-      url: 'https://gisrealidad5.com/server/rest/services/oferta_CCH_esquemaPublic/MapServer/0',
+
+    const  ofertaFeatureLayer = new FeatureLayer({                                                                                                   //Llamado del feature 
+      url: 'https://gisrealidad5.com/server/rest/services/oferta/MapServer/3',
       popupTemplate: popUpSinglesOferta
     });
-    let demandaFeatureLayer = new FeatureLayer({
+    const  demandaFeatureLayer = new FeatureLayer({
       url: 'https://gisrealidad5.com/server/rest/services/demanda_cch/MapServer/0',
       popupTemplate: popUpDemanda
-
     })
 
     demandaFeatureLayer.renderer = {

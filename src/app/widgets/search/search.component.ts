@@ -49,6 +49,14 @@ export class SearchComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     this.clear();
   }
+  //this removes accents
+  unaccentAndLower(text) {
+    // Replace accented characters with their unaccented equivalents
+    const unaccentedText = text.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    // Lowercase the unaccented text
+    const lowerText = unaccentedText.toLowerCase();
+    return lowerText;
+  }
 
   searchFeatures() {
     this.searchResults = [];
@@ -66,9 +74,9 @@ export class SearchComponent implements OnInit, OnDestroy {
           return layer.title.toLowerCase().includes('demanda') && layer.type === 'feature';
         });
 
-        const observePalabraClave = this.observatorioForm.value.palabraClave.toLowerCase();
+        const observePalabraClave = this.unaccentAndLower(this.observatorioForm.value.palabraClave);
 
-        const consulta_oferta = `Lower(oferta_ciiu1_des) LIKE '%${observePalabraClave}%' OR Lower(oferta_ciiu2_des) LIKE '%${observePalabraClave}%' OR Lower(oferta_ciiu3_des) LIKE '%${observePalabraClave}%' OR Lower(oferta_ciiu4_des) LIKE '%${observePalabraClave}%'`;
+        const consulta_oferta =  `Lower(oferta_ciiu1_des) LIKE '%${observePalabraClave}%' OR Lower(oferta_ciiu2_des) LIKE '%${observePalabraClave}%' OR Lower(oferta_ciiu3_des) LIKE '%${observePalabraClave}%' OR Lower(oferta_ciiu4_des) LIKE '%${observePalabraClave}%'`;
         const consulta_demanda = `Lower(interes) LIKE '%${observePalabraClave}%' OR Lower(descripcion_ciiu) LIKE '%${observePalabraClave}%'`;
 
         layerOferta.queryFeatures({
