@@ -1,9 +1,5 @@
 .logo {
-  width: 50%;
-  height: auto;
-  border: none;
-  vertical-align: middle;
-  /* background: #264b84; */
+  height: 40px;
 }
 
 .first_spacer {
@@ -26,37 +22,15 @@
 }
 
 .widgetButton+.widgetButton {
-  margin-left: 5px;
+  margin-left: 9px;
 }
 
 .widgetsButtons {
-  overflow-x: scroll;
-  overflow-y: hidden;
-  -ms-overflow-style: none;
-  /* Internet Explorer 10+ */
-  scrollbar-width: none;
-  /* Firefox */
+  /* overflow-x: auto;
+  overflow-y: hidden; */
   display: flex;
-  justify-content: flex-end;
   flex-direction: row;
   margin-right: 8px;
-}
-
-.widgetsButtons::-webkit-scrollbar {
-  display: none;
-  /* Safari and Chrome */
-}
-
-/* .cdk-virtual-scroll-data-source-example .example-viewport .cdk-virtual-scroll-content-wrapper {
-  display: flex;
-  flex-direction: row;
-  width: 440px;
-    height: 38px;
-} */
-
-.scroll-widgets {
-  width: 450px;
-  height: 38px;
 }
 
 .widgetButton {
@@ -66,6 +40,32 @@
   width: 38px;
   height: 38px;
 }
+
+/* @media only screen and (max-width: 768px) {
+  .mat-mdc-icon-button .mat-mdc-button-touch-target{
+    height: 20px !important;
+    width: 20px !important;
+  }
+  .widgetsButtons{
+    overflow-x: scroll;
+    overflow-y: hidden;
+    align-items: center;
+    height: 100%;
+  }
+
+  .widgetButton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .icon {
+    height: 20px !important;
+    width: 20px !important;
+  }
+} */
 
 .widgetButton:hover .icon {
   filter: brightness(130%);

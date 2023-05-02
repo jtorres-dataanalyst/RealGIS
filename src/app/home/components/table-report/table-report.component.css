@@ -63,4 +63,22 @@ a {
 .button-container{
   display: flex;
   align-items: center;
+  justify-content: center;
+  margin-bottom: 3px;
+}
+
+.scrollable{
+  overflow: auto;
+  max-height: 550px;
+}
+
+.menu-container{
+  display: flex;
+  justify-content: space-between; /* Add equal spacing between items */
+  align-items: center;
+}
+
+.item{
+  margin: 0 8px; /* Add small margins around text */
+  color: #4d4d4d; /* Dark gray text color */
 }

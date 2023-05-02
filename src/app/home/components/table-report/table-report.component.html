@@ -1,56 +1,97 @@
-<app-title-bar [title]='"VISTA TABULAR"' [icon]="'assets/img/SVG/formIcon.svg'"></app-title-bar>
+<app-title-bar [title]='"VISTA TABULAR"' [icon]="'assets/img/SVG/qualityIcon.svg'"></app-title-bar>
+<div class="scrollable">
+    <div class="input-container">
+        <input type="text" placeholder="Busqueda por NIC"
+            (input)="filterPanels($event.target.value); accordion.closeAll()" class="nic-filter">
+        <mat-icon matSuffix>search</mat-icon>
+    </div>
 
-<div class="input-container">
-    <input type="text" placeholder="Busqueda por NIC" (input)="filterPanels($event.target.value)" class="nic-filter">
-    <mat-icon matSuffix>search</mat-icon>
+    <mat-accordion #accordion="matAccordion">
+        <mat-expansion-panel class="remove-mat-expansion-panel-padding"
+            *ngFor="let object of filteredList   | slice: pageIndex * pageSize : (pageIndex + 1) * pageSize; let i = index"
+            [expanded]="expandedPanel === i"
+            (expandedChange)="togglePanel(i, object.formulario_captura_id, object.formulario_captura_scene, $event)">
+            <mat-expansion-panel-header>
+
+                <mat-panel-title>
+                    <mat-icon [ngStyle]="{'color':setClass(object.formulario_captura_estado_captura)}">circle</mat-icon>
+                    NIC : {{ object.formulario_captura_scene }}
+
+                </mat-panel-title>
+
+            </mat-expansion-panel-header>
+
+            <table>
+                <tr>
+                    <th>Atributo</th>
+                    <th>Valor</th>
+                    <th>Revisar</th>
+                    <th> Observacion</th>
+                </tr>
+                <tr *ngFor="let data of formData">
+                    <td>{{ data.formulario_campo_nombre }}</td>
+                    <td>
+                        <span [ngSwitch]="isValidUrl(data.formulario_captura_campo_valor)">
+                            <ng-container *ngSwitchCase="true">
+                                <a href="{{data.formulario_captura_campo_valor }}" target="_blank">Ver</a>
+                            </ng-container>
+                            <ng-container *ngSwitchDefault>
+
+                                <span *ngIf="data.formulario_campo_nombre === 'Residencial'">
+                                    <mat-icon matTooltip="Ver información unidades"
+                                        [matMenuTriggerFor]="menuRes">remove_red_eye
+                                    </mat-icon>
+                                </span>
+                                <span *ngIf="data.formulario_campo_nombre === 'No Residencial'">
+                                    <mat-icon matTooltip="Ver información unidades"
+                                        [matMenuTriggerFor]="menuNoRes">remove_red_eye
+                                    </mat-icon>
+                                </span>
+                                <span
+                                    *ngIf="data.formulario_campo_nombre !== 'Residencial' && data.formulario_campo_nombre !== 'No Residencial'">{{
+                                    data.formulario_captura_campo_valor }}</span>
+                            </ng-container>
+                        </span>
+                    </td>
+                    <td class="center-data"><mat-checkbox [formControl]="approval.get(data.formulario_campo_nombre)"
+                            (change)="onCheckBoxChange($event, data.formulario_campo_nombre)"></mat-checkbox></td>
+                    <td> <input type="text" [formControl]="observation.get(data.formulario_campo_nombre)"></td>
+                </tr>
+            </table>
+            <div class="button-container"> <button mat-stroked-button
+                    (click)="approveForm(object.formulario_captura_id); accordion.closeAll()">
+                    <span *ngIf="!correctionNeeded()">Aprobar</span> <span *ngIf="correctionNeeded()">Enviar
+                        correcciones</span></button>
+                <!-- <button> Editar</button> --></div>
+
+        </mat-expansion-panel>
+    </mat-accordion>
+
+    <mat-paginator [length]="length" [pageSize]="pageSize" [pageIndex]="pageIndex" [pageSizeOptions]="[5, 10, 25, 50]"
+        (page)="onPageChange($event); accordion.closeAll()">
+    </mat-paginator>
 </div>
 
-<mat-accordion #accordion="matAccordion">
-    <mat-expansion-panel class="remove-mat-expansion-panel-padding"
-        *ngFor="let object of filteredList   | slice: pageIndex * pageSize : (pageIndex + 1) * pageSize; let i = index"
-        [expanded]="expandedPanel === i" (expandedChange)="togglePanel(i, object.formulario_captura_id, $event)">
-        <mat-expansion-panel-header>
+<mat-menu #menuRes>
+    <div *ngFor="let unit of residencialData | slice: menuResPageIndex :  menuResPageIndex+1 ">
+        <div *ngFor="let data of unit" class="menu-container">
+            <span class="item"> {{data.formulario_campo_nombre}}:</span>
+            <span class="item"> {{data.formulario_captura_campo_valor}}</span>
+        </div>
+    </div>
+    <mat-paginator [length]="residencialData.length" pageSize="1" [pageIndex]="menuResPageIndex"
+        (click)="$event.stopPropagation()" [hidePageSize]="true" (page)="onPageChangeMenu($event,'Residencial')">
+    </mat-paginator>
+</mat-menu>
 
-            <mat-panel-title>
-                <mat-icon [ngStyle]="{'color':setClass(object.formulario_captura_estado_captura)}">circle</mat-icon>
-                NIC : {{ object.formulario_captura_scene }}
-
-            </mat-panel-title>
-
-        </mat-expansion-panel-header>
-
-        <table>
-            <tr>
-                <th>Atributo</th>
-                <th>Valor</th>
-                <th>Revisar</th>
-                <th> Observacion</th>
-            </tr>
-            <tr *ngFor="let data of formData">
-                <td>{{ data.formulario_campo_nombre }}</td>
-                <td>
-                    <span [ngSwitch]="isValidUrl(data.formulario_captura_campo_valor)">
-                        <ng-container *ngSwitchCase="true">
-                            <a href="{{data.formulario_captura_campo_valor }}" target="_blank">Ver</a>
-                        </ng-container>
-                        <ng-container *ngSwitchDefault>
-                            {{ data.formulario_captura_campo_valor }}
-                        </ng-container>
-                    </span>
-                </td>
-                <td class="center-data"><mat-checkbox [formControl]="approval.get(data.formulario_campo_nombre)"
-                        (change)="onCheckBoxChange($event, data.formulario_campo_nombre)"></mat-checkbox></td>
-                <td> <input type="text" [formControl]="observation.get(data.formulario_campo_nombre)"></td>
-            </tr>
-        </table>
-        <div  class="button-container"> <button mat-stroked-button (click)="approveForm(object.formulario_captura_id)"> <span
-                    *ngIf="!correctionNeeded()">Aprobar</span> <span *ngIf="correctionNeeded()">Enviar
-                    correcciones</span></button>
-            <!-- <button> Editar</button> --></div>
-
-    </mat-expansion-panel>
-</mat-accordion>
-
-<mat-paginator [length]="length" [pageSize]="pageSize" [pageIndex]="pageIndex" [pageSizeOptions]="[5, 10, 25, 50]"
-    (page)="onPageChange($event); accordion.closeAll()">
-</mat-paginator>
+<mat-menu #menuNoRes>
+    <div *ngFor="let unit of noResidencialData | slice: menuNoResPageIndex :  menuNoResPageIndex+1 ">
+        <div *ngFor="let data of unit" class="menu-container">
+            <span class="item"> {{data.formulario_campo_nombre}}:</span>
+            <span class="item"> {{data.formulario_captura_campo_valor}}</span>
+        </div>
+    </div>
+    <mat-paginator [length]="noResidencialData.length" pageSize="1" [pageIndex]="menuNoResPageIndex"
+        (click)="$event.stopPropagation()" [hidePageSize]="true" (page)="onPageChangeMenu($event, 'No Residencial')">
+    </mat-paginator>
+</mat-menu>
