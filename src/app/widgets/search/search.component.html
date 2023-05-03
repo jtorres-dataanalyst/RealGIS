@@ -89,6 +89,10 @@
           <mat-icon>more_horiz</mat-icon>
         </button>
         <mat-menu #menuNic="matMenu">
+          <button mat-menu-item (click)="editForm(resultNic)">
+            <mat-icon>edit</mat-icon>
+            <span>Editar</span>
+          </button>
           <button mat-menu-item (click)="viewAttributesFeature(resultNic)">
             <mat-icon>table_rows</mat-icon>
             <span>Ver Atributos</span>

@@ -205,7 +205,7 @@ export class ModalComponent implements OnInit {
     return userAgent.includes('mobile') || userAgent.includes('tablet');
   }
   //get every field in the specified form and creates the formControl
-  async getFields(formId: number, formGroup): Promise<any[]> {
+  async getFields(formId: any, formGroup): Promise<any[]> {
     const dataField = await this.fieldFormService.getFieldForm({ formulario_id: formId }).toPromise();
     const fieldsArray = dataField['SDTFormularioid'];
     fieldsArray.forEach(element => {

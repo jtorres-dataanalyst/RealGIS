@@ -2,6 +2,9 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { MapService } from "../../view/services/map.service";
 import { environment } from "../../../environments/environment";
+import { ModalComponent } from 'src/app/home/components/modal/modal.component';
+import { MatDialog } from '@angular/material/dialog';
+import { ComponentType } from '@angular/cdk/portal';
 
 @Component({
   selector: 'app-search',
@@ -9,6 +12,8 @@ import { environment } from "../../../environments/environment";
   styleUrls: ['./search.component.css']
 })
 export class SearchComponent implements OnInit, OnDestroy {
+  modal: ComponentType<any> = ModalComponent;
+
   sqlForm = new FormGroup({
     capa: new FormControl('', Validators.required) as any,
     atributo: new FormControl('', Validators.required) as any,
@@ -37,7 +42,7 @@ export class SearchComponent implements OnInit, OnDestroy {
   highlightItem: any;
   validCatastral = false;
 
-  constructor(protected mapService: MapService) { }
+  constructor(protected mapService: MapService, protected dialog: MatDialog) { }
 
   ngOnInit(): void {
     this.layers = this.mapService.getViewMap().map.layers;
@@ -208,4 +213,8 @@ export class SearchComponent implements OnInit, OnDestroy {
     return filteredLayers
   }
 
+  editForm(nic){
+    console.log("click")
+    this.dialog.open(this.modal,{data:nic})
+  }
 }
