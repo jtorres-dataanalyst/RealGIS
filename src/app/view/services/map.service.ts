@@ -454,19 +454,19 @@ export class MapService {
       popupTemplate: popUpDemanda
     })
 
-    demandaFeatureLayer.renderer = {
-      type: "simple",  // autocasts as new SimpleRenderer()
-      //@ts-ignore 
-      symbol: {
-        type: "simple-marker",  // autocasts as new SimpleMarkerSymbol()
-        size: 6,
-        color: [255, 0, 8, 0.45],
-        outline: {  // autocasts as new SimpleLineSymbol()
-          width: 0.5,
-          color: [198, 224, 4, 0.8]
-        }
-      }
-    };
+    // demandaFeatureLayer.renderer = {
+    //   type: "simple",  // autocasts as new SimpleRenderer()
+    //   //@ts-ignore 
+    //   symbol: {
+    //     type: "simple-marker",  // autocasts as new SimpleMarkerSymbol()
+    //     size: 6,
+    //     color: [255, 0, 8, 0.45],
+    //     outline: {  // autocasts as new SimpleLineSymbol()
+    //       width: 0.5,
+    //       color: [198, 224, 4, 0.8]
+    //     }
+    //   }
+    // };
 
     const ofertaDemandaGroupLayer = new GroupLayer({
       title: "Oferta y Demanda",
@@ -506,12 +506,8 @@ export class MapService {
       ofertaFeatureLayer.featureReduction = {
 
         type: "cluster",
-
-        //  clusterMaxSize: 250,
         clusterMinSize: 20,
-
         maxScale: 5000,
-        // minScale: 0,
         clusterRadius: 50,
 
         popupTemplate: {
@@ -667,31 +663,99 @@ export class MapService {
     demandaFeatureLayer.title = "Demanda"
     this.mapView.map.layers.add(ofertaDemandaGroupLayer);
 
+    function calculateSize(scale) {
+      return 1800 / (scale / 100) * 37.795275591 + 'px'
+    }
 
-    reactiveUtils.when(() => this.mapView.stationary === true, () => {
-      let demandaClusterSize = 1500 / (this.mapView.scale / 100) * 37.795275591 + 'px'
+    demandaFeatureLayer.featureReduction = {
+      type: "cluster",
+      //@ts-ignore
+      fields: [{
+        name: "total_usuarios",
+        onStatisticField: "total_usuarios",
+        statisticType: "avg"
+      }],
 
-      demandaFeatureLayer.featureReduction = {
-        type: "cluster",
-        clusterRadius: 50,
+      clusterRadius: 25,
+      renderer: {
+        type: "simple",
         //@ts-ignore
-        clusterMaxSize: demandaClusterSize,
-        //@ts-ignore
-        clusterMinSize: demandaClusterSize,
-
-        popupTemplate: {
-          title: "Muestra de demanda",
-          content: [{
-            type: "text",
-            //@ts-ignore
-            text: "Este clúster representa a {cluster_count} entidades. A continuación se muestra el top 5 de bienes y servicios demandados dentro del área de interés"
+        symbol: {
+          type: "simple-marker"
+        },
+        visualVariables: [
+          {
+            type: "size",
+            // reference aggregate field in size variable
+            valueExpression: "$view.scale",
+            stops: [
+              {
+                size: calculateSize(5000),
+                value: 5000
+              },
+              {
+                size: calculateSize(10000),
+                value: 10000
+              },
+              {
+                size: calculateSize(20000),
+                value: 20000
+              },
+              {
+                size: calculateSize(40000),
+                value: 40000
+              },
+              {
+                size: calculateSize(60000),
+                value: 60000
+              },
+              {
+                size: calculateSize(85000),
+                value: 85000
+              },
+              {
+                size: calculateSize(100000),
+                value: 100000
+              },
+              {
+                size: calculateSize(150000),
+                value: 150000
+              }
+            ]
           },
           {
-            type: "expression",
-            //@ts-ignore
-            expressionInfo: {
-              expression:
-                `
+            type: "color",
+            field: "total_usuarios",
+            legendOptions: {
+              title: "Promedio cantidad de usuarios por cluster"
+            },
+            stops: [
+              { value: 80000, color: "#ECC30B" }, 
+              { value: 120000, color: "#EEA90B" },
+              { value: 160000, color: "#F18F0C" }, 
+              { value: 200000, color: "#F4760D" },
+              { value: 300000, color: "#F65C0D" },
+              { value: 500000, color: "#F9430E" },
+              { value: 750000, color: "#FC290F" },
+              { value: 1000000, color: "#FF1010" }
+            ]
+          }
+        ]
+      },
+
+      popupTemplate: {
+        title: "Muestra de demanda",
+        content: [{
+          type: "text",
+          //@ts-ignore
+          text: "Este clúster representa a {cluster_count} entidades. A continuación se muestra el top 5 de bienes y servicios demandados dentro del área de interés"
+        },
+        {
+          type: "expression",
+          //@ts-ignore
+          expressionInfo: {
+            expression:
+              `
                 Expects($aggregatedFeatures, "descripcion_ciiu","total_usuarios");
 
                 var recuento_demanda = GroupBy($aggregatedFeatures,
@@ -716,19 +780,19 @@ export class MapService {
                   text: list
                 }
             `,
-            }
-          },
-          {
-            type: "text",
-            //@ts-ignore
-            text: "Para identificar la demanda presente en las  {cluster_count} entidades agrupadas, ubique el puntero sobre la gráfica.",
-          },
-          {
-            type: "expression",
-            //@ts-ignore
-            expressionInfo: {
-              expression:
-                `
+          }
+        },
+        {
+          type: "text",
+          //@ts-ignore
+          text: "Para identificar la demanda presente en las  {cluster_count} entidades agrupadas, ubique el puntero sobre la gráfica.",
+        },
+        {
+          type: "expression",
+          //@ts-ignore
+          expressionInfo: {
+            expression:
+              `
             Expects($aggregatedFeatures, "descripcion_ciiu","total_usuarios");
 
             var recuento_demanda = GroupBy($aggregatedFeatures,
@@ -761,10 +825,9 @@ export class MapService {
                   }]
               };
             `,
-            }
-          }]
-        },
-      };
-    })
+          }
+        }]
+      },
+    };
   }
 }
