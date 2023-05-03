@@ -349,9 +349,8 @@ export class MapService {
     const salud = symbolsData.salud
     const culturales = symbolsData.culturales
     const serviciosGenerales = symbolsData.serviciosGenerales
-    const popUpFields = symbolsData.popUpFields
+    const popUpFields = symbolsData.ofertaPopUpFields
     const demandaPopUpFileds = symbolsData.demandaPopUpFileds
-    const demandaReferencePopUpFileds = symbolsData.demandaReferencePopUpFileds
     const todos = {}
 
     Object.assign(todos, industriales, construccion, distribucion, transporte, hoteleria, comunicaciones, servicioTecnico, educacion, salud, culturales, financieras, estatales, comidas, serviciosGenerales, tiendas, distribucion, rurales)
@@ -440,17 +439,17 @@ export class MapService {
       content: [
         {
           type: "fields", // FieldsContentElement
-          fieldInfos: demandaReferencePopUpFileds
+          fieldInfos: demandaPopUpFileds
         },]
 
 
     }
 
-    const  ofertaFeatureLayer = new FeatureLayer({                                                                                                   //Llamado del feature 
+    const ofertaFeatureLayer = new FeatureLayer({                                                                                                   //Llamado del feature 
       url: 'https://gisrealidad5.com/server/rest/services/oferta/MapServer/3',
       popupTemplate: popUpSinglesOferta
     });
-    const  demandaFeatureLayer = new FeatureLayer({
+    const demandaFeatureLayer = new FeatureLayer({
       url: 'https://gisrealidad5.com/server/rest/services/demanda_cch/MapServer/0',
       popupTemplate: popUpDemanda
     })
@@ -520,107 +519,137 @@ export class MapService {
           content: [{
             type: "text",
             //@ts-ignore
-            text: "Este clúster representa a {cluster_count} entidades."
+            text: "Este clúster representa a {cluster_count} entidades. A continuación se muestra el top 5 de bienes y servicios ofertados dentro del área de interés"
           },
           {
             type: "expression",
             //@ts-ignore
             expressionInfo: {
-              expression: `
-                Expects($aggregatedFeatures,"oferta_ciiu1_des")
-                var tamaños = GroupBy($aggregatedFeatures,
+              expression:
+                `
+                Expects($aggregatedFeatures,"oferta_ciiu1_des");
+
+                var recuento_oferta = GroupBy($aggregatedFeatures,
                 [
-                   {name:"type", expression:'oferta_ciiu1_des'},
+                   {name:"ciiu", expression:'oferta_ciiu1_des'},
                 ],
                 [
-                  {name:'num_features', expression:'1', statistic:'COUNT'}
+                  {name:'recuento', expression:'1', statistic:'COUNT'}
                 ]);
-                var clases = {}
-                var fields = []
-                var ordenado = OrderBy(tamaños, 'num_features DESC');
+
+                var top_5 = Top(OrderBy(recuento_oferta, 'recuento DESC'), 5);
+                var list = "<ol>";
+                
+                for (var group in top_5){
+                  list +=  \`<li>\${group.ciiu}(\${Text(group.recuento, "#,###")})</li>\`
+                };
+
+                list += "</ol>";
+               
+                return {
+                  type: "text",
+                  text: list
+                };
+                `,
+            }
+          },
+          {
+            type: "text",
+            //@ts-ignore
+            text: "Para identificar la información presente dentro de  las {cluster_count} entidades agrupadas, ubique el puntero sobre la gráfica de su interés.",
+          },
+          {
+            type: "expression",
+            //@ts-ignore
+            expressionInfo: {
+              expression:
+                `
+                Expects($aggregatedFeatures,"oferta_ciiu1_des");
+
+                var recuento_oferta = GroupBy($aggregatedFeatures,
+                [
+                   {name:"ciiu", expression:'oferta_ciiu1_des'},
+                ],
+                [
+                  {name:'recuento', expression:'1', statistic:'COUNT'}
+                ]);
+
+                var chart_values = {};
+                var chart_names = [];
+
+                var ordenado = OrderBy(recuento_oferta, 'recuento DESC');
+
                 for (var i in ordenado){
-                    if (i.type == Null){
-                        clases['NULL']=i.num_features;
-                        push(fields,'NULL');
+                    if (i.ciiu == Null){
+                      chart_values['NULL'] = i.recuento;
+                        push(chart_names,'NULL');
                     }else{
-                      clases[text(i.type)]=i.num_features;
-                      push(fields,i.type);
+                      chart_values[text(i.ciiu)] = i.recuento;
+                      push(chart_names,i.ciiu);
                     }   
-                }
+                };
+
                 return {
                     type: 'media',
-                    attributes : clases,  // replace this dictionary with your own key-value pairs,
+                    title : 'Bienes y servicios ofertados',
+                    description : 'Recuento de bienes y servicios ofertados',
+                    attributes : chart_values,
                     mediaInfos: [{
-                        type : 'columnchart', //linechart | barchart | piechart | columnchart
-                        //title : 'Actividades comerciales',
-                        color: 'blue',
-                        // caption : '',
+                        type : 'columnchart',
                         value : {
-                          fields: fields,  // choose what attributes to use in the chart
-                          //normalizeField : '',  // the name of the attribute to normalize by or value 
+                          fields: chart_names,  
                         }	  
                       }]
-                  }
+                  };
                 `,
-              title: "Histograma"
             }
-          }, {
-
-            type: "text",
-            //@ts-ignore
-            text: "Para identificar las distribución de las actividades comerciales dentro de  las {cluster_count} entidades agrupadas, ubique el puntero sobre la gráfica de su interés. "
           },
           {
             type: "expression",
             //@ts-ignore
             expressionInfo: {
-              expression: `
-                expects($aggregatedFeatures,"oferta_tam_empresarial");
-                var tamaños = GroupBy($aggregatedFeatures,
+              expression:
+                `
+                Expects($aggregatedFeatures,"oferta_tam_empresarial");
+
+                var recuento_oferta = GroupBy($aggregatedFeatures,
                 [
-                  {name:"type", expression:'oferta_tam_empresarial'},
+                  {name:"ciiu", expression:'oferta_tam_empresarial'},
                 ],
                 [
-                  {name:'num_features', expression:'1', statistic:'COUNT'}
+                  {name:'recuento', expression:'1', statistic:'COUNT'}
                 ]);
-                var clases = {}
-                var fields = []
-                var ordenado = OrderBy(tamaños, 'num_features DESC');
+                
+                var chart_values = {};
+                var chart_names = [];
+
+                var ordenado = OrderBy(recuento_oferta, 'recuento DESC');
+
                 for (var i in ordenado){
-                    if (i.type == ''){
-                        clases['NO REGISTRA']=i.num_features;
-                        push(fields,'NO REGISTRA');
+                    if (i.ciiu == ''){
+                      chart_values['NO REGISTRA'] = i.recuento;
+                      push(chart_names,'NO REGISTRA');
                     }else{
-                      clases[text(i.type)]=i.num_features;
-                      push(fields,i.type);
+                      chart_values[text(i.ciiu)] = i.recuento;
+                      push(chart_names,i.ciiu);
                     }                    
-                }
+                };
+
                 return {
                     type: 'media',
-                    // title : 'The title for all media in the element,
-                    // description : '',
-                    attributes : clases,  // replace this dictionary with your own key-value pairs,
+                    title : 'Tamaño empresarial',
+                    description : 'Muestra la proporción de los tamaños de las empresas presentes en el grupo.',
+                    attributes : chart_values, 
                     mediaInfos: [{
-                        type : 'piechart', //linechart | barchart | piechart | columnchart
-                        title : "Tamaño de Empresa",
-                        // caption : '',
-                        altText : '', //altText will be read by screen readers
+                        type : 'piechart', 
                         value : {
-                          fields: fields,  // choose what attributes to use in the chart
-                          //normalizeField : '',  // the name of the attribute to normalize by or value 
+                          fields: chart_names,
                         }	  
                       }]
-                  }
-                  
-                `,
-              title: "Diagrama de torta"
+                  };
+              `,
             }
-          }, {
-
-            type: "text",
-            //@ts-ignore
-            text: "Para identificar las distribución de los tamaños de empresa dentro de  las {cluster_count} entidades agrupadas, ubique el puntero sobre la gráfica de su interés.",
-          }],
+          },],
 
           fieldInfos: [{
             fieldName: "oferta_ciiu1_des",
@@ -655,7 +684,84 @@ export class MapService {
           content: [{
             type: "text",
             //@ts-ignore
-            text: "Este clúster representa a {cluster_count} entidades."
+            text: "Este clúster representa a {cluster_count} entidades. A continuación se muestra el top 5 de bienes y servicios demandados dentro del área de interés"
+          },
+          {
+            type: "expression",
+            //@ts-ignore
+            expressionInfo: {
+              expression:
+                `
+                Expects($aggregatedFeatures, "descripcion_ciiu","total_usuarios");
+
+                var recuento_demanda = GroupBy($aggregatedFeatures,
+                                      [
+                                        {name:"ciiu", expression:'descripcion_ciiu'},
+                                      ],
+                                      [
+                                        {name:'recuento', expression:'total_usuarios', statistic:'SUM'}
+                                      ]);
+
+                var top_5 = Top(OrderBy(recuento_demanda, 'recuento DESC'), 5);
+                var list = "<ol>";
+                
+                for (var group in top_5){
+                  list +=  \`<li>\${group.ciiu}</li>\`
+                };
+
+                list += "</ol>";
+               
+                return {
+                  type: "text",
+                  text: list
+                }
+            `,
+            }
+          },
+          {
+            type: "text",
+            //@ts-ignore
+            text: "Para identificar la demanda presente en las  {cluster_count} entidades agrupadas, ubique el puntero sobre la gráfica.",
+          },
+          {
+            type: "expression",
+            //@ts-ignore
+            expressionInfo: {
+              expression:
+                `
+            Expects($aggregatedFeatures, "descripcion_ciiu","total_usuarios");
+
+            var recuento_demanda = GroupBy($aggregatedFeatures,
+                                  [
+                                    {name:"ciiu", expression:'descripcion_ciiu'},
+                                  ],
+                                  [
+                                    {name:'recuento', expression:'total_usuarios', statistic:'SUM'}
+                                  ]);
+            
+            var recuento_sorted = OrderBy(recuento_demanda, 'recuento DESC');
+            var chart_values = {};
+            var chart_names = [];
+                
+            for (var i in recuento_sorted){
+                chart_values[i.ciiu] = i.recuento;
+                push(chart_names, i.ciiu);
+            };
+            
+            return {
+                type: 'media',
+                title : 'Bienes y servicios demandados',
+                description : 'Recuento de bienes y servicios demandados por área de influencia.',
+                attributes : chart_values,
+                mediaInfos: [{
+                    type : 'columnchart', 
+                    value : {
+                      fields: chart_names,  
+                    }	  
+                  }]
+              };
+            `,
+            }
           }]
         },
       };
