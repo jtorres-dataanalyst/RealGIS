@@ -1,11 +1,29 @@
 <app-title-bar [title]='"DASHBOARD USUARIO"' [icon]="'assets/img/SVG/formIcon.svg'"></app-title-bar>
 <div class='dashboard-container'>
-    <ng-container *ngIf='!myForms'>
+    <ng-container *ngIf='!chartData'>
         <mat-spinner></mat-spinner>
     </ng-container>
-    <ng-container *ngIf='myForms'>
-        <ngx-charts-pie-chart [results]="saleData" [legend]="true" [legendTitle]="'Product Sale Report'"
-            [view]="[500,300]" [labels]="true" (select)="onPieSliceSelect($event)">
-        </ngx-charts-pie-chart>
+    <ng-container *ngIf='chartData'>
+        <ngx-charts-advanced-pie-chart [results]="chartData" label="Total encuestas" [view]="[500,200]"
+            (select)="onPieSliceSelect($event)">
+        </ngx-charts-advanced-pie-chart>
+        <button mat-raised-button class="my-button" (click)="displayListClick()">Vista
+            tabular<mat-icon>table_chart</mat-icon></button>
+        <section *ngIf="showList" class="table-container mat-elevation-z8" tabindex="0">
+            <table mat-table [dataSource]="filteredForms">
+                    <ng-container matColumnDef="NIC">
+                        <th mat-header-cell *matHeaderCellDef> NIC </th>
+                        <td mat-cell *matCellDef="let element"> {{element.formulario_captura_scene}} </td>
+                    </ng-container>
+                    <ng-container matColumnDef="Estado">
+                        <th mat-header-cell *matHeaderCellDef> Estado </th>
+                        <td mat-cell *matCellDef="let element"> {{element.formulario_captura_estado_captura}} </td>
+                    </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns, sticky: true"></tr>
+                <tr mat-row  (click)="selectedForm(row)" *matRowDef="let row; columns: displayedColumns;"></tr>
+            </table>
+        </section>
     </ng-container>
+
 </div>

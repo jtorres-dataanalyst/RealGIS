@@ -62,3 +62,18 @@ body {
 .remove-mat-expansion-panel-padding .mat-expansion-panel-content .mat-expansion-panel-body{
   padding: 0px 8px 0px !important;
 }
+/* this styles pie chart from dashboard compoenent */
+.advanced-pie-legend .legend-items-container .legend-items .legend-item .item-value {
+  margin: 10px !important;
+  font-size: 18px !important;
+}
+
+.advanced-pie-legend .total-value {
+  font-size: 26px !important;
+  margin-bottom: 5px !important;
+}
+
+.advanced-pie-legend .legend-items-container .legend-items{
+  overflow: hidden !important;
+}
+/* this styles pie chart from dashboard compoenent */

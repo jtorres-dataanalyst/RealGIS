@@ -6,7 +6,11 @@
   <span class="first_spacer"></span>
 
   <div class="widgetsButtons">
-
+    <button mat-icon-button matTooltip="Galeria de Mapas Base"
+      (click)="openDialog('DialogBasemapGallery',baseMapGallery)" class="widgetButton"
+      *ngIf="projectEnvironment.modules.baseMapGallery && !homeComponent.activatedViewDashboard">
+      <img class="icon" src="assets/img/SVG/basemapIcon.svg" />
+    </button>
     <button mat-icon-button matTooltip="Crear Encuesta Suscriptor" class="widgetButton" (click)="changeCreateActive()"
       *ngIf="loginService.getUserRol()=='Reconocedor' || loginService.getUserRol()=='Reconocedor campo' "
       [disabled]="isDialogOpened">
