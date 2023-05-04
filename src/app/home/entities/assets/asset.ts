@@ -11,7 +11,7 @@ export class Asset {
     formulario_captura_x: number;
     formulario_captura_y: number;
     formulario_captura_observacion: string;
-    usuario_realgisId: number;
+    usuario_realgisid: number;
     formulario_id: string;
     formulario_captura_estado_captura: string;
 }

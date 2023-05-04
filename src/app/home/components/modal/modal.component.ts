@@ -81,6 +81,12 @@ export class ModalComponent implements OnInit {
     private formBuilder: FormBuilder,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {
+    
+    if (data.formulario_captura_scene){
+      this.myNic.setValue(data.formulario_captura_scene);
+      this.checkNic();
+    }
+
     this.graphic = data.graphic;
     this.mapPoint = data.mapPoint;
 
@@ -97,7 +103,7 @@ export class ModalComponent implements OnInit {
     this.objectTypesService.getObjectTypes().subscribe(async (data: {}) => {
       this.fieldTypes = data;
       this.fields = await this.getFields(this.formId, this.myForm);
-      this.myForm.get('Predio').setValue(this.graphic.attributes.codigo_uni);
+      this.graphic ? this.myForm.get('Predio').setValue(this.graphic.attributes.codigo_uni): null;
       this.myForm.get('Correo electronico').setValidators([Validators.required, Validators.email])
       this.getTypes(this.fields);
       this.fields.forEach(field => {

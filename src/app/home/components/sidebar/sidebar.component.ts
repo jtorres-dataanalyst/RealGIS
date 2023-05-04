@@ -7,6 +7,7 @@ import { ModalWindowComponent } from '../modal-window/modal-window.component';
 import { HomeComponent } from '../home/home.component';
 import { MapService } from 'src/app/view/services/map.service';
 import { MatSnackBar } from "@angular/material/snack-bar";
+import { UserDashboardComponent } from '../user-dashboard/user-dashboard.component';
 
 @Component({
   selector: 'app-sidebar',
@@ -21,13 +22,14 @@ export class SidebarComponent {
   version: string = environment.version;
   documentationUrl: string = environment.documentationUrl;
 
+
   constructor(
     protected dialog: MatDialog,
     public loginService: LoginService,
     public homeComponent: HomeComponent,
     public mapService: MapService,
-    private _snackBar: MatSnackBar
-    ){
+    private _snackBar: MatSnackBar,
+  ) {
   }
 
   toggle() {
@@ -47,8 +49,8 @@ export class SidebarComponent {
     this.dialog.open(ModalWindowComponent, { autoFocus: false });
   }
 
-  displayInitial360Message(){
-    if (!this.mapService.currentScene){
+  displayInitial360Message() {
+    if (!this.mapService.currentScene) {
       this._snackBar.open("Seleccione un marcador en el mapa para activar la vista 360", " cerrar", {
         duration: 7000,
         horizontalPosition: "center",
@@ -83,5 +85,13 @@ export class SidebarComponent {
 
   viewMapPot() {
 
+  }
+
+  viewUserDashboard() {
+    if (!document.getElementById('dashboardDialog')) {
+      this.dialog.open(UserDashboardComponent, { id: 'dashboardDialog', autoFocus: false, hasBackdrop: false })
+    } else {
+      this.dialog.getDialogById('dashboardDialog').close()
+    }
   }
 }

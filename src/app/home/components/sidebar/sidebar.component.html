@@ -12,7 +12,10 @@
         *ngIf="projectEnvironment.modules.dashboard">
         <img class="icon" src="assets/img/SVG/dashboardIcon.svg" />
       </button>
-
+      <button mat-icon-button (click)="viewUserDashboard()" class="sideNav-button"
+      matTooltip="Abrir dashboard usuario" [matTooltipPosition]="'left'">
+        <mat-icon>menu</mat-icon>
+      </button>
       <!-- functionality has to be added -->
       <button mat-icon-button class="widgetButton" class="sideNav-button" (click)="viewMapPot()" matTooltip="Ver POT"
         [matTooltipPosition]="'left'"

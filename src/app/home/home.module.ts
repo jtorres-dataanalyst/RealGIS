@@ -40,6 +40,8 @@ import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { ReactiveFormsModule } from '@angular/forms';
 import { WidgetsModule } from "../widgets/widgets.module";
 import { TableReportComponent } from './components/table-report/table-report.component';
+import { UserDashboardComponent } from './components/user-dashboard/user-dashboard.component';
+import { NgxChartsModule } from "@swimlane/ngx-charts";
 
 @NgModule({
     declarations: [
@@ -62,6 +64,7 @@ import { TableReportComponent } from './components/table-report/table-report.com
         ModalNewUserComponent,
         ConfirmDialogComponent,
         TableReportComponent,
+        UserDashboardComponent,
     ],
     imports: [
         WidgetsModule,
@@ -85,7 +88,8 @@ import { TableReportComponent } from './components/table-report/table-report.com
         AngularSplitModule,
         ScrollingModule, 
         ReactiveFormsModule,
-        MatAutocompleteModule
+        MatAutocompleteModule,
+        NgxChartsModule
     ]
 })
 export class HomeModule { }
