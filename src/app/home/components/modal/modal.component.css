@@ -76,3 +76,8 @@
 .icon-green{
   color:green
 }
+
+
+.mat-mdc-form-field .mat-mdc-floating-label.mdc-floating-label{
+  font-size: 14px;
+}

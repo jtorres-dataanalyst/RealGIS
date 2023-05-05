@@ -77,3 +77,7 @@ body {
   overflow: hidden !important;
 }
 /* this styles pie chart from dashboard compoenent */
+
+.mat-mdc-form-field .mat-mdc-floating-label.mdc-floating-label{
+  font-size: 14px;
+}

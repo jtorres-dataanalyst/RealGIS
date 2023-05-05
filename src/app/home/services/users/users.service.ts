@@ -26,39 +26,39 @@ export class UsersService {
       );
   }
 
-  assignFormUser(form_user: any){
+  assignFormUser(form_user: any) {
     return this.http
-    .post(this.apiURL + "/formulario_usuario/0", form_user)
-    .pipe(retry(1), catchError(this.handleError));
+      .post(this.apiURL + "/formulario_usuario/0", form_user)
+      .pipe(retry(1), catchError(this.handleError));
 
   }
 
-  createNewUser(user: any){
-return this.http
-    .post(this.apiURL + "/getUsuarioRealgis_Rol", user)
-    .pipe(retry(1), catchError(this.handleError));
+  createNewUser(user: any) {
+    return this.http
+      .post(this.apiURL + "/getUsuarioRealgis_Rol", user)
+      .pipe(retry(1), catchError(this.handleError));
   }
 
-  getUser(idUser){
-return this.http.get<Form>(this.apiURL + '/usuario_realgis/' + idUser)
+  getUser(idUser) {
+    return this.http.get<Form>(this.apiURL + '/usuario_realgis/' + idUser)
       .pipe(
         retry(1),
         catchError(this.handleError)
       );
   }
 
-  editUser(user: any){
+  editUser(user: any) {
     console.log(user);
-return this.http
-    .post(this.apiURL + "/getUsuarioRealgisActualiza", user)
-    .pipe(retry(1), catchError(this.handleError));
+    return this.http
+      .post(this.apiURL + "/getUsuarioRealgisActualiza", user)
+      .pipe(retry(1), catchError(this.handleError));
   }
-  
-disableUser(user: any){
-  return this.http
-    .post(this.apiURL + "/getUsuarioRealgisInhabilita", user)
-    .pipe(retry(1), catchError(this.handleError));
-}
+
+  disableUser(user: any) {
+    return this.http
+      .post(this.apiURL + "/getUsuarioRealgisInhabilita", user)
+      .pipe(retry(1), catchError(this.handleError));
+  }
 
   handleError(error) {
     let errorMessage = '';

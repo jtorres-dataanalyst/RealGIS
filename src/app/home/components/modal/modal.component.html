@@ -132,9 +132,9 @@
 
             </div>
           </ng-container>
-          <mat-icon matTooltip="Adicionar unidad" *ngIf="isPaginatorLastPage"
+          <mat-icon matTooltip="Guardar información unidad" *ngIf="isPaginatorLastPage"
             (click)="createFormUn(field.formulario_campo_relacion,field['fieldsRelation'],field.formulario_campo_nombre)"
-            class="add-icon">add_circle</mat-icon>
+            class="add-icon">save</mat-icon>
           <mat-icon matTooltip="Editar unidad" *ngIf="editRecord && !isPaginatorLastPage"
             (click)="updateUnits(field.formulario_campo_nombre)" class="add-icon">edit</mat-icon>
           <mat-paginator hidePageSize="true"
