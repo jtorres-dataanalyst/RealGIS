@@ -1,5 +1,188 @@
-<app-title-bar [title]='"VISTA TABULAR"' [icon]="'assets/img/SVG/qualityIcon.svg'"></app-title-bar>
-<div class="scrollable">
+<app-title-bar [title]='"Control de calidad"' [icon]="'assets/img/SVG/qualityIcon.svg'"></app-title-bar>
+<div class='quality-module-container'>
+    <ng-container *ngIf="!list">
+        <mat-spinner></mat-spinner>
+    </ng-container>
+    <ng-container *ngIf="list">
+        <mat-stepper orientation="vertical" #stepper #linear>
+            <mat-step completed="false" editable="false">
+                <ng-template matStepLabel>{{encuestas.selectedOptions.hasValue() ? 'NIC seleccionado: '+
+                    encuestas.selectedOptions.selected[0].value[0]:'Busque y seleccione una encuesta'}}</ng-template>
+                <mat-form-field subscriptSizing="dynamic" appearance="outline" style="margin-top: 15px;">
+                    <mat-label>NIC</mat-label>
+                    <input matInput placeholder="Busqueda por NIC" #input (keypress)="onKeyDown($event)">
+                    <mat-icon matSuffix (click)="filterForms(input.value)" style="cursor: pointer;">search</mat-icon>
+                </mat-form-field>
+                <ng-container>
+                    <mat-selection-list #encuestas [multiple]="false">
+                        <mat-list-option
+                            *ngFor="let element of filteredList | slice: pageIndex * pageSize : (pageIndex + 1) * pageSize;"
+                            [value]="[element.formulario_captura_scene, element.formulario_captura_id, element.formulario_captura_observacion]">
+
+                            <div matListItemTitle>NIC: {{element.formulario_captura_scene}}
+                                <mat-icon>{{geticon(element.formulario_captura_estado_captura)}}</mat-icon>
+                            </div>
+                            <div matListItemLine>Estado de la encuesta digital: {{element.formulario_captura_apro_digital}}</div>
+                            <div matListItemLine>Estado de la encuesta en sitio: {{element.formulario_captura_apro_campo}}</div>
+                        </mat-list-option>
+                    </mat-selection-list>
+                    <mat-paginator [style]="filteredList.length<pageSize?'display : none;':''" #paginator
+                        [length]="filteredList.length" [pageSize]="pageSize" [pageIndex]="pageIndex"
+                        (page)="onPageChange($event);">
+                    </mat-paginator>
+                    <p *ngIf="filteredList.length===0"> {{emptySearchMessage}}</p>
+                    <mat-divider></mat-divider>
+                    <div class="action-button">
+                        <button *ngIf="encuestas.selectedOptions.hasValue()" mat-button
+                            (click)="getFormData(encuestas.selectedOptions.selected[0].value[1],encuestas.selectedOptions.selected[0].value[0]); completeStep()"
+                            matStepperNext>Siguiente</button>
+                    </div>
+
+                </ng-container>
+            </mat-step>
+            <mat-step completed="false" editable="false">
+                <ng-template matStepLabel>Revise los datos capturados de forma digital</ng-template>
+                <div class="icons-container">
+                    <img src="assets/img/SVG/zoom.svg" class="icon" matTooltip="Zoom"
+                        (click)="zoomTo(encuestas.selectedOptions.selected[0].value[1])" />
+                    <img src="assets/img/SVG/doc.svg" class="icon" (click)="toggleDataDisplay()"
+                        matTooltip="Mostrar datos encuesta" />
+                    <img src="assets/img/SVG/doc.svg" class="icon" (click)="toggleUnitsDisplay()"
+                        matTooltip="Mostrar unidades asociadas" />
+                </div>
+
+                <div [style]="!showDigitalData?'display : none;':''" class="mat-elevation-z8">
+                    <table mat-table [dataSource]="formDigitalData">
+                        <!-- Checkbox Column -->
+                        <ng-container matColumnDef="select">
+                            <th mat-header-cell *matHeaderCellDef>
+                                <mat-checkbox (change)="$event ? toggleAllRows() : null"
+                                    [checked]="selection.hasValue() && isAllSelected()"
+                                    [indeterminate]="selection.hasValue() && !isAllSelected()"
+                                    [matTooltip]="isAllSelected()?'Desaprobar todo':'Aprobar todo'">
+                                </mat-checkbox>
+                            </th>
+                            <td mat-cell *matCellDef="let row">
+                                <mat-checkbox (click)="$event.stopPropagation()" (change)="selectRow($event,row)"
+                                    [checked]="selection.isSelected(row)">
+                                </mat-checkbox>
+                            </td>
+                        </ng-container>
+                        <!-- Checkbox Column -->
+                        <ng-container matColumnDef="formulario_campo_nombre">
+                            <th mat-header-cell *matHeaderCellDef>Atributo</th>
+                            <td mat-cell *matCellDef="let element"> {{element.formulario_campo_nombre}} </td>
+                        </ng-container>
+                        <ng-container matColumnDef="formulario_captura_campo_valor">
+                            <th mat-header-cell *matHeaderCellDef>Valor</th>
+                            <td mat-cell *matCellDef="let element">
+                                <ng-container
+                                    *ngIf="element.formulario_captura_campo_valor.toLowerCase().includes('imagen'); then imageIcon; else text">
+                                </ng-container>
+                                <ng-template #imageIcon>
+                                    <div class="image-icon-container">
+                                        <mat-icon (click)="openPicture(element.formulario_captura_campo_valor)" class="image-icon">photo</mat-icon>
+                                    </div>
+                                </ng-template>
+                                <ng-template #text>
+                                    {{element.formulario_captura_campo_valor}}
+                                </ng-template>
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="formulario_captura_campo_capturaencampo">
+                            <th mat-header-cell *matHeaderCellDef>Capturar en sitio</th>
+                            <td mat-cell *matCellDef="let element">
+                                <mat-icon>
+                                    {{element.formulario_captura_campo_capturaencampo?'check':'close'}}
+                                </mat-icon>
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="observaciones">
+                            <th mat-header-cell *matHeaderCellDef>Observacion calidad</th>
+                            <td mat-cell *matCellDef="let element" [formGroup]="observation">
+                                <mat-form-field subscriptSizing="dynamic" appearance="outline">
+                                    <input [formControlName]="element.formulario_campo_nombre" matInput>
+                                </mat-form-field>
+                            </td>
+                        </ng-container>
+                        <!-- Observacion column used to display footer -->
+                        <ng-container matColumnDef="observacion">
+                            <td mat-footer-cell *matFooterCellDef [colSpan]="columnsToDisplay.length">
+                                Observación general del encuestador:
+                                {{encuestas.selectedOptions.hasValue()?
+                                encuestas.selectedOptions.selected[0].value[2]:null}}
+                            </td>
+                        </ng-container>
+                        <tr mat-header-row *matHeaderRowDef="columnsToDisplay, sticky: true"></tr>
+                        <tr mat-row *matRowDef="let row; columns: columnsToDisplay;"></tr>
+                        <tr mat-footer-row *matFooterRowDef="['observacion']"></tr>
+                    </table>
+                    <mat-paginator pageSize=5></mat-paginator>
+                </div>
+                <div *ngIf="unitsArray.length > 0" [style]="!showUnitsData?'display : none;':''"
+                    class="mat-elevation-z8">
+
+                    <table mat-table [dataSource]="formUnitsData">
+                        <ng-container matColumnDef="formulario_campo_nombre">
+                            <th mat-header-cell *matHeaderCellDef>Atributo</th>
+                            <td mat-cell *matCellDef="let element"> {{element.formulario_campo_nombre}} </td>
+                        </ng-container>
+                        <ng-container matColumnDef="formulario_captura_campo_valor">
+                            <th mat-header-cell *matHeaderCellDef>Valor</th>
+                            <td mat-cell *matCellDef="let element"> {{element.formulario_captura_campo_valor}} </td>
+                        </ng-container>
+                        <tr mat-header-row *matHeaderRowDef="columnsToDisplayUnits, sticky: true"></tr>
+                        <tr mat-row *matRowDef="let row; columns: columnsToDisplayUnits;"></tr>
+                    </table>
+                    <mat-paginator pageSize="1" hidePageSize [length]="unitsArray.length"
+                        (page)="onPageChangeUnitsTable($event)">
+                    </mat-paginator>
+                </div>
+                <mat-divider></mat-divider>
+                <div class="action-button">
+                    <button mat-button *ngIf="showDigitalData"
+                        (click)="completeStep(); stepper.next(); approveDigitalForm(encuestas.selectedOptions.selected[0].value[1]); showDigitalData = false; showUnitsData = false">
+                        {{isAllSelected()?'Aprobar encuesta digital':'Enviar correcciones'}}
+                    </button>
+                    <!-- <button mat-button matStepperNext>Siguiente</button> -->
+                </div>
+            </mat-step>
+            <mat-step>
+                <ng-template matStepLabel>Proceso terminado</ng-template>
+                <div class="final-message">
+                    <p> El proceso de aseguramiento de calidad para el predio con NIC:
+                        {{encuestas.selectedOptions.hasValue()? encuestas.selectedOptions.selected[0].value[0]:null}} ha
+                        finalizado con estado: {{estado_calidad}}
+                        ¿Desea iniciar un nuevo proceso de QA?</p>
+                </div>
+
+                <div class="action-button">
+                    <button mat-button (click)="stepper.reset(); filteredList = []; input.value=''">Re-iniciar</button>
+                </div>
+            </mat-step>
+
+            <!-- <mat-step>
+                <ng-template matStepLabel>Revise los datos capturados en campo</ng-template>
+                <p>{{encuestas.selectedOptions.hasValue() ? 'NIC seleccionado: '+
+                    encuestas.selectedOptions.selected[0].value[0] : 'Ningún NIC ha sido seleccionado'}}</p>
+                <mat-divider></mat-divider>
+                <div class="action-button">
+                    <button mat-button *ngIf="showFieldData">Aprobar encuesta en campo</button>
+                    <button mat-button matStepperPrevious>Anterior</button>
+                </div>
+
+            </mat-step> -->
+        </mat-stepper>
+    </ng-container>
+</div>
+
+
+
+
+
+
+
+<!-- <div class="scrollable">
     <div class="input-container">
         <input type="text" placeholder="Busqueda por NIC"
             (input)="filterPanels($event.target.value); accordion.closeAll()" class="nic-filter">
@@ -62,7 +245,7 @@
                     (click)="approveForm(object.formulario_captura_id); accordion.closeAll()">
                     <span *ngIf="!correctionNeeded()">Aprobar</span> <span *ngIf="correctionNeeded()">Enviar
                         correcciones</span></button>
-                <!-- <button> Editar</button> --></div>
+              </div>
 
         </mat-expansion-panel>
     </mat-accordion>
@@ -94,4 +277,4 @@
     <mat-paginator [length]="noResidencialData.length" pageSize="1" [pageIndex]="menuNoResPageIndex"
         (click)="$event.stopPropagation()" [hidePageSize]="true" (page)="onPageChangeMenu($event, 'No Residencial')">
     </mat-paginator>
-</mat-menu>
+</mat-menu> -->

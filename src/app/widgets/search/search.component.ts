@@ -213,7 +213,7 @@ export class SearchComponent implements OnInit, OnDestroy {
     return filteredLayers
   }
 
-  editForm(foundNic){
-    this.dialog.open(this.modal,{data:foundNic.attributes})
+  editForm(foundNic) {
+    this.dialog.open(this.modal, { autoFocus: false, hasBackdrop: false, data: foundNic.attributes })
   }
 }

@@ -47,6 +47,7 @@ export class ModalWindowComponent implements OnInit {
 
     this.formService.getForms().subscribe((data: {}) => {
       this.formsAdd = data;
+      console.log(this.formsAdd)
     });
 
     this.getUsers();

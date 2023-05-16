@@ -2,9 +2,6 @@ import { Component, OnInit, Inject, Injectable, Input } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA, MatDialog } from "@angular/material/dialog";
 import { LayerService } from "../../../services/layers/layer.service";
 import { FormService } from "../../../services/forms/form.service";
-import { ReactiveFormsModule } from "@angular/forms";
-import { FormBuilder, FormGroup, FormArray, FormControl } from "@angular/forms";
-
 import { FieldFormService } from "../../../services/forms/field-form.service";
 import { ModalAddfieldComponent } from "../../modal-addfield/modal-addfield.component";
 
@@ -55,7 +52,9 @@ export class AdmonActiveComponent implements OnInit {
     this.others.splice(i, 1);
   }
 
-  ngOnInit() {}
+  ngOnInit() { 
+    console.log(this.formId)
+  }
 
   public closeMe() {
     this.dialogRef.close();

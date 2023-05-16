@@ -42,6 +42,9 @@ import { WidgetsModule } from "../widgets/widgets.module";
 import { TableReportComponent } from './components/table-report/table-report.component';
 import { UserDashboardComponent } from './components/user-dashboard/user-dashboard.component';
 import { NgxChartsModule } from "@swimlane/ngx-charts";
+import { MatSortModule } from "@angular/material/sort";
+import { MatBadgeModule } from '@angular/material/badge';
+import { MatStepperModule } from '@angular/material/stepper';
 
 @NgModule({
     declarations: [
@@ -86,10 +89,13 @@ import { NgxChartsModule } from "@swimlane/ngx-charts";
         MatTabsModule,
         MatCheckboxModule,
         AngularSplitModule,
-        ScrollingModule, 
+        ScrollingModule,
         ReactiveFormsModule,
         MatAutocompleteModule,
-        NgxChartsModule
+        NgxChartsModule,
+        MatSortModule,
+        MatBadgeModule,
+        MatStepperModule
     ]
 })
 export class HomeModule { }

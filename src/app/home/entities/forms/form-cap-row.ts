@@ -7,5 +7,6 @@ export class FormCapRow {
     formulario_campo_id:number;
     formulario_captura_campo_capturaencampo:boolean;
     formulario_captura_campo_aprobado: boolean;
+    formulario_captura_campo_observacion: string;
   }
   

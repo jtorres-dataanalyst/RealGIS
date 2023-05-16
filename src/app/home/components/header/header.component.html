@@ -16,8 +16,8 @@
       [disabled]="isDialogOpened">
       <img id="iconForm" [class]="listeningClick?'icon-activated':'icon'" src="assets/img/SVG/formIcon.svg" />
     </button>
-    <button mat-icon-button matTooltip="Abrir vista tabular" class="widgetButton"
-      (click)="openDialog('DialogTableReport',tableReport, position['topRight'])"
+    <button mat-icon-button matTooltip="Iniciar Control de Calidad" class="widgetButton"
+      (click)="openDialog('DialogTableReport',tableReport)"
       *ngIf="loginService.getUserRol()=='Calidad'" [disabled]="isDialogOpened">
       <img id="iconForm" class="icon" src="assets/img/SVG/qualityIcon.svg" />
     </button>

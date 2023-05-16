@@ -1,84 +1,75 @@
-.mat-paginator-page-size-label,
-.mat-paginator-range-label {
+.quality-module-container {
+  overflow: hidden;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.mat-mdc-form-field {
+  width: 100%;
   font-size: 12px;
 }
 
-/* Change the font family and color of the panel headers */
-.mat-expansion-panel-header {
-  font-family: 'Open Sans', sans-serif;
-  font-weight: 500;
+.mat-mdc-list-item-icon {
+  color: rgba(0, 0, 0, 0.54);
 }
 
-.mat-expansion-panel-body {
-  padding: 0 24px 16px !important;
+.list-container {
+  width: 95%;
+  margin-bottom: 13px;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
 }
 
-/* search input styles */
-.input-container {
+.action-button {
   display: flex;
-  align-items: center;
-  border: 1px solid #264b84;
-  border-radius: 4px;
-  padding: 8px;
-  margin: 5px;
+  justify-content: flex-end;
+  margin-right: 10px;
+  margin-top: 10px;
 }
 
-.nic-filter {
-  border: none;
-  outline: none;
-  flex: 1;
-  font-size: 14px;
-}
-
-.material-icons {
-  font-size: 24px;
-  color: #555;
-}
-
-/* table styles */
-table {
-  width: 100%;
-}
-
-th {
-  font-weight: 500;
-  text-transform: uppercase;
-}
-
-td {
-  background-color: #fff;
-  color: #333;
-}
-
-a {
-  color: #007bff;
-  text-decoration: none;
-}
-
-.center-data {
-  text-align: center;
-  vertical-align: middle;
-}
-
-.button-container{
+.icons-container {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 3px;
+  margin-bottom: 8px;
+  padding-right: 18px;
 }
 
-.scrollable{
-  overflow: auto;
-  max-height: 550px;
+.icon {
+  height: 35px;
+  cursor: pointer;
 }
 
-.menu-container{
+.icon+.icon {
+  margin-left: 5px;
+}
+
+.mat-column-formulario_captura_campo_capturaencampo {
+  width: 5%;
+  text-align: center;
+}
+
+.mdc-data-table__header-cell {
+  text-align: center;
+  font-size: 13px;
+}
+
+.mdc-data-table__cell {
+  font-size: 13px;
+}
+
+.image-icon{
+  cursor:pointer
+}
+
+.image-icon-container{
   display: flex;
-  justify-content: space-between; /* Add equal spacing between items */
-  align-items: center;
+  justify-content: center;
 }
 
-.item{
-  margin: 0 8px; /* Add small margins around text */
-  color: #4d4d4d; /* Dark gray text color */
+.final-message{
+  max-width: 300px;
 }

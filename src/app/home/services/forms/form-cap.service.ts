@@ -33,6 +33,14 @@ export class AssetService {
       );
   }
 
+  getActivesByUserId(userId): Observable<[Asset]> {
+    return this.http.post<[Asset]>(this.apiURL + '/GetFormularioCapturaUsu/', JSON.stringify(userId), this.httpOptions)
+      .pipe(
+        retry(1),
+        catchError(this.handleError)
+      );
+  }
+
   getFormByNic(nic): Observable<Asset> {
     return this.http.post<Asset>(this.apiURL + '/getformulario_captura/', JSON.stringify(nic), this.httpOptions)
       .pipe(

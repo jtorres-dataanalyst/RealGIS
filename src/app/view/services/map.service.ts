@@ -45,6 +45,10 @@ export class MapService {
     return this.mapView;
   }
 
+  getMap(){
+    return this.mapView.map;
+  }
+
   activeScene(krpano) {
     let setActiveMarker = () => {
       this.currentScene = krpano.get('scene[get(xml.scene)].name');

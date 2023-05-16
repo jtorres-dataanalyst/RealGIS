@@ -13,5 +13,7 @@ export class Asset {
     formulario_captura_observacion: string;
     usuario_realgisid: number;
     formulario_id: string;
+    formulario_captura_apro_digital: string;
+    formulario_captura_apro_campo: string;
     formulario_captura_estado_captura: string;
 }

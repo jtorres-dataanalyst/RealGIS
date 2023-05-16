@@ -81,8 +81,8 @@ export class ModalComponent implements OnInit {
     private formBuilder: FormBuilder,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {
-    
-    if (data.formulario_captura_scene){
+
+    if (data.formulario_captura_scene) {
       this.myNic.setValue(data.formulario_captura_scene);
       this.checkNic();
     }
@@ -103,7 +103,7 @@ export class ModalComponent implements OnInit {
     this.objectTypesService.getObjectTypes().subscribe(async (data: {}) => {
       this.fieldTypes = data;
       this.fields = await this.getFields(this.formId, this.myForm);
-      this.graphic ? this.myForm.get('Predio').setValue(this.graphic.attributes.codigo_uni): null;
+      this.graphic ? this.myForm.get('Predio').setValue(this.graphic.attributes.codigo_uni) : null;
       this.myForm.get('Correo electronico').setValidators([Validators.required, Validators.email])
       this.getTypes(this.fields);
       this.fields.forEach(field => {
@@ -414,7 +414,6 @@ export class ModalComponent implements OnInit {
   //this creates the residencial and no residencial forms and handles the paginator
   createFormUn(formId, fieldsArray, formControlName) {
     const isResidencial = formControlName === 'Residencial'
-    console.log(isResidencial)
     const index = isResidencial ? this.activePageResidencial : this.activePageNoResidencial
     this.myForm.get(formControlName).setValue(true)
     this.createNewForm(isResidencial ? this.residencialFormGroup : this.noResidencialFormGroup, index)
@@ -432,6 +431,7 @@ export class ModalComponent implements OnInit {
       formulario_captura_latitud: this.mapPoint.lat,
       formulario_captura_longitud: this.mapPoint.lon,
       formulario_captura_estado: 1,
+      formulario_captura_usuario_creacion: this.usuarioRol === 'Reconocedor campo' ? 1 : 0,
       formulario_captura_fecha: this.getCurrentDate(),
       formulario_id: formId,
       usuario_realgisId: this.usuarioId,
@@ -473,6 +473,7 @@ export class ModalComponent implements OnInit {
         formulario_captura_fecha: this.getCurrentDate(),
         formulario_id: this.formId,
         usuario_realgisId: this.usuarioId,
+        formulario_captura_usuario_creacion: this.usuarioRol === 'Reconocedor campo' ? 1 : 0,
         formulario_captura_observacion: this.myFormObservacion.value, //Aqui va la observacion de Calidad
         formulario_captura_estado_captura: 'Creado'
       };
@@ -522,7 +523,11 @@ export class ModalComponent implements OnInit {
     if (previous !== current) {
       hashRequest.formulario_captura_observacion = current;
     }
-    hashRequest.formulario_captura_estado_captura = 'Corregido';
+    if (this.usuarioRol === "Reconocedor campo" && hashRequest.formulario_captura_apro_campo === 'Rechazado'){
+      hashRequest.formulario_captura_apro_campo = 'Corregido'
+    } else if (this.usuarioRol === "Reconocedor" && hashRequest.formulario_captura_apro_digital === 'Rechazado'){
+      hashRequest.formulario_captura_apro_digital = 'Corregido'
+    }
     this.assetService.updateActive(this.formularioCapturaId, hashRequest).subscribe(response => { console.log(response) })
   }
 

@@ -76,8 +76,27 @@ body {
 .advanced-pie-legend .legend-items-container .legend-items{
   overflow: hidden !important;
 }
-/* this styles pie chart from dashboard compoenent */
+/* this styles pie chart from dashboard component */
 
 .mat-mdc-form-field .mat-mdc-floating-label.mdc-floating-label{
   font-size: 14px;
+}
+
+/* styles for mat chackbox custom color */
+.mat-mdc-checkbox.mat-mdc-checkbox-checked .mdc-checkbox__background, .mdc-checkbox__ripple {
+  background-color: #264b84 !important;
+  border-color:#264b84 !important;
+}
+/* styles for mat radio button custom color */
+.mat-mdc-list-option .mdc-radio .mdc-radio__native-control:enabled+.mdc-radio__background .mdc-radio__inner-circle{
+  border-color: #264b84!important;
+}
+
+.mat-mdc-list-option .mdc-radio .mdc-radio__native-control:enabled:checked+.mdc-radio__background .mdc-radio__outer-circle{
+  border-color: #264b84!important;
+}
+
+/* styles for mat stepper step custom color */
+.mat-step-header .mat-step-icon-selected, .mat-step-header .mat-step-icon-state-done, .mat-step-header .mat-step-icon-state-edit{
+  background-color: #264b84 !important;
 }

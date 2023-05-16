@@ -9,12 +9,12 @@
       </button>
       <button mat-icon-button (click)="viewDashboard()" class="sideNav-button"
         matTooltip="Ver estadisticas observatorio" [matTooltipPosition]="'left'"
-        *ngIf="projectEnvironment.modules.dashboard">
+        *ngIf="projectEnvironment.modules.dashboard && loginService.getUserRol()=='Consulta'">
         <img class="icon" src="assets/img/SVG/dashboardIcon.svg" />
       </button>
-      <button mat-icon-button (click)="viewUserDashboard()" class="sideNav-button"
-      matTooltip="Abrir dashboard usuario" [matTooltipPosition]="'left'">
-        <mat-icon>menu</mat-icon>
+      <button mat-icon-button (click)="viewUserDashboard()" class="sideNav-button" matTooltip="Abrir dashboard usuario"
+        [matTooltipPosition]="'left'" *ngIf="loginService.getUserRol()=== 'Reconocedor'">
+        <img class="icon" src="assets/img/SVG/dash.svg" />
       </button>
       <!-- functionality has to be added -->
       <button mat-icon-button class="widgetButton" class="sideNav-button" (click)="viewMapPot()" matTooltip="Ver POT"
