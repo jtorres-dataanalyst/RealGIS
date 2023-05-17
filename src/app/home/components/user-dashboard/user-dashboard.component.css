@@ -94,3 +94,7 @@ table {
 tr.example-detail-row {
   height: 0;
 }
+
+.enabled{
+  font-size: 14px;
+}

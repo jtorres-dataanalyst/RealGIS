@@ -15,6 +15,7 @@ import { SelectionModel } from '@angular/cdk/collections';
   styleUrls: ['./table-report.component.css'],
 })
 export class TableReportComponent implements OnInit {
+
   list: any[]; // all the forms inside db
   unitsList: any[];
   filteredList: any[] = [];
@@ -54,7 +55,7 @@ export class TableReportComponent implements OnInit {
   observation = new FormGroup({});
 
   estado_calidad: string
-
+  accesToken: any
 
   constructor(
     protected assetService: AssetService,
@@ -63,6 +64,7 @@ export class TableReportComponent implements OnInit {
   ) { }
 
   async ngOnInit() {
+
     const data = await this.assetService.getAllActives().toPromise();
     this.list = data.filter(
       element => element.formulario_id === environment.formId
@@ -145,6 +147,7 @@ export class TableReportComponent implements OnInit {
         formulario_captura_campo_capturaencampo: element.formulario_captura_campo_capturaencampo,
         formulario_captura_campo_observacion: element.formulario_captura_campo_observacion,
         formulario_campo_id: element.formulario_campo_id,
+        formulario_captura_campo_aprobado: element.formulario_captura_campo_aprobado,
       };
 
       this.observation.addControl(element.formulario_campo_nombre, new FormControl(element.formulario_captura_campo_observacion));
@@ -187,6 +190,8 @@ export class TableReportComponent implements OnInit {
         this.formUnitsData.data = this.unitsArray[0]
       });
     }
+
+    this.setSelectionApproval();
   }
   openPicture(url) {
     window.open(url)
@@ -203,6 +208,15 @@ export class TableReportComponent implements OnInit {
     if (this.filteredList.length === 0) {
       this.emptySearchMessage = 'No hay encuestas asociadas al NIC ingresado'
     }
+  }
+
+  setSelectionApproval() {
+    this.formDigitalData.data.forEach(row => {
+      if (row.formulario_captura_campo_aprobado === true) {
+        this.selection.select(row)
+        this.observation.get(row.formulario_campo_nombre).disable()
+      }
+    })
   }
 
   toggleDataDisplay() {
@@ -242,7 +256,6 @@ export class TableReportComponent implements OnInit {
   }
   //check if an specific field has beeen aproved
   isFieldApproved(formulario_campo_nombre) {
-
     return this.selection.selected.some(obj => Object.values(obj).includes(formulario_campo_nombre));
   }
 
@@ -251,6 +264,7 @@ export class TableReportComponent implements OnInit {
       this.formDigitalData.data.forEach(async row => {
         const hashRequest = await this.assetDataService.getFormularioCapturaCampo(row.formulario_captura_campo_id).toPromise();
         const isFieldApproved = this.isFieldApproved(row.formulario_campo_nombre);
+
         hashRequest.formulario_captura_campo_aprobado = isFieldApproved
         hashRequest.formulario_captura_campo_observacion = isFieldApproved ? '' : this.observation.get(row.formulario_campo_nombre).value;
 

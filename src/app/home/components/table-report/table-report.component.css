@@ -52,6 +52,11 @@
   text-align: center;
 }
 
+.mat-column-select {
+  width: 5%;
+  text-align: center; 
+}
+
 .mdc-data-table__header-cell {
   text-align: center;
   font-size: 13px;

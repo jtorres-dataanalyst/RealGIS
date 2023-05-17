@@ -28,7 +28,7 @@ export class UserDashboardComponent implements AfterViewInit {
   myForms: any[];
   filteredForms = new MatTableDataSource([]);
   showList: boolean = false;
-  columnsToDisplay: string[] = ['formulario_captura_scene', 'formulario_captura_estado_captura', 'zoomTo', 'qualityAssessment', 'edit'];
+  columnsToDisplay: string[] = ['formulario_captura_scene', 'formulario_captura_apro_digital', 'zoomTo', 'qualityAssessment', 'edit'];
   currentView: string;
   filterDictionary = new Map<string, string>()
   selectedElement: any
@@ -57,6 +57,7 @@ export class UserDashboardComponent implements AfterViewInit {
   async ngAfterViewInit() {
     // const datsuser = await this.assetService.getActivesByUserId({usuario_realgisIdF: this.loginService.getuserId()}).toPromise()
     // console.log(datsuser)
+
     const data = await this.assetService.getAllActives().toPromise();
     this.myForms = data.filter(e => e.usuario_realgisid === this.loginService.getuserId() && e.formulario_id === environment.formId)
     this.filteredForms.data = this.myForms;

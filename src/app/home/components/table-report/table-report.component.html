@@ -22,8 +22,10 @@
                             <div matListItemTitle>NIC: {{element.formulario_captura_scene}}
                                 <mat-icon>{{geticon(element.formulario_captura_estado_captura)}}</mat-icon>
                             </div>
-                            <div matListItemLine>Estado de la encuesta digital: {{element.formulario_captura_apro_digital}}</div>
-                            <div matListItemLine>Estado de la encuesta en sitio: {{element.formulario_captura_apro_campo}}</div>
+                            <div matListItemLine>Estado de la encuesta digital:
+                                {{element.formulario_captura_apro_digital}}</div>
+                            <div matListItemLine>Estado de la encuesta en sitio:
+                                {{element.formulario_captura_apro_campo}}</div>
                         </mat-list-option>
                     </mat-selection-list>
                     <mat-paginator [style]="filteredList.length<pageSize?'display : none;':''" #paginator
@@ -33,7 +35,7 @@
                     <p *ngIf="filteredList.length===0"> {{emptySearchMessage}}</p>
                     <mat-divider></mat-divider>
                     <div class="action-button">
-                        <button *ngIf="encuestas.selectedOptions.hasValue()" mat-button
+                        <button *ngIf="encuestas.selectedOptions.hasValue()" mat-raised-button
                             (click)="getFormData(encuestas.selectedOptions.selected[0].value[1],encuestas.selectedOptions.selected[0].value[0]); completeStep()"
                             matStepperNext>Siguiente</button>
                     </div>
@@ -47,7 +49,7 @@
                         (click)="zoomTo(encuestas.selectedOptions.selected[0].value[1])" />
                     <img src="assets/img/SVG/doc.svg" class="icon" (click)="toggleDataDisplay()"
                         matTooltip="Mostrar datos encuesta" />
-                    <img src="assets/img/SVG/doc.svg" class="icon" (click)="toggleUnitsDisplay()"
+                    <img src="assets/img/SVG/attachment.svg" class="icon" (click)="toggleUnitsDisplay()"
                         matTooltip="Mostrar unidades asociadas" />
                 </div>
 
@@ -56,6 +58,7 @@
                         <!-- Checkbox Column -->
                         <ng-container matColumnDef="select">
                             <th mat-header-cell *matHeaderCellDef>
+                                Aprobacion
                                 <mat-checkbox (change)="$event ? toggleAllRows() : null"
                                     [checked]="selection.hasValue() && isAllSelected()"
                                     [indeterminate]="selection.hasValue() && !isAllSelected()"
@@ -81,7 +84,8 @@
                                 </ng-container>
                                 <ng-template #imageIcon>
                                     <div class="image-icon-container">
-                                        <mat-icon (click)="openPicture(element.formulario_captura_campo_valor)" class="image-icon">photo</mat-icon>
+                                        <mat-icon (click)="openPicture(element.formulario_captura_campo_valor)"
+                                            class="image-icon">photo</mat-icon>
                                     </div>
                                 </ng-template>
                                 <ng-template #text>
@@ -92,9 +96,9 @@
                         <ng-container matColumnDef="formulario_captura_campo_capturaencampo">
                             <th mat-header-cell *matHeaderCellDef>Capturar en sitio</th>
                             <td mat-cell *matCellDef="let element">
-                                <mat-icon>
-                                    {{element.formulario_captura_campo_capturaencampo?'check':'close'}}
-                                </mat-icon>
+
+                                {{element.formulario_captura_campo_capturaencampo?'Si':'No'}}
+
                             </td>
                         </ng-container>
                         <ng-container matColumnDef="observaciones">
@@ -140,7 +144,7 @@
                 </div>
                 <mat-divider></mat-divider>
                 <div class="action-button">
-                    <button mat-button *ngIf="showDigitalData"
+                    <button mat-raised-button *ngIf="showDigitalData"
                         (click)="completeStep(); stepper.next(); approveDigitalForm(encuestas.selectedOptions.selected[0].value[1]); showDigitalData = false; showUnitsData = false">
                         {{isAllSelected()?'Aprobar encuesta digital':'Enviar correcciones'}}
                     </button>
@@ -157,7 +161,8 @@
                 </div>
 
                 <div class="action-button">
-                    <button mat-button (click)="stepper.reset(); filteredList = []; input.value=''">Re-iniciar</button>
+                    <button mat-raised-button
+                        (click)="stepper.reset(); filteredList = []; input.value=''">Re-iniciar</button>
                 </div>
             </mat-step>
 

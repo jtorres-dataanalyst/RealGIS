@@ -104,7 +104,7 @@ export class ModalComponent implements OnInit {
       this.fieldTypes = data;
       this.fields = await this.getFields(this.formId, this.myForm);
       this.graphic ? this.myForm.get('Predio').setValue(this.graphic.attributes.codigo_uni) : null;
-      this.myForm.get('Correo electronico').setValidators([Validators.required, Validators.email])
+      this.myForm.get('Correo electronico').setValidators([Validators.email])
       this.getTypes(this.fields);
       this.fields.forEach(field => {
         this.myFormCheck.addControl(field.formulario_campo_nombre, this.formBuilder.control(false))
