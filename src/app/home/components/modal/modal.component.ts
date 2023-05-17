@@ -199,6 +199,7 @@ export class ModalComponent implements OnInit {
   }
   //handler for image input
   async onFileSelected(event: any, formControlName: string) {
+
     let urlService = environment.apiUrl.replace('rest', 'ImagenApp/')
     const value = event.target.files[0];
     this.selectedFilesArray.push(value);
@@ -338,11 +339,22 @@ export class ModalComponent implements OnInit {
     const formGroup = this.editRecord ? this.existingDataForm : this.myForm;
     const control = formGroup.get(controlName);
 
+    const button = document.getElementById(controlName)
+    const formField = document.getElementById(`formField_${controlName}`)
+
     if (event.checked) {
       control.disable();
       if (this.editRecord) control.reset();
+      if (button) {
+        button.className = 'disabled';
+        formField.className = 'file-disabled';
+      }
     } else {
       control.enable();
+      if (button) {
+        button.className = 'upload-icon';
+        formField.className = 'aligned-left';
+      }
     }
   }
 
@@ -446,9 +458,8 @@ export class ModalComponent implements OnInit {
       })
   }
 
-  public createForm() {
-
-    if (this.myForm.valid) {
+  callImageService() {
+    if (this.selectedFilesArray.length > 0) {
       const toBase64 = file => new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.readAsDataURL(file);
@@ -456,14 +467,25 @@ export class ModalComponent implements OnInit {
         reader.onerror = error => reject(error);
       });
       let Main = async () => {
-        let nameFile = this.selectedFilesArray[0].name // revisar
+        let nameFile
         for (let i = 0; i < this.selectedFilesArray.length; i++) {
+          nameFile = this.selectedFilesArray[i].name
           const convertedFile = await toBase64(this.selectedFilesArray[i]);
           const reqPost = { "NombreImagen": nameFile, "ImagenBase64": convertedFile.toString().split(',')[1] }
-          this.formService.postImages(reqPost).subscribe((res) => { console.log(res) })
+          this.formService.postImages(reqPost).subscribe((res) => {
+            console.log(res)
+          })
         }
       };
       Main.call(this);
+    }
+  }
+
+  public createForm() {
+
+    if (this.myForm.valid) {
+
+      this.callImageService()
 
       const formDetails = {
         formulario_captura_scene: this.myNic.value,
@@ -475,7 +497,8 @@ export class ModalComponent implements OnInit {
         usuario_realgisId: this.usuarioId,
         formulario_captura_usuario_creacion: this.usuarioRol === 'Reconocedor campo' ? 1 : 0,
         formulario_captura_observacion: this.myFormObservacion.value, //Aqui va la observacion de Calidad
-        formulario_captura_estado_captura: 'Creado'
+        formulario_captura_estado_captura: 'Creado',
+        formulario_captura_apro_digital: 'Creado'
       };
       this.assetService
         .createActive(formDetails)
@@ -510,9 +533,10 @@ export class ModalComponent implements OnInit {
       }
 
     })
-    this.updateFormCaptura()
-    this.displaySnackBar('successEdit')
-    this.dialogRef.close()
+    this.callImageService();
+    this.updateFormCaptura();
+    this.displaySnackBar('successEdit');
+    this.dialogRef.close();
   }
   // this method updates the field "observacion" and "estado_captura" in formulario_captura table
   async updateFormCaptura() {
@@ -523,9 +547,9 @@ export class ModalComponent implements OnInit {
     if (previous !== current) {
       hashRequest.formulario_captura_observacion = current;
     }
-    if (this.usuarioRol === "Reconocedor campo" && hashRequest.formulario_captura_apro_campo === 'Rechazado'){
+    if (this.usuarioRol === "Reconocedor campo" && hashRequest.formulario_captura_apro_campo === 'Rechazado') {
       hashRequest.formulario_captura_apro_campo = 'Corregido'
-    } else if (this.usuarioRol === "Reconocedor" && hashRequest.formulario_captura_apro_digital === 'Rechazado'){
+    } else if (this.usuarioRol === "Reconocedor" && hashRequest.formulario_captura_apro_digital === 'Rechazado') {
       hashRequest.formulario_captura_apro_digital = 'Corregido'
     }
     this.assetService.updateActive(this.formularioCapturaId, hashRequest).subscribe(response => { console.log(response) })

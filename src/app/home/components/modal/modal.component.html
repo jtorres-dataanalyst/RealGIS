@@ -25,7 +25,7 @@
     <div *ngFor="let field of filterFields(fields);" [formGroup]="editRecord?existingDataForm:myForm">
 
       <mat-form-field *ngIf="field.type=='text'|| field.type=='number'" appearance="outline">
-        <mat-checkbox  matSuffix [formControl]="myFormCheck.get(field.formulario_campo_nombre)"
+        <mat-checkbox matSuffix [formControl]="myFormCheck.get(field.formulario_campo_nombre)"
           matTooltip="Tomar en campo" (change)="onCheckboxChange($event, field.formulario_campo_nombre)"></mat-checkbox>
         <mat-label>{{field.formulario_campo_nombre}}</mat-label>
 
@@ -51,7 +51,7 @@
 
       <mat-form-field *ngIf="field.type=='combo'" appearance="outline">
         <mat-checkbox matSuffix [formControl]="myFormCheck.get(field.formulario_campo_nombre)"
-          matTooltip="Tomar en campo" (input)="formInputChange($event,field.formulario_campo_nombre)"></mat-checkbox>
+          matTooltip="Tomar en campo" (change)="onCheckboxChange($event, field.formulario_campo_nombre)"></mat-checkbox>
         <mat-label>{{field.formulario_campo_nombre}}</mat-label>
         <mat-select [required]="field.formulario_campo_requerido" [formControlName]="field.formulario_campo_nombre">
           <mat-option *ngFor="let option of field.options" [value]="option">{{option}}</mat-option>
@@ -60,8 +60,8 @@
       </mat-form-field>
 
       <mat-form-field *ngIf="field.type=='date'" appearance="outline">
-        <mat-checkbox  matSuffix [formControl]="myFormCheck.get(field.formulario_campo_nombre)"
-          matTooltip="Tomar en campo" (input)="formInputChange($event,field.formulario_campo_nombre)"></mat-checkbox>
+        <mat-checkbox matSuffix [formControl]="myFormCheck.get(field.formulario_campo_nombre)"
+          matTooltip="Tomar en campo" (change)="onCheckboxChange($event, field.formulario_campo_nombre)"></mat-checkbox>
         <mat-label>{{field.formulario_campo_nombre}}</mat-label>
 
         <input matInput [required]="field.formulario_campo_requerido" [matDatepicker]="picker"
@@ -74,17 +74,18 @@
       </mat-form-field>
 
       <div class="fileContainer" *ngIf="field.type=='file'">
-        <span style="margin-right: 10px; font-size: 14px;">{{field.formulario_campo_nombre}}</span>
-        <button (click)="fileInput.click()">
-          <img src="assets/img/SVG/upload.svg">
-        </button>
-        <mat-checkbox  matSuffix [formControl]="myFormCheck.get(field.formulario_campo_nombre)"
-          matTooltip="Tomar en campo" style="float:right"
-          (input)="formInputChange($event,field.formulario_campo_nombre)"></mat-checkbox>
-        <input hidden (change)="onFileSelected($event,field.formulario_campo_nombre)" #fileInput type="file">
-        <span class="file-name" *ngIf="!editRecord">{{this.fileInput.value.split('\\').pop()}}</span>
-        <span class="file-name" *ngIf="editRecord">{{
-          existingDataForm.get(field.formulario_campo_nombre).value.split('/').pop()}}</span>
+        <div [id]="'formField_'+ field.formulario_campo_nombre" class="aligned-left">
+          <span style="margin-right: 10px; font-size: 14px;">{{field.formulario_campo_nombre}}</span>
+          <img [id]='field.formulario_campo_nombre' class="upload-icon" src="assets/img/SVG/upload.svg" (click)="fileInput.click()">
+          <input hidden (change)="onFileSelected($event,field.formulario_campo_nombre)" #fileInput type="file">
+          <span class="file-name" *ngIf="!editRecord">{{fileInput.value.split('\\').pop()}}</span>
+          <span class="file-name" *ngIf="editRecord"> <a [href]="existingDataForm.get(field.formulario_campo_nombre).value" target="_blank"> {{
+            existingDataForm.get(field.formulario_campo_nombre).value.split('/').pop()}} </a></span> 
+        </div>
+
+        <mat-checkbox [formControl]="myFormCheck.get(field.formulario_campo_nombre)" matTooltip="Tomar en campo"
+          (change)="onCheckboxChange($event, field.formulario_campo_nombre)"></mat-checkbox>
+
         <!-- <mat-icon matSuffix *ngIf="editRecord && isMobileDevice()"
           [ngClass]="myFormCheck.get(field.formulario_campo_nombre).value?'icon-red':'icon-green'">circle</mat-icon> -->
       </div>
