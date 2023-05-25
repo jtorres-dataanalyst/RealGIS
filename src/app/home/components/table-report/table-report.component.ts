@@ -8,6 +8,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { MatStepper } from '@angular/material/stepper';
 import { MapService } from 'src/app/view/services/map.service';
 import { SelectionModel } from '@angular/cdk/collections';
+import { LoginService } from '../../services/login/login.service';
 
 @Component({
   selector: 'app-table-report',
@@ -15,6 +16,7 @@ import { SelectionModel } from '@angular/cdk/collections';
   styleUrls: ['./table-report.component.css'],
 })
 export class TableReportComponent implements OnInit {
+  isMinimized: boolean = false;
 
   list: any[]; // all the forms inside db
   unitsList: any[];
@@ -29,13 +31,15 @@ export class TableReportComponent implements OnInit {
 
   //show or hide digital and field data
   showDigitalData: boolean = false;
+  showOnSiteData: boolean = false;
   showUnitsData: boolean = false;
   showFieldData: boolean = false;
 
   //this specifies the colums to display in tables
   columnsToDisplay = ['select', 'formulario_campo_nombre', 'formulario_captura_campo_valor', 'formulario_captura_campo_capturaencampo', 'observaciones'];
   columnsToDisplayUnits = ['formulario_campo_nombre', 'formulario_captura_campo_valor'];
-  selection = new SelectionModel(true, []);
+  digitalSelection = new SelectionModel(true, []);
+  onSiteSelection = new SelectionModel(true,[]);
 
   formDigitalData = new MatTableDataSource([]);
   formOnSiteData = new MatTableDataSource([]);
@@ -61,7 +65,15 @@ export class TableReportComponent implements OnInit {
     protected assetService: AssetService,
     protected assetDataService: FormCapRowService,
     protected mapService: MapService,
+    protected loginService: LoginService,
   ) { }
+
+  onMinimize() {
+    this.isMinimized = true;
+  }
+  onMaximize() {
+    this.isMinimized = false;
+  }
 
   async ngOnInit() {
 
@@ -93,34 +105,44 @@ export class TableReportComponent implements OnInit {
   }
 
   /** Whether the number of selected elements matches the total number of rows. */
-  isAllSelected() {
-    const numSelected = this.selection.selected.length;
-    const numRows = this.formDigitalData.data.length;
+  isAllSelected(selection, data) {
+    const numSelected = selection.selected.length;
+    const numRows = data.data.length;
     return numSelected === numRows;
   }
   /** Selects all rows if they are not all selected; otherwise clear selection. */
-  toggleAllRows() {
-    if (this.isAllSelected()) {
-      this.selection.clear();
+  toggleAllRows(selection, data) {
+  
+    if (this.isAllSelected(selection, data)) {
+      selection.clear();
       this.observation.enable()
       return;
     }
 
-    this.selection.select(...this.formDigitalData.data);
+    selection.select(...data.data);
     this.observation.disable()
   }
-  selectRow(event, row) {
+
+  selectRow(event, row, selection) {
     const control = this.observation.get(row.formulario_campo_nombre);
 
-    event ? this.selection.toggle(row) : null;
+    event ? selection.toggle(row) : null;
     event.checked ? control.disable() : control.enable()
   }
 
   filterFields(fields) {
-    const filterPredicate = (field) => {
+
+    const filterPredicateA = (field) => {
       return !this.onSiteFields.includes(field.formulario_campo_id) && !this.excludedFields.includes(field.formulario_campo_id);
     }
-    return fields.filter(filterPredicate)
+    const filterPredicateB = (field) => {
+      return this.onSiteFields.includes(field.formulario_campo_id) && !this.excludedFields.includes(field.formulario_campo_id);
+    }
+
+    const filteredFieldsA = fields.filter(filterPredicateA);
+    const filteredFieldsB = fields.filter(filterPredicateB);
+
+    return [filteredFieldsA, filteredFieldsB];
   }
 
   // Method to handle page events
@@ -131,7 +153,7 @@ export class TableReportComponent implements OnInit {
   // this completes the mat stepper steps, programatically
   completeStep() {
     this.stepper.selected.completed = true;
-    // this.stepper.next();
+    this.stepper.next();
   }
   // Method get form data when first step is completed
   async getFormData(formulario_captura_id: any, nic: any) {
@@ -154,7 +176,9 @@ export class TableReportComponent implements OnInit {
       fields.push(row)
     });
 
-    this.formDigitalData.data = this.filterFields(fields);
+    const [filteredFieldsDigital, filteredFieldsOnSite] = this.filterFields(fields);
+    this.formDigitalData.data = filteredFieldsDigital;
+    this.formOnSiteData.data = filteredFieldsOnSite;
 
     const units = this.unitsList.filter(element =>
       element.formulario_captura_scene === nic
@@ -213,21 +237,30 @@ export class TableReportComponent implements OnInit {
   setSelectionApproval() {
     this.formDigitalData.data.forEach(row => {
       if (row.formulario_captura_campo_aprobado === true) {
-        this.selection.select(row)
+        this.digitalSelection.select(row)
         this.observation.get(row.formulario_campo_nombre).disable()
       }
     })
   }
 
-  toggleDataDisplay() {
+  toggleDigitalDataDisplay() {
     this.showDigitalData = !this.showDigitalData;
-    this.showUnitsData ? this.showUnitsData = false : null
+    this.showOnSiteData = false; 
+    this.showUnitsData = false;
     this.formDigitalData.paginator ? null : this.formDigitalData.paginator = this.paginator.toArray()[1];
+  }
+
+  toggleOnSiteDataDisplay() {
+    this.showOnSiteData = !this.showOnSiteData;
+    this.showDigitalData = false;
+    this.showUnitsData = false;
+    this.formOnSiteData.paginator ? null : this.formOnSiteData.paginator = this.paginator.toArray()[2];
   }
 
   toggleUnitsDisplay() {
     this.showUnitsData = !this.showUnitsData;
-    this.showDigitalData ? this.showDigitalData = false : null
+    this.showDigitalData = false;
+    this.showOnSiteData = false; 
   }
   //zoom to the selected form
   zoomTo(formulario_captura_id) {
@@ -255,15 +288,15 @@ export class TableReportComponent implements OnInit {
     }
   }
   //check if an specific field has beeen aproved
-  isFieldApproved(formulario_campo_nombre) {
-    return this.selection.selected.some(obj => Object.values(obj).includes(formulario_campo_nombre));
+  isFieldApproved(formulario_campo_nombre, selection) {
+    return selection.selected.some(obj => Object.values(obj).includes(formulario_campo_nombre));
   }
 
-  async approveDigitalForm(formulario_captura_id) {
+  async approveForm(formulario_captura_id, selection, data  ) {
     try {
-      this.formDigitalData.data.forEach(async row => {
+      data.data.forEach(async row => {
         const hashRequest = await this.assetDataService.getFormularioCapturaCampo(row.formulario_captura_campo_id).toPromise();
-        const isFieldApproved = this.isFieldApproved(row.formulario_campo_nombre);
+        const isFieldApproved = this.isFieldApproved(row.formulario_campo_nombre, selection);
 
         hashRequest.formulario_captura_campo_aprobado = isFieldApproved
         hashRequest.formulario_captura_campo_observacion = isFieldApproved ? '' : this.observation.get(row.formulario_campo_nombre).value;
@@ -272,13 +305,21 @@ export class TableReportComponent implements OnInit {
       })
 
       const hashRequestFormularioCaptura = await this.assetService.getActive(formulario_captura_id).toPromise();
+      console.log(hashRequestFormularioCaptura)
+      hashRequestFormularioCaptura.formulario_captura_usuario_cc = this.loginService.getuserId();
+      hashRequestFormularioCaptura.formulario_captura_fecha_calidad =  new Date();
+      
+      let campo: string;
 
-      if (this.isAllSelected()) {
-        hashRequestFormularioCaptura.formulario_captura_apro_digital = 'Aprobado'
-
-      } else {
-        hashRequestFormularioCaptura.formulario_captura_apro_digital = 'Rechazado'
+      if (selection === this.digitalSelection) {
+        campo = 'formulario_captura_apro_digital';
+      } else if (selection === this.onSiteSelection) {
+        campo = 'formulario_captura_apro_campo';
       }
+      
+      const status = this.isAllSelected(selection, data) ? 'Aprobado' : 'Rechazado';
+      hashRequestFormularioCaptura[campo] = status;
+
       this.assetService.updateActive(formulario_captura_id, hashRequestFormularioCaptura).subscribe(response => { console.log(response) })
       this.estado_calidad = 'Exitoso'
     } catch (error) {

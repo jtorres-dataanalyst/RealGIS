@@ -23,7 +23,7 @@
     </button>
     <button mat-icon-button matTooltip="Lista de Capas" class="widgetButton"
       (click)="openDialog('DialogLayersList',layerList, position['topRight'])"
-      *ngIf="projectEnvironment.modules.layerList && !homeComponent.activatedViewDashboard && loginService.getUserRol() !=='Reconocedor campo' ">
+      *ngIf="projectEnvironment.modules.layerList && !homeComponent.activatedViewDashboard">
       <img class="icon" src="assets/img/SVG/layersIcon.svg" />
     </button>
     <button mat-icon-button matTooltip="Busqueda" class="widgetButton"

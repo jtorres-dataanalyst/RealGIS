@@ -3,28 +3,36 @@
     font-size: medium;
     display: flex;
     height: 35px;
-    align-items: center;
-    cursor: move;
     background-color: #264b84;
+    align-items: center;
 }
 
-.closeButton {
-    margin-left: auto;
-    padding-right: 0%;
+.drag {
+    cursor: move;
+    flex-grow: 1;
+    align-items: center;
+    display: flex;
 }
 
+.widget-icon{
+    height: 24px;
+    margin-right: 5px;
+    margin-left: 5px;
+}
 /* bigger icon exceeds mat-icon container */
 .icon { 
     height: 24px;
     width: 24px;
+    cursor: pointer;
 }
 
-.mat-mdc-icon-button {
-    --mat-mdc-button-persistent-ripple-color: transparent;
-    --mat-mdc-button-ripple-color: transparent;
-}
-
-.barIcon {
+.icon-container{
+    display: flex;
+    justify-content: flex-end;
+    margin-right: 5px;
     margin-left: 5px;
-    margin-right: 10px;
+}
+
+.icon + .icon {
+    margin-left: 5px;
 }

@@ -9,10 +9,12 @@ import { MapService } from 'src/app/view/services/map.service';
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { UserDashboardComponent } from '../user-dashboard/user-dashboard.component';
 
+
+
 @Component({
   selector: 'app-sidebar',
   templateUrl: './sidebar.component.html',
-  styleUrls: ['./sidebar.component.css']
+  styleUrls: ['./sidebar.component.css'],
 })
 export class SidebarComponent {
   @ViewChild('sidenav') sidenav: MatSidenav;
@@ -21,7 +23,7 @@ export class SidebarComponent {
   project: string = environment.project;
   version: string = environment.version;
   documentationUrl: string = environment.documentationUrl;
-
+  rejectedForms:number
 
   constructor(
     protected dialog: MatDialog,
@@ -29,10 +31,12 @@ export class SidebarComponent {
     public homeComponent: HomeComponent,
     public mapService: MapService,
     private _snackBar: MatSnackBar,
+
   ) {
   }
 
   toggle() {
+    this.rejectedForms = this.loginService.getNumberOfRejectedForms()
     this.sidenav.toggle();
     this.homeComponent.sidenavView = !this.homeComponent.sidenavView;
   }

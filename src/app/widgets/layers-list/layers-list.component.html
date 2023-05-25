@@ -1,3 +1,7 @@
-<app-title-bar [title]='"Lista de Capas"' [icon]="'assets/img/SVG/layersIcon.svg'"></app-title-bar>
-<div id="divLayersList" class="LayersList">
+<app-title-bar [title]='"Lista de Capas"' [icon]="'assets/img/SVG/layersIcon.svg'" (minimizeDialog)="onMinimize()"
+(maximizeDialog)="onMaximize()"></app-title-bar>
+<div [hidden]="isMinimized">
+    <div id="divLayersList" class="LayersList">
+    </div>
 </div>
+

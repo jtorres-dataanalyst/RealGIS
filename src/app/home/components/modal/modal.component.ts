@@ -27,6 +27,8 @@ export class ModalComponent implements OnInit {
   @ViewChildren(MatPaginator) paginatorList: QueryList<MatPaginator>;
   @ViewChild('nicInput', { read: MatAutocompleteTrigger }) nicAutoCompleteTrigger: MatAutocompleteTrigger;
 
+  isMinimized: boolean = false;
+
   myNic = new FormControl('');
   nicOptions: any[] = []
   ciiuOptions: any[] = []
@@ -110,6 +112,16 @@ export class ModalComponent implements OnInit {
         this.myFormCheck.addControl(field.formulario_campo_nombre, this.formBuilder.control(false))
       });
     });
+  }
+  // methods to handle modal minimization
+  onMinimize() {
+    console.log('minimize')
+    this.isMinimized = true;
+  }
+
+  onMaximize() {
+    console.log('maximize')
+    this.isMinimized = false;
   }
 
   ngOnInit() {
@@ -200,12 +212,19 @@ export class ModalComponent implements OnInit {
   //handler for image input
   async onFileSelected(event: any, formControlName: string) {
 
-    let urlService = environment.apiUrl.replace('rest', 'ImagenApp/')
-    const value = event.target.files[0];
-    this.selectedFilesArray.push(value);
+    const urlService = environment.apiUrl.replace('rest', 'ImagenApp/');
+    const file = event.target.files[0];
+    const extension = file.name.split('.').pop();
+    const suffix = formControlName === "Foto recibo" ? '_recibo' : formControlName === "Foto fachada" ? '_fachada' : '';
 
-    this.editRecord ? this.existingDataForm.controls[formControlName].setValue(urlService + value.name) : this.myForm.controls[formControlName].setValue(urlService + value.name);
+    const newFileName = `${this.myNic.value}${suffix}.${extension}`;
+    const modifiedFile = new File([file], newFileName, { type: file.type });
+    this.selectedFilesArray.push(modifiedFile);
+
+    const control = this.editRecord ? this.existingDataForm.controls[formControlName] : this.myForm.controls[formControlName];
+    control.setValue(urlService + newFileName);
   }
+
   // this method checks if the user is using a mobile device
   isMobileDevice(): boolean {
     const userAgent = navigator.userAgent.toLowerCase();
@@ -279,7 +298,11 @@ export class ModalComponent implements OnInit {
         this.existingData.forEach(row => {
           this.existingDataForm.addControl(row.formulario_campo_nombre, this.formBuilder.control(row.formulario_captura_campo_valor));
           this.myFormCheck.get(row.formulario_campo_nombre).setValue(row.formulario_captura_campo_capturaencampo);
-          row.formulario_captura_campo_capturaencampo ? this.existingDataForm.get(row.formulario_campo_nombre).disable() : null
+          if (this.usuarioRol === 'Reconocedor campo'){
+            row.formulario_captura_campo_capturaencampo ? null : this.existingDataForm.get(row.formulario_campo_nombre).disable() ;
+          } else {
+            row.formulario_captura_campo_capturaencampo ? this.existingDataForm.get(row.formulario_campo_nombre).disable() : null;
+          }
         })
         break
 
@@ -480,6 +503,7 @@ export class ModalComponent implements OnInit {
       Main.call(this);
     }
   }
+
 
   public createForm() {
 

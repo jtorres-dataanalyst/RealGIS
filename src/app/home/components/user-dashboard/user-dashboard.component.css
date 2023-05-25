@@ -95,6 +95,37 @@ tr.example-detail-row {
   height: 0;
 }
 
-.enabled{
-  font-size: 14px;
+.enabled {
+  font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.disabled{
+  font-size:14px;
+  color: rgb(194, 194, 194);
+  pointer-events: none;
+}
+
+.arrows-container {
+  margin-left: auto;
+  padding-right: 15px;
+}
+
+.arrow {
+  scale: 1.2;
+  cursor: pointer;
+}
+
+.back-arrow-container {
+  display: flex;
+  margin: 10px;
+  padding-left: 10px;
+  align-items: end;
+  padding-right: 10px;
+}
+
+.selected-nic {
+  flex-grow: 1;
+  text-align: end;
 }

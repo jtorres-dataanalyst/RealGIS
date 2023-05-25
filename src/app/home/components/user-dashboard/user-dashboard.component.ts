@@ -1,4 +1,4 @@
-import { Component, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, ViewChild, AfterViewInit, ViewChildren, QueryList } from '@angular/core';
 import { AssetService } from 'src/app/home/services/forms/form-cap.service';
 import { LoginService } from 'src/app/home/services/login/login.service';
 import { environment } from 'src/environments/environment';
@@ -10,6 +10,7 @@ import { MapService } from 'src/app/view/services/map.service';
 import { ModalComponent } from '../modal/modal.component';
 import { ComponentType } from '@angular/cdk/portal';
 import { MatDialog } from '@angular/material/dialog';
+import { FormCapRowService } from '../../services/forms/form-cap-row.service';
 
 @Component({
   selector: 'app-user-dashboard',
@@ -17,6 +18,8 @@ import { MatDialog } from '@angular/material/dialog';
   styleUrls: ['./user-dashboard.component.css'],
 })
 export class UserDashboardComponent implements AfterViewInit {
+
+  isMinimized: boolean = false;
   chartData = [
     { name: "Creado", value: 0 },
     { name: "Aprobado", value: 0 },
@@ -24,23 +27,34 @@ export class UserDashboardComponent implements AfterViewInit {
     { name: "Corregido", value: 0 },
   ];
   userRole = this.loginService.getUserRol()
+  userId = this.loginService.getuserId();
   modal: ComponentType<any> = ModalComponent;
   myForms: any[];
   filteredForms = new MatTableDataSource([]);
+  dataForm = new MatTableDataSource([]);
   showList: boolean = false;
+  showFormData: boolean = false;
+  showTabularData: boolean = false;
   columnsToDisplay: string[] = ['formulario_captura_scene', 'formulario_captura_apro_digital', 'zoomTo', 'qualityAssessment', 'edit'];
+  excludedFields = ['28', '55']; //hardCoded
+  columnsToDisplayQA: string[] =  ['formulario_campo_nombre','formulario_captura_campo_aprobado','formulario_captura_campo_valor','formulario_captura_campo_capturaencampo',  'observaciones'];
+  onSiteFields = ['29', '33', '42', '43', '44', '45', '46', '47', '48', '49', '56', '57', '58', '59', '60']; //hardCoded
   currentView: string;
   filterDictionary = new Map<string, string>()
   selectedElement: any
+  selectedNic: string
   //this is the formularios layer in map, it is defined in onNgInit
   formsLayer: any
   highlightItem: any;
+  paginators: QueryList<MatPaginator>
 
   @ViewChild('input') filterInput;
 
-  @ViewChild(MatPaginator, { static: false })
-  set paginator(paginator: MatPaginator) {
-    this.filteredForms.paginator = paginator;
+  @ViewChildren(MatPaginator) 
+
+  set paginator(queryList: QueryList<MatPaginator>) {
+    this.paginators = queryList
+    this.filteredForms.paginator = this.paginators.toArray()[0]
   }
 
   @ViewChild(MatSort, { static: false })
@@ -52,15 +66,23 @@ export class UserDashboardComponent implements AfterViewInit {
     private assetService: AssetService,
     private loginService: LoginService,
     private mapService: MapService,
-    protected dialog: MatDialog) { }
+    protected dialog: MatDialog,
+    protected formCapRowService: FormCapRowService) { }
 
+  onMinimize() {
+    this.isMinimized = true;
+  }
+  onMaximize() {
+    this.isMinimized = false;
+  }
   async ngAfterViewInit() {
-    // const datsuser = await this.assetService.getActivesByUserId({usuario_realgisIdF: this.loginService.getuserId()}).toPromise()
-    // console.log(datsuser)
-
-    const data = await this.assetService.getAllActives().toPromise();
-    this.myForms = data.filter(e => e.usuario_realgisid === this.loginService.getuserId() && e.formulario_id === environment.formId)
+    const userData = await this.assetService.getActivesByUserId({usuario_realgisIdF: this.userId}).toPromise();
+    this.myForms = userData['SDTformulario_captura'].filter(e => e.formulario_id === environment.formId);
     this.filteredForms.data = this.myForms;
+    
+    const numberOfRejecteds = this.myForms.filter(e=> e.formulario_captura_apro_digital === 'Rechazado');
+    this.loginService.setNumberOfRejectedForms(numberOfRejecteds.length)
+
 
     //override filter predicate, default behavior uses all fields to filter, here we will only search by NIC and Estado
     this.filteredForms.filterPredicate = function (record, filter) {
@@ -119,8 +141,8 @@ export class UserDashboardComponent implements AfterViewInit {
     }
   }
 
-  displayListClick() {
-    this.showList = !this.showList
+  openPicture(url) {
+    window.open(url)
   }
 
   clearInput() {
@@ -130,7 +152,7 @@ export class UserDashboardComponent implements AfterViewInit {
   }
 
   reEstablish() {
-    this.filterDictionary.set('formulario_captura_estado_captura', '')
+    this.filterDictionary.set('formulario_captura_apro_digital', '')
     this.currentView = '';
     this.setTableFilter();
   }
@@ -165,5 +187,38 @@ export class UserDashboardComponent implements AfterViewInit {
   editForm(formulario_captura_scene) {
     const data = { formulario_captura_scene: formulario_captura_scene }
     this.dialog.open(this.modal, { autoFocus: false, hasBackdrop: false, data: data })
+  }
+
+  filterFields(fields) {
+
+    const filterPredicateA = (field) => {
+      return !this.onSiteFields.includes(field.formulario_campo_id) && !this.excludedFields.includes(field.formulario_campo_id) && field.formulario_captura_campo_aprobado === false;
+    }
+    const filterPredicateB = (field) => {
+      return this.onSiteFields.includes(field.formulario_campo_id) && !this.excludedFields.includes(field.formulario_campo_id);
+    }
+
+    const filteredFieldsA = fields.filter(filterPredicateA);
+    const filteredFieldsB = fields.filter(filterPredicateB);
+
+    return [filteredFieldsA, filteredFieldsB];
+  }
+
+  async openQA(formulario_captura_id, formulario_captura_scene){
+    
+    const data  = await this.formCapRowService.getFormularioCapturaCampoByFormId({formulario_captura_id:formulario_captura_id}).toPromise();
+    const filteredFields = this.filterFields(data['SDTformulario_captura_campo'])[0]
+    this.dataForm.data = filteredFields;
+
+    this.dataForm.paginator =  this.paginators.toArray()[1];
+    this.showList = !this.showList;
+    this.showFormData = !this.showFormData;
+    this.selectedNic =  formulario_captura_scene;
+   
+  }
+  backToList(){
+    this.showFormData = !this.showFormData;
+    this.showList = !this.showList;
+    
   }
 }

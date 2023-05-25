@@ -1,7 +1,14 @@
-<div cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragBoundary=".cdk-overlay-container" cdkDragHandle class="bar"> 
-  <mat-icon class="barIcon">
-    <img id="iconBarTitle" class="icon" src={{icon}} /></mat-icon>
-  {{title}}
-  <button mat-icon-button matTooltip="Cerrar" class="closeButton" (click)="closeDialog()">
-    <img class="icon" src="assets/img/SVG/closeIcon.svg" /></button>
+<div class="bar">
+  <div cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragBoundary=".cdk-overlay-container" cdkDragHandle class="drag">
+    <img id="iconBarTitle" class="widget-icon" src={{icon}}>
+    <span>
+      {{title}}
+    </span>
+  </div>
+
+  <div class="icon-container">
+    <img *ngIf="!isMinimized" class="icon" src="assets/img/SVG/minimizar.svg" (click)="onMinimizeClick()">
+    <img *ngIf="isMinimized" class="icon" src="assets/img/SVG/maximizar.svg" (click)="onMaximizeClick()">
+    <img class="icon" src="assets/img/SVG/cerrar.svg" (click)="closeDialog()">
+  </div>
 </div>

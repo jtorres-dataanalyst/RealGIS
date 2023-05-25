@@ -3,16 +3,22 @@ import BasemapGallery from "@arcgis/core/widgets/BasemapGallery";
 import { MapService } from "../../view/services/map.service";
 import Basemap from "@arcgis/core/Basemap";
 
-
-
 @Component({
   selector: 'app-basemap-gallery',
   templateUrl: './basemap-gallery.component.html',
   styleUrls: ['./basemap-gallery.component.css']
 })
 export class BasemapGalleryComponent implements OnInit {
+  isMinimized: boolean = false;
   basemapGallery: BasemapGallery;
   constructor(public mapService: MapService) { }
+
+  onMinimize() {
+    this.isMinimized = true;
+  }
+  onMaximize() {
+    this.isMinimized = false;
+  }
 
   ngOnInit(): void {
     let basemapCCH = new Basemap({

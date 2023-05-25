@@ -16,8 +16,9 @@
             </button>
         </mat-form-field>
     </mat-dialog-content>
+    <mat-progress-bar *ngIf="showProgressBar"  mode="indeterminate"></mat-progress-bar>
     <mat-dialog-actions>
-        <button mat-flat-button type="submit" (click)="validacion()" style="margin: auto;"><mat-icon matPrefix
+        <button *ngIf="!showProgressBar" mat-flat-button type="submit" (click)="validacion()" style="margin: auto;"><mat-icon matPrefix
                 style="margin-right: 5px;">login</mat-icon>Ingresar</button>
     </mat-dialog-actions>
 </div>

@@ -1,2 +1,6 @@
-<app-title-bar [title]='"Vista General"' [icon]="'assets/img/SVG/expandIcon.svg'"></app-title-bar>
-<div id="overviewDiv" class="overview"><div id="extentDiv"></div>
+<app-title-bar [title]='"Vista General"' [icon]="'assets/img/SVG/expandIcon.svg'" (minimizeDialog)="onMinimize()"
+    (maximizeDialog)="onMaximize()"></app-title-bar>
+<div [hidden]="isMinimized">
+    <div id="overviewDiv" class="overview">
+        <div id="extentDiv"></div>
+    </div>

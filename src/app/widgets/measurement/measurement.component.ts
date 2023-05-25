@@ -8,12 +8,20 @@ import { MapService } from "../../view/services/map.service";
   styleUrls: ['./measurement.component.css']
 })
 export class MeasurementComponent implements OnInit, OnDestroy {
-
+  isMinimized: boolean = false;
   measurementWidget = new Measurement();
 
   constructor(protected mapService: MapService) { }
   ngOnDestroy(): void {
     this.measurementWidget.clear();
+  }
+
+  onMinimize() {
+    this.isMinimized = true;
+  }
+
+  onMaximize() {
+    this.isMinimized = false;
   }
 
   ngOnInit(): void {

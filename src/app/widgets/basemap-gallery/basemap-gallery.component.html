@@ -1,3 +1,7 @@
-<app-title-bar [title]='"Galeria de Mapas base"' [icon]="'assets/img/SVG/basemapIcon.svg'"></app-title-bar>
-<div id="divBasemapGallery" class="BasemapGallery">
+<app-title-bar [title]='"Galeria de Mapas base"' [icon]="'assets/img/SVG/basemapIcon.svg'" (minimizeDialog)="onMinimize()"
+(maximizeDialog)="onMaximize()"></app-title-bar>
+<div [hidden]="isMinimized">
+    <div id="divBasemapGallery" class="BasemapGallery">
+    </div>
 </div>
+

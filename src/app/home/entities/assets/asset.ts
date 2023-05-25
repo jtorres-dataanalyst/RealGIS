@@ -16,4 +16,7 @@ export class Asset {
     formulario_captura_apro_digital: string;
     formulario_captura_apro_campo: string;
     formulario_captura_estado_captura: string;
+    formulario_captura_usuario_cc: number;
+    formulario_captura_fecha_calidad: Date;
+
 }

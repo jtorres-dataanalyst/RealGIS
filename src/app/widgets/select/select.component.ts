@@ -13,6 +13,7 @@ import * as geometryEngineAsync from "@arcgis/core/geometry/geometryEngineAsync"
   styleUrls: ['./select.component.css']
 })
 export class SelectComponent implements OnInit, OnDestroy {
+  isMinimized: boolean = false;
   selectForm = new FormGroup({
     selectionForm: new FormControl('') as any
   });
@@ -30,6 +31,14 @@ export class SelectComponent implements OnInit, OnDestroy {
   }
   ngOnDestroy(): void {
     this.clearResults();
+  }
+
+  onMinimize() {
+    this.isMinimized = true;
+  }
+  
+  onMaximize() {
+    this.isMinimized = false;
   }
 
   ngOnInit(): void {}

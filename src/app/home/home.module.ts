@@ -46,6 +46,7 @@ import { MatSortModule } from "@angular/material/sort";
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatStepperModule } from '@angular/material/stepper';
 
+
 @NgModule({
     declarations: [
         HomeComponent,
@@ -95,7 +96,8 @@ import { MatStepperModule } from '@angular/material/stepper';
         NgxChartsModule,
         MatSortModule,
         MatBadgeModule,
-        MatStepperModule
+        MatStepperModule,
+        
     ]
 })
 export class HomeModule { }

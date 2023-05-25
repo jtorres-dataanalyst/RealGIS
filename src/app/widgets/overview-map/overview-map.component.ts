@@ -12,12 +12,20 @@ import * as reactiveUtils from "@arcgis/core/core/reactiveUtils";
   styleUrls: ['./overview-map.component.css']
 })
 export class OverviewMapComponent implements OnInit {
+  isMinimized: boolean = false;
   view: any;
   mainView: any;
 
   constructor(
     public mapService: MapService
   ) { }
+
+  onMinimize() {
+    this.isMinimized = true;
+  }
+  onMaximize() {
+    this.isMinimized = false;
+  }
 
   ngOnInit(): void {
     this.createOveriew().then(() => {

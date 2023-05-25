@@ -10,8 +10,17 @@ import Slider from "@arcgis/core/widgets/Slider";
 })
 export class LayersListComponent implements OnInit {
   layerList: LayerList;
+  isMinimized: boolean = false;
 
   constructor(public mapService: MapService) { }
+
+  onMinimize() {
+    this.isMinimized = true;
+  }
+  
+  onMaximize() {
+    this.isMinimized = false;
+  }
 
   ngOnInit(): void {
     this.layerList = new LayerList({

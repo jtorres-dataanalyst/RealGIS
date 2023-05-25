@@ -1,2 +1,5 @@
-<app-title-bar [title]='"Exportar Salida Gráfica"' [icon]="'assets/img/SVG/printIcon.svg'"></app-title-bar>
-<div id="printContainer"></div>
+<app-title-bar [title]='"Exportar Salida Gráfica"' [icon]="'assets/img/SVG/printIcon.svg'" (minimizeDialog)="onMinimize()"
+(maximizeDialog)="onMaximize()"></app-title-bar>
+<div [hidden]="isMinimized">
+    <div id="printContainer"></div>
+</div>

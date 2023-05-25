@@ -13,6 +13,7 @@ import { ComponentType } from '@angular/cdk/portal';
 })
 export class SearchComponent implements OnInit, OnDestroy {
   modal: ComponentType<any> = ModalComponent;
+  isMinimized: boolean = false;
 
   sqlForm = new FormGroup({
     capa: new FormControl('', Validators.required) as any,
@@ -50,6 +51,13 @@ export class SearchComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.clear();
+  }
+
+  onMinimize() {
+    this.isMinimized = true;
+  }
+  onMaximize() {
+    this.isMinimized = false;
   }
 
   searchFeatures() {
