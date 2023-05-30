@@ -30,6 +30,7 @@ export class MapViewComponent implements OnInit {
   view360 = environment.modules.view360;
   apiKey = environment.apiKeyArcGIS;
   mapReady: boolean = false;
+  isGeographicEditionActivated= false;
   @ViewChild('map', { static: true }) private mapViewEl!: ElementRef;
   @ViewChild(WidgetDirective, { static: true }) private appDirectiveWidget!: WidgetDirective;
 
@@ -45,6 +46,10 @@ export class MapViewComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.mapService.getGeographicEditionState().subscribe(isActive => {
+      this.isGeographicEditionActivated = isActive;
+    });
+
     this.chargeMap().then(() => {
       this.addWidgets();
       //Ocultar hotSpot de la lista de layers

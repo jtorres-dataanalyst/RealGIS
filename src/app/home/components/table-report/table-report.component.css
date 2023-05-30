@@ -54,7 +54,7 @@
 
 .mat-column-select {
   width: 5%;
-  text-align: center; 
+  text-align: center;
 }
 
 .mdc-data-table__header-cell {
@@ -66,15 +66,23 @@
   font-size: 13px;
 }
 
-.image-icon{
-  cursor:pointer
+.image-icon {
+  cursor: pointer
 }
 
-.image-icon-container{
+.image-icon-container {
   display: flex;
   justify-content: center;
 }
 
-.final-message{
+.final-message {
   max-width: 300px;
+}
+
+.disabled {
+  margin-right: 5px;
+  margin-left: 5px;
+  height: 35px;
+  pointer-events: none;
+  filter: grayscale(100%);
 }

@@ -39,7 +39,7 @@ export class TableReportComponent implements OnInit {
   columnsToDisplay = ['select', 'formulario_campo_nombre', 'formulario_captura_campo_valor', 'formulario_captura_campo_capturaencampo', 'observaciones'];
   columnsToDisplayUnits = ['formulario_campo_nombre', 'formulario_captura_campo_valor'];
   digitalSelection = new SelectionModel(true, []);
-  onSiteSelection = new SelectionModel(true,[]);
+  onSiteSelection = new SelectionModel(true, []);
 
   formDigitalData = new MatTableDataSource([]);
   formOnSiteData = new MatTableDataSource([]);
@@ -58,7 +58,7 @@ export class TableReportComponent implements OnInit {
   onSiteFields = ['29', '33', '42', '43', '44', '45', '46', '47', '48', '49', '56', '57', '58', '59', '60']; //hardCoded
   observation = new FormGroup({});
 
-  estado_calidad: string
+  estado_calidad: string = 'Inconcluso'
   accesToken: any
 
   constructor(
@@ -112,7 +112,7 @@ export class TableReportComponent implements OnInit {
   }
   /** Selects all rows if they are not all selected; otherwise clear selection. */
   toggleAllRows(selection, data) {
-  
+
     if (this.isAllSelected(selection, data)) {
       selection.clear();
       this.observation.enable()
@@ -245,7 +245,7 @@ export class TableReportComponent implements OnInit {
 
   toggleDigitalDataDisplay() {
     this.showDigitalData = !this.showDigitalData;
-    this.showOnSiteData = false; 
+    this.showOnSiteData = false;
     this.showUnitsData = false;
     this.formDigitalData.paginator ? null : this.formDigitalData.paginator = this.paginator.toArray()[1];
   }
@@ -260,7 +260,7 @@ export class TableReportComponent implements OnInit {
   toggleUnitsDisplay() {
     this.showUnitsData = !this.showUnitsData;
     this.showDigitalData = false;
-    this.showOnSiteData = false; 
+    this.showOnSiteData = false;
   }
   //zoom to the selected form
   zoomTo(formulario_captura_id) {
@@ -292,7 +292,7 @@ export class TableReportComponent implements OnInit {
     return selection.selected.some(obj => Object.values(obj).includes(formulario_campo_nombre));
   }
 
-  async approveForm(formulario_captura_id, selection, data  ) {
+  async approveForm(formulario_captura_id, selection, data, buttonId) {
     try {
       data.data.forEach(async row => {
         const hashRequest = await this.assetDataService.getFormularioCapturaCampo(row.formulario_captura_campo_id).toPromise();
@@ -305,10 +305,10 @@ export class TableReportComponent implements OnInit {
       })
 
       const hashRequestFormularioCaptura = await this.assetService.getActive(formulario_captura_id).toPromise();
-      console.log(hashRequestFormularioCaptura)
+
       hashRequestFormularioCaptura.formulario_captura_usuario_cc = this.loginService.getuserId();
-      hashRequestFormularioCaptura.formulario_captura_fecha_calidad =  new Date();
-      
+      hashRequestFormularioCaptura.formulario_captura_fecha_calidad = new Date();
+
       let campo: string;
 
       if (selection === this.digitalSelection) {
@@ -316,12 +316,29 @@ export class TableReportComponent implements OnInit {
       } else if (selection === this.onSiteSelection) {
         campo = 'formulario_captura_apro_campo';
       }
-      
+
       const status = this.isAllSelected(selection, data) ? 'Aprobado' : 'Rechazado';
       hashRequestFormularioCaptura[campo] = status;
 
+      if (status === 'Aprobado') {
+        if (campo === 'formulario_captura_apro_digital') {
+          if (hashRequestFormularioCaptura.formulario_captura_apro_campo === 'Aprobado') {
+            hashRequestFormularioCaptura.formulario_captura_estado_captura = 'Aprobado'
+          }
+        } else if (campo === 'formulario_captura_apro_campo') {
+          if (hashRequestFormularioCaptura.formulario_captura_apro_digital === 'Aprobado') {
+            hashRequestFormularioCaptura.formulario_captura_estado_captura = 'Aprobado'
+          }
+        }
+      }
+
       this.assetService.updateActive(formulario_captura_id, hashRequestFormularioCaptura).subscribe(response => { console.log(response) })
       this.estado_calidad = 'Exitoso'
+      this.showDigitalData = false;
+      this.showOnSiteData = false;
+      const button = document.getElementById(buttonId)
+      button.className = 'disabled'
+
     } catch (error) {
       this.estado_calidad = 'Fallido'
     }
@@ -329,5 +346,12 @@ export class TableReportComponent implements OnInit {
 
   onPageChangeUnitsTable(event) {
     this.formUnitsData.data = this.unitsArray[event.pageIndex]
+  }
+
+  reset() {
+    this.filteredList = [];
+    this.showDigitalData = false;
+    this.showOnSiteData = false;
+    this.estado_calidad = 'Inconcluso'
   }
 }

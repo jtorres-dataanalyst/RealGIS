@@ -46,20 +46,18 @@
                     </ng-container>
                 </mat-step>
                 <mat-step completed="false" editable="false">
-                    <ng-template matStepLabel>Revise los datos capturados de forma digital</ng-template>
+                    <ng-template matStepLabel>Revise los datos capturados digitalmente y en sitio</ng-template>
                     <div class="icons-container">
                         <img src="assets/img/SVG/zoom.svg" class="icon" matTooltip="Zoom"
                             (click)="zoomTo(encuestas.selectedOptions.selected[0].value[1])" />
-                        <img src="assets/img/SVG/doc.svg" class="icon" (click)="toggleDigitalDataDisplay()"
-                            matTooltip="Mostrar datos encuesta" />
-                        <img src="assets/img/SVG/doc.svg" class="icon" (click)="toggleOnSiteDataDisplay()"
-                            matTooltip="Mostrar datos encuesta" />
+                        <img id="digitalDataButton" src="assets/img/SVG/doc.svg" class="icon" (click)="toggleDigitalDataDisplay()"
+                            matTooltip="Mostrar datos encuesta digital" />
+                        <img id="onSiteDataButton" src="assets/img/SVG/doc2.svg" class="icon" (click)="toggleOnSiteDataDisplay()"
+                            matTooltip="Mostrar datos encuesta de campo" />
                         <img src="assets/img/SVG/attachment.svg" class="icon" (click)="toggleUnitsDisplay()"
                             matTooltip="Mostrar unidades asociadas" />
                     </div>
                     <!-- ACA EMPIEZAN LAS TABLAS -->
-                    <!-- <ng-container *ngFor="let tipoEncuesta of ['digital', 'campo']">
-                        <p>{{tipoEncuesta}}</p> -->
                     <div [style]="!showDigitalData?'display : none;':''" class="mat-elevation-z8">
                         <table mat-table [dataSource]="formDigitalData">
                             <!-- Checkbox Column -->
@@ -224,13 +222,16 @@
                     </div>
                     <mat-divider></mat-divider>
                     <div class="action-button">
-                        <button mat-raised-button *ngIf="showDigitalData"
-                            (click)="completeStep(); approveForm(encuestas.selectedOptions.selected[0].value[1], digitalSelection, formDigitalData); showDigitalData = false; showUnitsData = false">
+                        <button  mat-raised-button *ngIf="showDigitalData"
+                            (click)="approveForm(encuestas.selectedOptions.selected[0].value[1], digitalSelection, formDigitalData, 'digitalDataButton'); showDigitalData = false; showUnitsData = false">
                             {{isAllSelected(digitalSelection, formDigitalData)?'Aprobar encuesta digital':'Enviar correcciones digital'}}
                         </button>
-                        <button mat-raised-button *ngIf="showOnSiteData"
-                            (click)="completeStep(); approveForm(encuestas.selectedOptions.selected[0].value[1], onSiteSelection, formOnSiteData); showOnSiteData = false; showUnitsData = false">
+                        <button  mat-raised-button *ngIf="showOnSiteData"
+                            (click)="approveForm(encuestas.selectedOptions.selected[0].value[1], onSiteSelection, formOnSiteData, 'onSiteDataButton'); showOnSiteData = false; showUnitsData = false">
                             {{isAllSelected(onSiteSelection, formOnSiteData)?'Aprobar encuesta en sitio':'Enviar correcciones en sitio'}}
+                        </button>
+                        <button mat-raised-button (click)="completeStep()">
+                            Finalizar
                         </button>
                         
                     </div>
@@ -244,13 +245,12 @@
                             finalizado con estado: {{estado_calidad}}
                             ¿Desea iniciar un nuevo proceso de QA?</p>
                     </div>
-
-                    <div class="action-button">
-                        <button mat-raised-button
-                            (click)="stepper.reset(); filteredList = []; input.value=''">Re-iniciar</button>
-                    </div>
                 </mat-step>
             </mat-stepper>
+            <div class="action-button">
+                <button mat-raised-button style="margin-bottom:8px;"
+                    (click)="stepper.reset(); input.value = ''; reset()">Re-iniciar</button>
+            </div>
         </ng-container>
     </div>
 </div>

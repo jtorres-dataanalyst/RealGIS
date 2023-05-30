@@ -17,6 +17,8 @@ import { GeocodeService } from "../../services/geocode/geocode.service";
 import { environment } from 'src/environments/environment';
 import { MatPaginator } from '@angular/material/paginator';
 import { Validators } from '@angular/forms';
+import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
+import Graphic from '@arcgis/core/Graphic';
 
 @Component({
   selector: 'app-modal',
@@ -28,7 +30,6 @@ export class ModalComponent implements OnInit {
   @ViewChild('nicInput', { read: MatAutocompleteTrigger }) nicAutoCompleteTrigger: MatAutocompleteTrigger;
 
   isMinimized: boolean = false;
-
   myNic = new FormControl('');
   nicOptions: any[] = []
   ciiuOptions: any[] = []
@@ -45,7 +46,7 @@ export class ModalComponent implements OnInit {
   existingRecord: boolean;
   existingDataForm: FormGroup = new FormGroup({});
   isPaginatorLastPage: boolean
-
+  graphicsLayer = new GraphicsLayer();
   formularioCapturaId: number;
   displayEditButton: boolean = false;
   existingData: any;
@@ -68,6 +69,11 @@ export class ModalComponent implements OnInit {
   fechaCaptura: string;
   showButton: boolean = true;
   selectedFilesArray: any[] = [];
+
+  geographicEdition: boolean = false;
+  newLatitude: number;
+  newLongitude: number;
+
   constructor(
     protected mapService: MapService,
     protected loginService: LoginService,
@@ -146,6 +152,8 @@ export class ModalComponent implements OnInit {
       startWith(''),
       map(value => value.length > 3 ? this._filter(value, this.nicOptions) : null),
     );
+
+    this.mapService.getMap().add(this.graphicsLayer);
   }
   // this function prevents the user to type a letter on myNic input
   onKeyDown(event: KeyboardEvent) {
@@ -298,8 +306,8 @@ export class ModalComponent implements OnInit {
         this.existingData.forEach(row => {
           this.existingDataForm.addControl(row.formulario_campo_nombre, this.formBuilder.control(row.formulario_captura_campo_valor));
           this.myFormCheck.get(row.formulario_campo_nombre).setValue(row.formulario_captura_campo_capturaencampo);
-          if (this.usuarioRol === 'Reconocedor campo'){
-            row.formulario_captura_campo_capturaencampo ? null : this.existingDataForm.get(row.formulario_campo_nombre).disable() ;
+          if (this.usuarioRol === 'Reconocedor campo') {
+            row.formulario_captura_campo_capturaencampo ? null : this.existingDataForm.get(row.formulario_campo_nombre).disable();
           } else {
             row.formulario_captura_campo_capturaencampo ? this.existingDataForm.get(row.formulario_campo_nombre).disable() : null;
           }
@@ -576,6 +584,14 @@ export class ModalComponent implements OnInit {
     } else if (this.usuarioRol === "Reconocedor" && hashRequest.formulario_captura_apro_digital === 'Rechazado') {
       hashRequest.formulario_captura_apro_digital = 'Corregido'
     }
+
+    if (this.geographicEdition) {
+      hashRequest.formulario_captura_latitud = this.newLatitude;
+      hashRequest.formulario_captura_longitud = this.newLongitude;
+      this.graphicsLayer.removeAll();    
+
+    }
+
     this.assetService.updateActive(this.formularioCapturaId, hashRequest).subscribe(response => { console.log(response) })
   }
 
@@ -620,5 +636,64 @@ export class ModalComponent implements OnInit {
     });
     currentFormGroup.disable()
     this.displaySnackBar('successEditUnit')
+  }
+
+  getPrediosLayer() {
+    const view = this.mapService.getViewMap();
+    const foundLayer = view.map.allLayers.find(function (layer) {
+      return layer.title.toLowerCase().includes('predios') && layer.type === 'feature';
+    });
+    return foundLayer
+  }
+
+  movePoint() {
+    this.mapService.setGeographicEditionState(true)
+    this._snackBar.open('Haga click a donde desear mover el suscriptor', '', {
+      duration: 2000,
+      horizontalPosition: 'center',
+      verticalPosition: 'top',
+    });
+    const view = this.mapService.getViewMap();
+    const layer = this.getPrediosLayer()
+    const eventoClick = view.on('click', (event) => {
+      view.hitTest(event, { include: layer }).then((response) => {
+        if (response.results.length) {
+
+          this.graphicsLayer.removeAll()
+
+
+          const [lat, lon] = [response.results[0].mapPoint.latitude, response.results[0].mapPoint.longitude]
+          
+          this.newLatitude = lat;
+          this.newLongitude = lon
+          console.log(`${this.newLatitude}, ${this.newLongitude}`);
+          const point = { //Create a point
+            type: "point",
+            longitude: this.newLongitude,
+            latitude: this.newLatitude
+          };
+
+          const pointGraphic = new Graphic({
+            //@ts-ignore
+            geometry: point,
+          });
+          this.graphicsLayer.add(pointGraphic);
+
+          this.geographicEdition = true;
+
+        } else {
+          this._snackBar.open('Seleccione un elemento valido sobre el mapa', '', {
+            duration: 2000,
+            horizontalPosition: 'center',
+            verticalPosition: 'top',
+          });
+          this.geographicEdition = false;
+        }
+        eventoClick.remove()
+        this.mapService.setGeographicEditionState(false)
+      }).catch((error) => {
+        console.error(error);
+      });
+    })
   }
 } 

@@ -8,7 +8,7 @@
           [class]="homeComponent.activatedViewPanoramic? 'icon-activated': 'icon'" />
       </button>
       <button mat-icon-button (click)="viewDashboard()" class="sideNav-button"
-        matTooltip="Ver estadisticas observatorio" [matTooltipPosition]="'left'"
+        matTooltip="Ver tablero de control" [matTooltipPosition]="'left'"
         *ngIf="projectEnvironment.modules.dashboard && loginService.getUserRol()=='Consulta'">
         <img class="icon" src="assets/img/SVG/dashboardIcon.svg" />
       </button>

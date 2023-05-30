@@ -1,12 +1,27 @@
 .add-active {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  margin-bottom: 5px;
 }
 
 .dynamic-list {
   display: grid;
   grid-template-columns: 280px 60px;
   gap: 10px;
+}
+
+.edit-location-icon{
+  scale: 1.5;
+  margin-left: 5px;
+  color: #264b84 ;
+  cursor:pointer;
+}
+
+.location-icon-disabled{
+  pointer-events: none;
+  color: lightgrey;
+  margin-left: 5px;
+  scale:1.5
 }
 
 .panel {
