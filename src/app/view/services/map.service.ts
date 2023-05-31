@@ -8,7 +8,7 @@ import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import MapView from '@arcgis/core/views/MapView';
 import * as reactiveUtils from "@arcgis/core/core/reactiveUtils";
 import { environment } from 'src/environments/environment';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Subject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -34,6 +34,9 @@ export class MapService {
   showPano: boolean = false;
   currentScene: any;
   isGeographicEditionActivated= new BehaviorSubject<boolean>(false);
+  
+  private customEventSubject = new Subject<void>();
+  customEvent$ = this.customEventSubject.asObservable();
 
   constructor(
     private activeService: AssetService,
@@ -51,8 +54,12 @@ export class MapService {
     return this.mapView.map;
   }
 
+  emitCustomEvent() {
+    this.customEventSubject.next();
+  }
+  
   getGeographicEditionState(){
-    return this.isGeographicEditionActivated.asObservable();;
+    return this.isGeographicEditionActivated.asObservable();
   }
 
   setGeographicEditionState(state:boolean){

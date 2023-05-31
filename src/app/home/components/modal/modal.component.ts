@@ -154,6 +154,7 @@ export class ModalComponent implements OnInit {
     );
 
     this.mapService.getMap().add(this.graphicsLayer);
+    
   }
   // this function prevents the user to type a letter on myNic input
   onKeyDown(event: KeyboardEvent) {
@@ -530,7 +531,8 @@ export class ModalComponent implements OnInit {
         formulario_captura_usuario_creacion: this.usuarioRol === 'Reconocedor campo' ? 1 : 0,
         formulario_captura_observacion: this.myFormObservacion.value, //Aqui va la observacion de Calidad
         formulario_captura_estado_captura: 'Creado',
-        formulario_captura_apro_digital: 'Creado'
+        formulario_captura_apro_digital: this.usuarioRol === 'Reconocedor campo' ? '' : 'Creado',
+        formulario_captura_apro_campo: this.usuarioRol === 'Reconocedor campo' ? 'Creado' : '',
       };
       this.assetService
         .createActive(formDetails)
@@ -569,6 +571,7 @@ export class ModalComponent implements OnInit {
     this.updateFormCaptura();
     this.displaySnackBar('successEdit');
     this.dialogRef.close();
+    this.mapService.emitCustomEvent()
   }
   // this method updates the field "observacion" and "estado_captura" in formulario_captura table
   async updateFormCaptura() {
@@ -579,8 +582,13 @@ export class ModalComponent implements OnInit {
     if (previous !== current) {
       hashRequest.formulario_captura_observacion = current;
     }
-    if (this.usuarioRol === "Reconocedor campo" && hashRequest.formulario_captura_apro_campo === 'Rechazado') {
-      hashRequest.formulario_captura_apro_campo = 'Corregido'
+    if (this.usuarioRol === "Reconocedor campo") {
+      if (hashRequest.formulario_captura_apro_campo === 'Rechazado') {
+        hashRequest.formulario_captura_apro_campo = 'Corregido'
+      } else if (hashRequest.formulario_captura_apro_campo === ''){
+        hashRequest.formulario_captura_apro_campo = 'Creado'
+      }
+      
     } else if (this.usuarioRol === "Reconocedor" && hashRequest.formulario_captura_apro_digital === 'Rechazado') {
       hashRequest.formulario_captura_apro_digital = 'Corregido'
     }
@@ -588,7 +596,7 @@ export class ModalComponent implements OnInit {
     if (this.geographicEdition) {
       hashRequest.formulario_captura_latitud = this.newLatitude;
       hashRequest.formulario_captura_longitud = this.newLongitude;
-      this.graphicsLayer.removeAll();    
+      this.graphicsLayer.removeAll();
 
     }
 
@@ -663,7 +671,7 @@ export class ModalComponent implements OnInit {
 
 
           const [lat, lon] = [response.results[0].mapPoint.latitude, response.results[0].mapPoint.longitude]
-          
+
           this.newLatitude = lat;
           this.newLongitude = lon
           console.log(`${this.newLatitude}, ${this.newLongitude}`);

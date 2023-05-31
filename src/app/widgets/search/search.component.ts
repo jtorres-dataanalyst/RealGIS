@@ -46,7 +46,9 @@ export class SearchComponent implements OnInit, OnDestroy {
   constructor(protected mapService: MapService, protected dialog: MatDialog) { }
 
   ngOnInit(): void {
-    this.layers = this.mapService.getViewMap().map.layers;
+    const allLayers = this.mapService.getMap().allLayers;
+
+    this.layers = this.filterLayers(allLayers)
   }
 
   ngOnDestroy() {
@@ -213,10 +215,10 @@ export class SearchComponent implements OnInit, OnDestroy {
 
   }
 
-  //filtra la capa de HotSpot para que no salga en la busqueda
+  // filtra la capa de HotSpot para que no salga en la busqueda
   filterLayers(layers) {
-    let filteredLayers = layers.items.filter(item => {
-      return !item.title.includes("HotSpot")
+    let filteredLayers = layers.filter(item => {
+      return !item.title.toLowerCase().includes("spot") && (item.type === 'feature' || item.type ==='map-image')
     })
     return filteredLayers
   }

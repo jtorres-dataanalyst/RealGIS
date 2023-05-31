@@ -1,4 +1,4 @@
-import { Component, ViewChild, AfterViewInit, ViewChildren, QueryList } from '@angular/core';
+import { Component, ViewChild, AfterViewInit, ViewChildren, QueryList, OnDestroy } from '@angular/core';
 import { AssetService } from 'src/app/home/services/forms/form-cap.service';
 import { LoginService } from 'src/app/home/services/login/login.service';
 import { environment } from 'src/environments/environment';
@@ -11,13 +11,16 @@ import { ModalComponent } from '../modal/modal.component';
 import { ComponentType } from '@angular/cdk/portal';
 import { MatDialog } from '@angular/material/dialog';
 import { FormCapRowService } from '../../services/forms/form-cap-row.service';
+import { take } from 'rxjs/operators';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-user-dashboard',
   templateUrl: './user-dashboard.component.html',
   styleUrls: ['./user-dashboard.component.css'],
 })
-export class UserDashboardComponent implements AfterViewInit {
+export class UserDashboardComponent implements AfterViewInit, OnDestroy {
+  private eventSubscription: Subscription;
 
   isMinimized: boolean = false;
   chartData = [
@@ -48,6 +51,8 @@ export class UserDashboardComponent implements AfterViewInit {
   highlightItem: any;
   paginators: QueryList<MatPaginator>
 
+  dialogClosed: boolean = false;
+
   @ViewChild('input') filterInput;
 
   @ViewChildren(MatPaginator) 
@@ -67,7 +72,17 @@ export class UserDashboardComponent implements AfterViewInit {
     private loginService: LoginService,
     private mapService: MapService,
     protected dialog: MatDialog,
-    protected formCapRowService: FormCapRowService) { }
+    protected formCapRowService: FormCapRowService) { 
+      
+    }
+
+  ngOnDestroy() {
+    this.highlightItem?.remove()
+  }
+
+  onCloseEdit(){
+    this.highlightItem?.remove()
+  }
 
   onMinimize() {
     this.isMinimized = true;
@@ -76,6 +91,8 @@ export class UserDashboardComponent implements AfterViewInit {
     this.isMinimized = false;
   }
   async ngAfterViewInit() {
+    
+
     const userData = await this.assetService.getActivesByUserId({usuario_realgisIdF: this.userId}).toPromise();
     this.myForms = userData['SDTformulario_captura'].filter(e => e.formulario_id === environment.formId);
     this.filteredForms.data = this.myForms;
@@ -186,7 +203,12 @@ export class UserDashboardComponent implements AfterViewInit {
   //open the modal 
   editForm(formulario_captura_scene) {
     const data = { formulario_captura_scene: formulario_captura_scene }
-    this.dialog.open(this.modal, { autoFocus: false, hasBackdrop: false, data: data })
+    this.dialog.open(this.modal, { autoFocus: false, hasBackdrop: false, data: data });
+
+    this.eventSubscription = this.mapService.customEvent$.subscribe(() => {
+      this.onCloseEdit();
+      this.unsubscribeFromEvent();
+    });
   }
 
   filterFields(fields) {
@@ -220,5 +242,13 @@ export class UserDashboardComponent implements AfterViewInit {
     this.showFormData = !this.showFormData;
     this.showList = !this.showList;
     
+  }
+
+  private unsubscribeFromEvent() {
+
+    if (this.eventSubscription) {
+      this.eventSubscription.unsubscribe();
+      this.eventSubscription = null;
+    }
   }
 }
