@@ -330,6 +330,8 @@ export class TableReportComponent implements OnInit {
             hashRequestFormularioCaptura.formulario_captura_estado_captura = 'Aprobado'
           }
         }
+      } else {
+        hashRequestFormularioCaptura.formulario_captura_estado_captura = 'Rechazado'
       }
 
       this.assetService.updateActive(formulario_captura_id, hashRequestFormularioCaptura).subscribe(response => { console.log(response) })

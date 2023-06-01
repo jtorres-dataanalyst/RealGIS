@@ -5,7 +5,8 @@ export class Asset {
     formulario_captura_fecha: Date;
     formulario_captura_latitud: number;
     formulario_captura_longitud: number;
-    formulario_captura_usuario_mod: number;
+    formulario_captura_usuario_modificacion: number;
+    formulario_captura_fecha_modificacion: Date;
     formulario_captura_altitud: number;
     formulario_captura_scene: string;
     formulario_captura_x: number;

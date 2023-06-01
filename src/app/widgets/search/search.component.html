@@ -18,7 +18,7 @@
             <mat-label>Capa</mat-label>
             <mat-select formControlName="capa">
               <!-- <mat-optgroup *ngFor="let group of filterLayers(layers['items'])" [label]="group.title"> -->
-                <mat-option *ngFor="let layer of (layers)" [value]="layer">
+                <mat-option *ngFor="let layer of layers" [value]="layer">
                   {{layer.title}}
                 </mat-option>
               <!-- </mat-optgroup> -->

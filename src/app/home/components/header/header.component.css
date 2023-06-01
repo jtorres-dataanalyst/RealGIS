@@ -2,6 +2,19 @@
   height: 40px;
 }
 
+@media screen and (max-width: 991px) {
+  .logo {
+    height: 30px;
+  }
+
+  .widgetButton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px !important;
+  }
+}
+
 .first_spacer {
   flex: 1 1 auto;
 }

@@ -46,7 +46,7 @@ export class ModalComponent implements OnInit {
   existingRecord: boolean;
   existingDataForm: FormGroup = new FormGroup({});
   isPaginatorLastPage: boolean
-  graphicsLayer = new GraphicsLayer();
+  graphicsLayer = new GraphicsLayer({ title: 'graphic', listMode: "hide" });
   formularioCapturaId: number;
   displayEditButton: boolean = false;
   existingData: any;
@@ -154,7 +154,7 @@ export class ModalComponent implements OnInit {
     );
 
     this.mapService.getMap().add(this.graphicsLayer);
-    
+
   }
   // this function prevents the user to type a letter on myNic input
   onKeyDown(event: KeyboardEvent) {
@@ -375,17 +375,27 @@ export class ModalComponent implements OnInit {
     const formField = document.getElementById(`formField_${controlName}`)
 
     if (event.checked) {
-      control.disable();
-      if (this.editRecord) control.reset();
+      if (this.usuarioRol === 'Reconocedor') {
+        control.disable();
+        if (this.editRecord) control.reset();
+      } else if (this.usuarioRol === "Reconocedor campo") {
+        control.enable();
+      }
+    
       if (button) {
-        button.className = 'disabled';
-        formField.className = 'file-disabled';
+        button.className = this.usuarioRol === 'Reconocedor' ? 'disabled' : 'upload-icon';
+        formField.className = this.usuarioRol === 'Reconocedor' ? 'file-disabled' : 'aligned-left';
       }
     } else {
-      control.enable();
+      if (this.usuarioRol === 'Reconocedor') {
+        control.enable();
+      } else if (this.usuarioRol === 'Reconocedor campo') {
+        control.disable();
+      }
+    
       if (button) {
-        button.className = 'upload-icon';
-        formField.className = 'aligned-left';
+        button.className = this.usuarioRol === 'Reconocedor' ? 'upload-icon' : 'disabled';
+        formField.className = this.usuarioRol === 'Reconocedor' ? 'aligned-left' : 'file-disabled';
       }
     }
   }
@@ -585,13 +595,16 @@ export class ModalComponent implements OnInit {
     if (this.usuarioRol === "Reconocedor campo") {
       if (hashRequest.formulario_captura_apro_campo === 'Rechazado') {
         hashRequest.formulario_captura_apro_campo = 'Corregido'
-      } else if (hashRequest.formulario_captura_apro_campo === ''){
+      } else if (hashRequest.formulario_captura_apro_campo === '') {
         hashRequest.formulario_captura_apro_campo = 'Creado'
       }
-      
+
     } else if (this.usuarioRol === "Reconocedor" && hashRequest.formulario_captura_apro_digital === 'Rechazado') {
       hashRequest.formulario_captura_apro_digital = 'Corregido'
     }
+
+    hashRequest.formulario_captura_usuario_modificacion = this.usuarioId;
+    hashRequest.formulario_captura_fecha_modificacion = new Date();
 
     if (this.geographicEdition) {
       hashRequest.formulario_captura_latitud = this.newLatitude;

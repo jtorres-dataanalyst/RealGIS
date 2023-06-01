@@ -42,13 +42,13 @@ export class SearchComponent implements OnInit, OnDestroy {
   searchResultsNic: any[] = [];
   highlightItem: any;
   validCatastral = false;
+  map = this.mapService.getMap();
 
   constructor(protected mapService: MapService, protected dialog: MatDialog) { }
 
   ngOnInit(): void {
-    const allLayers = this.mapService.getMap().allLayers;
-
-    this.layers = this.filterLayers(allLayers)
+    const allLayers = this.map.allLayers;
+    this.layers = this.filterLayers(allLayers['items'])
   }
 
   ngOnDestroy() {
