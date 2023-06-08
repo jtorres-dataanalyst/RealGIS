@@ -7,6 +7,13 @@
     width: 63px;
     background-color: #264b84;
 }
+
+@media screen and (max-width: 991px) {
+    .sidenav {
+        width: 53px;
+    }
+  }
+  
 .top-content{
     margin-top: 5px;
     display: flex;

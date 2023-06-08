@@ -47,6 +47,16 @@
                 </mat-step>
                 <mat-step completed="false" editable="false">
                     <ng-template matStepLabel>Revise los datos capturados digitalmente y en sitio</ng-template>
+
+                    <div *ngIf="showFinalButton" class="message">
+                        <span *ngIf="!onSiteFinished || !digitalFinished"> ¿Desea continuar con el proceso de validación? </span>
+                        <button *ngIf="!onSiteFinished || !digitalFinished" mat-raised-button (click)="showFinalButton = false;" style="margin-bottom: 10px;">Continuar</button>
+                        <button mat-raised-button (click)="completeStep()">
+                            Finalizar
+                        </button>
+                    </div>
+                    <div [hidden]="showFinalButton">
+                        
                     <div class="icons-container">
                         <img src="assets/img/SVG/zoom.svg" class="icon" matTooltip="Zoom"
                             (click)="zoomTo(encuestas.selectedOptions.selected[0].value[1])" />
@@ -230,10 +240,9 @@
                             (click)="approveForm(encuestas.selectedOptions.selected[0].value[1], onSiteSelection, formOnSiteData, 'onSiteDataButton'); showOnSiteData = false; showUnitsData = false">
                             {{isAllSelected(onSiteSelection, formOnSiteData)?'Aprobar encuesta en sitio':'Enviar correcciones en sitio'}}
                         </button>
-                        <button mat-raised-button (click)="completeStep()">
-                            Finalizar
-                        </button>
+                       
                         
+                    </div>
                     </div>
                 </mat-step>
                 <mat-step>

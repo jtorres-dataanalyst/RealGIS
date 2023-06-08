@@ -8,6 +8,7 @@ import { HomeComponent } from '../home/home.component';
 import { MapService } from 'src/app/view/services/map.service';
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { UserDashboardComponent } from '../user-dashboard/user-dashboard.component';
+import { UserDashboardMinimalComponent } from '../user-dashboard-minimal/user-dashboard-minimal.component';
 
 
 
@@ -92,10 +93,19 @@ export class SidebarComponent {
   }
 
   viewUserDashboard() {
+    let component
+    if (this.loginService.getUserRol() === 'Reconocedor' || this.loginService.getUserRol() === 'Calidad'){
+      component =  UserDashboardComponent;
+    } else if ( this.loginService.getUserRol() === 'Reconocedor campo'){
+      component = UserDashboardMinimalComponent;
+    }
+   
     if (!document.getElementById('dashboardDialog')) {
-      this.dialog.open(UserDashboardComponent, { id: 'dashboardDialog', autoFocus: false, hasBackdrop: false })
+      this.dialog.open(component, { id: 'dashboardDialog', autoFocus: false, hasBackdrop: false })
     } else {
       this.dialog.getDialogById('dashboardDialog').close()
     }
+
+    this.sidenav.toggle()
   }
 }

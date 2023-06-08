@@ -6,8 +6,16 @@
             <mat-spinner></mat-spinner>
         </ng-container>
         <ng-container *ngIf='myForms'>
-            <ngx-charts-advanced-pie-chart [results]="chartData" label="Total encuestas" [view]="[500,200]"
-                (select)="applyFilter($event, 'formulario_captura_apro_digital')">
+            <div *ngIf="userRole === 'Calidad'">
+                <button mat-button (click)="switchData(0);">
+                    Digital
+                </button>
+                <button mat-button (click)="switchData(1)">
+                    Campo
+                </button>
+            </div>
+            <ngx-charts-advanced-pie-chart [results]="qaSelection === 0?chartData:chartData_alt" label="Total encuestas" [view]="[500,200]"
+                (select)="applyFilter($event,qaSelection === 0? 'formulario_captura_apro_digital':'formulario_captura_apro_campo')">
             </ngx-charts-advanced-pie-chart>
             <div class="arrows-container">
                 <mat-icon *ngIf="showList || showFormData" class="arrow"
@@ -32,9 +40,10 @@
                             <th mat-header-cell *matHeaderCellDef mat-sort-header>NIC</th>
                             <td mat-cell *matCellDef="let element"> {{element.formulario_captura_scene}} </td>
                         </ng-container>
-                        <ng-container matColumnDef="formulario_captura_apro_digital">
+                        <ng-container matColumnDef="formulario_captura_aprobacion">
                             <th mat-header-cell *matHeaderCellDef mat-sort-header>Estado</th>
-                            <td mat-cell *matCellDef="let element"> {{element.formulario_captura_apro_digital}}
+                            <td mat-cell *matCellDef="let element"> {{
+                                qaSelection === 0?element.formulario_captura_apro_digital: element.formulario_captura_apro_campo}}
                             </td>
                         </ng-container>
                         <ng-container matColumnDef="zoomTo">
@@ -46,14 +55,14 @@
                                 </mat-icon>
                             </td>
                         </ng-container>
-                        <ng-container matColumnDef="qualityAssessment">
+                        <ng-container matColumnDef="qualityAssessment" *ngIf="userRole !== 'Calidad'">
                             <th mat-header-cell *matHeaderCellDef></th>
                             <td mat-cell *matCellDef="let element">
                                 <span (click)="openQA(element.formulario_captura_id, element.formulario_captura_scene)"
                                     [class]="element.formulario_captura_apro_digital === 'Rechazado'?'enabled':'disabled'">QA</span>
                             </td>
-                        </ng-container>
-                        <ng-container matColumnDef="edit">
+                        </ng-container >
+                        <ng-container matColumnDef="edit"  *ngIf="userRole !== 'Calidad'">
                             <th mat-header-cell *matHeaderCellDef></th>
                             <td mat-cell *matCellDef="let element">
                                 <mat-icon class="icon"
@@ -63,8 +72,8 @@
                                 </mat-icon>
                             </td>
                         </ng-container>
-                        <tr mat-header-row *matHeaderRowDef="columnsToDisplay, sticky: true"></tr>
-                        <tr mat-row *matRowDef="let row; columns: columnsToDisplay;"
+                        <tr mat-header-row *matHeaderRowDef=" userRole !== 'Calidad'? columnsToDisplay : columnsToDisplayQa, sticky: true"></tr>
+                        <tr mat-row *matRowDef="let row; columns: userRole !== 'Calidad'? columnsToDisplay : columnsToDisplayQa;"
                             [style.background-color]="selectedElement === row? '#eff4ff':''"></tr>
                     </table>
 

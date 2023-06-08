@@ -1,6 +1,9 @@
 <app-title-bar [title]='"FORMULARIO SUSCRIPTOR"' [icon]="'assets/img/SVG/formIcon.svg'" (minimizeDialog)="onMinimize()"
   (maximizeDialog)="onMaximize()"></app-title-bar>
-<div [hidden]="isMinimized">
+<div class="spinner">
+  <mat-spinner *ngIf="showSpinner && !waitFor"></mat-spinner>
+</div>
+<div [hidden]="isMinimized" *ngIf="!showSpinner || waitFor">
   <mat-dialog-content class="dialogContainer">
     <div class="add-active">
       <mat-form-field appearance="outline" subscriptSizing="dynamic">
@@ -17,7 +20,8 @@
       <mat-icon [class]="editRecord?'edit-location-icon':'location-icon-disabled'" (click)="movePoint()"
         matTooltip="">edit_location</mat-icon>
     </div>
-    <button *ngIf="showButton" mat-raised-button class="my-button" (click)="checkNic()">
+    <mat-progress-bar *ngIf="waitFor"  mode="indeterminate"></mat-progress-bar>
+    <button *ngIf="showButton && !waitFor" mat-raised-button class="my-button" (click)="checkNic()">
       <mat-icon>check</mat-icon> Validar NIC
     </button>
     <span *ngIf="existingRecord">El suscriptor fue censado</span>
@@ -73,7 +77,7 @@
           <input matInput [required]="field.formulario_campo_requerido" [matDatepicker]="picker"
             [formControlName]="field.formulario_campo_nombre" />
 
-          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker-toggle  [for]="picker"></mat-datepicker-toggle>
           <mat-datepicker #picker></mat-datepicker>
           <!-- <mat-icon matSuffix *ngIf="editRecord && isMobileDevice()"
             [ngClass]="myFormCheck.get(field.formulario_campo_nombre).value?'icon-red':'icon-green'">circle</mat-icon> -->

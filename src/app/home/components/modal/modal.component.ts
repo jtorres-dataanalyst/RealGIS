@@ -74,6 +74,8 @@ export class ModalComponent implements OnInit {
   newLatitude: number;
   newLongitude: number;
 
+  waitFor: boolean;
+  showSpinner: boolean = true;
   constructor(
     protected mapService: MapService,
     protected loginService: LoginService,
@@ -90,9 +92,10 @@ export class ModalComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {
 
-    if (data.formulario_captura_scene) {
-      this.myNic.setValue(data.formulario_captura_scene);
-      this.checkNic();
+    if (data['formulario_captura_scene']) {
+      this.myNic.setValue(data['formulario_captura_scene']);
+      this.waitFor = true
+
     }
 
     this.graphic = data.graphic;
@@ -111,13 +114,20 @@ export class ModalComponent implements OnInit {
     this.objectTypesService.getObjectTypes().subscribe(async (data: {}) => {
       this.fieldTypes = data;
       this.fields = await this.getFields(this.formId, this.myForm);
+      
       this.graphic ? this.myForm.get('Predio').setValue(this.graphic.attributes.codigo_uni) : null;
       this.myForm.get('Correo electronico').setValidators([Validators.email])
-      this.getTypes(this.fields);
+      await this.getTypes(this.fields);
       this.fields.forEach(field => {
         this.myFormCheck.addControl(field.formulario_campo_nombre, this.formBuilder.control(false))
       });
+
+      this.waitFor? this.checkNic():null;
+      this.showSpinner = false;
+      
     });
+
+    
   }
   // methods to handle modal minimization
   onMinimize() {
@@ -154,6 +164,8 @@ export class ModalComponent implements OnInit {
     );
 
     this.mapService.getMap().add(this.graphicsLayer);
+
+   
 
   }
   // this function prevents the user to type a letter on myNic input
@@ -265,15 +277,17 @@ export class ModalComponent implements OnInit {
       const nicExists = forms.length > 0
 
       if (nicExists) {
-        forms.forEach(form => {
+        forms.forEach( form => {
           if (form.formulario_id === environment.formId) {
+            console.log(form)
             this.getExistingData(form.formulario_captura_id, 'mainForm')
             this.formularioCapturaId = form.formulario_captura_id; // check if neccesary
             this.myFormObservacion.setValue(form.formulario_captura_observacion);
-            this.creationUser = form.usuario_realgisId
+            this.creationUser = form.usuario_realgisId;
+            this.mapPoint = {lat: form.formulario_captura_latitud, lon: form.formulario_captura_longitud}
 
           } else if (form.formulario_id === environment.residencialFormId) {
-            this.getExistingData(form.formulario_captura_id, 'residencialForm')
+            this.getExistingData(form.formulario_captura_id, 'residencialForm');
           } else if (form.formulario_id === environment.noResidencialFormId) {
             this.getExistingData(form.formulario_captura_id, 'noResidencialForm')
           }
@@ -283,6 +297,8 @@ export class ModalComponent implements OnInit {
       this.newRecord = !nicExists;
       this.myNic.disable();
       this.showButton = false;
+      this.waitFor = false;
+      console.log(this.existingDataForm)
     }
   }
   // this clears myNic form  and reset values on all forms
@@ -471,7 +487,6 @@ export class ModalComponent implements OnInit {
     const index = isResidencial ? this.activePageResidencial : this.activePageNoResidencial
     this.myForm.get(formControlName).setValue(true)
     this.createNewForm(isResidencial ? this.residencialFormGroup : this.noResidencialFormGroup, index)
-    // Index is hard coded !!!
     const paginatorIndex = isResidencial ? 0 : 1;
     this.paginatorList.toArray()[paginatorIndex].pageIndex = index + 1;
     if (isResidencial) {
@@ -490,6 +505,8 @@ export class ModalComponent implements OnInit {
       formulario_id: formId,
       usuario_realgisId: this.usuarioId,
       formulario_captura_observacion: '',
+      formulario_captura_usu_campo: this.usuarioRol === 'Reconocedor campo' ? this.usuarioId : 0, // 0 is default, means no onSite survey has been created
+
     };
     this.assetService
       .createActive(formDetails)
@@ -543,6 +560,7 @@ export class ModalComponent implements OnInit {
         formulario_captura_estado_captura: 'Creado',
         formulario_captura_apro_digital: this.usuarioRol === 'Reconocedor campo' ? '' : 'Creado',
         formulario_captura_apro_campo: this.usuarioRol === 'Reconocedor campo' ? 'Creado' : '',
+        formulario_captura_usu_campo: this.usuarioRol === 'Reconocedor campo' ? this.usuarioId : 0,
       };
       this.assetService
         .createActive(formDetails)
@@ -594,9 +612,10 @@ export class ModalComponent implements OnInit {
     }
     if (this.usuarioRol === "Reconocedor campo") {
       if (hashRequest.formulario_captura_apro_campo === 'Rechazado') {
-        hashRequest.formulario_captura_apro_campo = 'Corregido'
+        hashRequest.formulario_captura_apro_campo = 'Corregido';
       } else if (hashRequest.formulario_captura_apro_campo === '') {
-        hashRequest.formulario_captura_apro_campo = 'Creado'
+        hashRequest.formulario_captura_apro_campo = 'Creado';
+        hashRequest.formulario_captura_usu_campo =  this.usuarioId;
       }
 
     } else if (this.usuarioRol === "Reconocedor" && hashRequest.formulario_captura_apro_digital === 'Rechazado') {

@@ -13,7 +13,11 @@
         <img class="icon" src="assets/img/SVG/dashboardIcon.svg" />
       </button>
       <button mat-icon-button [matBadge]="rejectedForms" matBadgeColor="warn" matBadgeSize="small" (click)="viewUserDashboard()" class="sideNav-button" matTooltip="Abrir dashboard usuario"
-        [matTooltipPosition]="'left'" *ngIf="loginService.getUserRol()=== 'Reconocedor'">
+        [matTooltipPosition]="'left'" *ngIf="loginService.getUserRol() === 'Reconocedor'" >
+        <img class="icon" src="assets/img/SVG/dash.svg" />
+      </button>
+      <button  mat-icon-button (click)="viewUserDashboard()" class="sideNav-button" matTooltip="Abrir dashboard usuario"
+        [matTooltipPosition]="'left'" *ngIf=" loginService.getUserRol() === 'Reconocedor campo' || loginService.getUserRol() === 'Calidad'" >
         <img class="icon" src="assets/img/SVG/dash.svg" />
       </button>
       <!-- functionality has to be added -->

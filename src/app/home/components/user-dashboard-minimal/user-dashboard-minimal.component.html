@@ -1,0 +1,148 @@
+<app-title-bar [title]='"DASHBOARD USUARIO"' [icon]="'assets/img/SVG/formIcon.svg'" (minimizeDialog)="onMinimize()"
+    (maximizeDialog)="onMaximize()"></app-title-bar>
+<div [hidden]="isMinimized">
+    <div class='dashboard-container'>
+        <ng-container *ngIf='!myForms'>
+            <mat-spinner></mat-spinner>
+        </ng-container>
+
+
+
+        <ng-container *ngIf='myForms'>
+            <div class="back-arrow-container_alt" *ngIf="!showDashboard && !showFormData">
+                <mat-icon (click)="goBack()">arrow_back_ios</mat-icon>
+                <span>Volver</span>
+                <span class="selected-category">Categoría: {{currentView}}</span>
+            </div>
+
+
+            <div [hidden]="!showDashboard">
+                <mat-list>
+                    <div mat-subheader>Encuestas Totales: {{myForms.length}}</div>
+                    <mat-list-item *ngFor="let category of categories" (click)="selectCategory(category,  'formulario_captura_apro_campo')">
+                        <span matListItemIcon>{{+listData[category] / myForms.length * 100}}%</span>
+                        <div matListItemTitle>{{listData[category]}}</div>
+                        <div matListItemLine>{{category}}</div>
+                    </mat-list-item>
+                </mat-list>
+            </div>
+
+            <section [hidden]="!showList" class="tabular-section mat-elevation-z8" tabindex="0">
+                <mat-form-field subscriptSizing="dynamic">
+                    <mat-label>Filtrar encuestas</mat-label>
+                    <input matInput (keyup)="applyFilter($event, 'formulario_captura_scene')" placeholder="Nic" #input
+                        (keypress)="onKeyDown($event)">
+                    <mat-icon matSuffix (click)="clearInput()" style="cursor: pointer;">close</mat-icon>
+                </mat-form-field>
+                <!-- <div *ngIf="currentView" class="top-message">
+                    <span>{{currentView}}</span>
+                    <span class="clickable-badge" (click)="reEstablish()">+</span>
+                </div> -->
+                <div class="table-container">
+                    <table mat-table [dataSource]="filteredForms" matSort multiTemplateDataRows>
+                        <ng-container matColumnDef="formulario_captura_scene">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header>NIC</th>
+                            <td mat-cell *matCellDef="let element"> {{element.formulario_captura_scene}} </td>
+                        </ng-container>
+                        <!-- <ng-container matColumnDef="formulario_captura_apro_digital">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header>Estado</th>
+                            <td mat-cell *matCellDef="let element"> {{element.formulario_captura_apro_digital}}
+                            </td>
+                        </ng-container> -->
+                        <ng-container matColumnDef="zoomTo">
+                            <th mat-header-cell *matHeaderCellDef></th>
+                            <td mat-cell *matCellDef="let element">
+                                <mat-icon (click)="zoomTo(element.formulario_captura_id); (selectedElement = element)"
+                                    class="icon" matTooltip="Zoom">
+                                    zoom_in
+                                </mat-icon>
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="qualityAssessment">
+                            <th mat-header-cell *matHeaderCellDef></th>
+                            <td mat-cell *matCellDef="let element">
+                                <span (click)="openQA(element.formulario_captura_id, element.formulario_captura_scene)"
+                                    [class]="element.formulario_captura_apro_digital === 'Rechazado'?'enabled':'disabled'">QA</span>
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="edit">
+                            <th mat-header-cell *matHeaderCellDef></th>
+                            <td mat-cell *matCellDef="let element">
+                                <mat-icon class="icon"
+                                    (click)="editForm(element.formulario_captura_scene); (selectedElement = element)"
+                                    matTooltip="Editar encuesta">
+                                    edit
+                                </mat-icon>
+                            </td>
+                        </ng-container>
+                        <tr mat-header-row *matHeaderRowDef="columnsToDisplay, sticky: true"></tr>
+                        <tr mat-row *matRowDef="let row; columns: columnsToDisplay;"
+                            [style.background-color]="selectedElement === row? '#eff4ff':''"></tr>
+                    </table>
+
+                </div>
+                <mat-paginator hidePageSize="true" pageSize=6></mat-paginator>
+
+            </section>
+            <section [hidden]="!showFormData" class="tabular-section mat-elevation-z8">
+                <div class="back-arrow-container">
+                    <mat-icon (click)="backToList()" style="cursor:pointer;">arrow_back_ios</mat-icon>
+                    <span>Volver</span>
+                    <span class="selected-nic"> NIC {{selectedNic}}</span>
+                </div>
+                <mat-divider></mat-divider>
+                <table mat-table [dataSource]="dataForm">
+                    <ng-container matColumnDef="formulario_campo_nombre">
+                        <th mat-header-cell *matHeaderCellDef>Atributo</th>
+                        <td mat-cell *matCellDef="let element"> {{element.formulario_campo_nombre}} </td>
+                    </ng-container>
+                    <ng-container matColumnDef="formulario_captura_campo_aprobado">
+                        <th mat-header-cell *matHeaderCellDef>Aprobado</th>
+                        <td mat-cell *matCellDef="let element">
+                            <span *ngIf="element.formulario_captura_campo_aprobado === true">
+                                Si
+                            </span>
+                            <span *ngIf="element.formulario_captura_campo_aprobado === false">
+                                No
+                            </span>
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="formulario_captura_campo_valor">
+                        <th mat-header-cell *matHeaderCellDef>Valor</th>
+                        <td mat-cell *matCellDef="let element">
+                            <ng-container
+                                *ngIf="element.formulario_captura_campo_valor.toLowerCase().includes('imagen'); then imageIcon; else text">
+                            </ng-container>
+                            <ng-template #imageIcon>
+                                <div class="image-icon-container">
+                                    <mat-icon class="image-icon"
+                                        (click)="openPicture(element.formulario_captura_campo_valor)">photo</mat-icon>
+                                </div>
+                            </ng-template>
+                            <ng-template #text>
+                                {{element.formulario_captura_campo_valor}}
+                            </ng-template>
+                        </td>
+                    </ng-container>
+                    <!-- <ng-container matColumnDef="formulario_captura_campo_capturaencampo">
+                        <th mat-header-cell *matHeaderCellDef>Capturar en sitio</th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.formulario_captura_campo_capturaencampo?'Si':'No'}}
+                        </td>
+                    </ng-container> -->
+                    <ng-container matColumnDef="observaciones">
+                        <th mat-header-cell *matHeaderCellDef>Observacion calidad</th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.formulario_captura_campo_observacion}}
+                        </td>
+                    </ng-container>
+                    <tr mat-header-row *matHeaderRowDef="columnsToDisplayQA, sticky: true"></tr>
+                    <tr mat-row *matRowDef="let row; columns: columnsToDisplayQA;"></tr>
+                </table>
+                <mat-paginator pageSize="5"></mat-paginator>
+            </section>
+            <!-- </div> -->
+
+        </ng-container>
+    </div>
+</div>

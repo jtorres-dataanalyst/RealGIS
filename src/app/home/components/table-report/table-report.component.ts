@@ -1,4 +1,4 @@
-import { Component, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { Component, OnInit, QueryList, ViewChild, ViewChildren, OnDestroy } from '@angular/core';
 import { AssetService } from '../../services/forms/form-cap.service';
 import { FormCapRowService } from '../../services/forms/form-cap-row.service';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
@@ -15,7 +15,7 @@ import { LoginService } from '../../services/login/login.service';
   templateUrl: './table-report.component.html',
   styleUrls: ['./table-report.component.css'],
 })
-export class TableReportComponent implements OnInit {
+export class TableReportComponent implements OnInit, OnDestroy {
   isMinimized: boolean = false;
 
   list: any[]; // all the forms inside db
@@ -55,11 +55,15 @@ export class TableReportComponent implements OnInit {
 
   // this specifies which fields should be displayed on each section of qa module
   excludedFields = ['28', '55']; //hardCoded
-  onSiteFields = ['29', '33', '42', '43', '44', '45', '46', '47', '48', '49', '56', '57', '58', '59', '60']; //hardCoded
+  onSiteFields = ['29', '33', '42', '43', '44', '45', '46', '47', '48', '49', '56', '57', '58', '59', '60', '63']; //hardCoded
   observation = new FormGroup({});
 
   estado_calidad: string = 'Inconcluso'
-  accesToken: any
+  // accesToken: any
+
+  showFinalButton:boolean = false;
+  digitalFinished: boolean = false;
+  onSiteFinished: boolean = false;
 
   constructor(
     protected assetService: AssetService,
@@ -67,6 +71,9 @@ export class TableReportComponent implements OnInit {
     protected mapService: MapService,
     protected loginService: LoginService,
   ) { }
+  ngOnDestroy() {
+    this.highlightItem?.remove();
+  }
 
   onMinimize() {
     this.isMinimized = true;
@@ -240,6 +247,13 @@ export class TableReportComponent implements OnInit {
         this.digitalSelection.select(row)
         this.observation.get(row.formulario_campo_nombre).disable()
       }
+    });
+
+    this.formOnSiteData.data.forEach(row =>{
+      if (row.formulario_captura_campo_aprobado === true) {
+        this.onSiteSelection.select(row)
+        this.observation.get(row.formulario_campo_nombre).disable()
+      }
     })
   }
 
@@ -313,8 +327,10 @@ export class TableReportComponent implements OnInit {
 
       if (selection === this.digitalSelection) {
         campo = 'formulario_captura_apro_digital';
+        this.digitalFinished = true;
       } else if (selection === this.onSiteSelection) {
         campo = 'formulario_captura_apro_campo';
+        this.onSiteFinished = true;
       }
 
       const status = this.isAllSelected(selection, data) ? 'Aprobado' : 'Rechazado';
@@ -340,10 +356,13 @@ export class TableReportComponent implements OnInit {
       this.showOnSiteData = false;
       const button = document.getElementById(buttonId)
       button.className = 'disabled'
+      this.showFinalButton = true
 
     } catch (error) {
       this.estado_calidad = 'Fallido'
     }
+    this.highlightItem?.remove();
+
   }
 
   onPageChangeUnitsTable(event) {
@@ -354,6 +373,20 @@ export class TableReportComponent implements OnInit {
     this.filteredList = [];
     this.showDigitalData = false;
     this.showOnSiteData = false;
+    this.showUnitsData = false;
     this.estado_calidad = 'Inconcluso'
+
+    const buttonDigital = document.getElementById('digitalDataButton')
+    buttonDigital.className = 'icon'
+
+    const buttonOnSite = document.getElementById('onSiteDataButton')
+    buttonOnSite.className = 'icon'
+    this.observation.reset()
+    this.highlightItem?.remove();
+    this.digitalSelection.clear();
+    this.onSiteSelection.clear();
+    this.digitalFinished = false;
+    this.onSiteFinished = false;
+    this.showFinalButton = false;
   }
 }

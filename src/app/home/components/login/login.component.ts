@@ -73,8 +73,11 @@ export class LoginComponent implements OnInit {
           this.loginservice.zoom = this.functions.includes("Zoom");
           this.loginservice.mLine = this.functions.includes("Measure Line");
           this.loginservice.mPol = this.functions.includes("Measure Polygon");
-          const datos = await this.loginservice.queryNumberOfRejectedForms();
-          this.loginservice.setNumberOfRejectedForms(datos);
+          if ( this.rol === 'Reconocedor'){
+            const datos = await this.loginservice.queryNumberOfRejectedForms();
+            this.loginservice.setNumberOfRejectedForms(datos);
+          }
+          
           this.openSnackBar(
             "Ingreso Correcto: " + this.name + " " + this.lastname
           );

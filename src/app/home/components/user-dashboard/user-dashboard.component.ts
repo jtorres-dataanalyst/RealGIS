@@ -11,7 +11,6 @@ import { ModalComponent } from '../modal/modal.component';
 import { ComponentType } from '@angular/cdk/portal';
 import { MatDialog } from '@angular/material/dialog';
 import { FormCapRowService } from '../../services/forms/form-cap-row.service';
-import { take } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -29,6 +28,12 @@ export class UserDashboardComponent implements AfterViewInit, OnDestroy {
     { name: "Rechazado", value: 0 },
     { name: "Corregido", value: 0 },
   ];
+  chartData_alt = [
+    { name: "Creado", value: 0 },
+    { name: "Aprobado", value: 0 },
+    { name: "Rechazado", value: 0 },
+    { name: "Corregido", value: 0 },
+  ];
   userRole = this.loginService.getUserRol()
   userId = this.loginService.getuserId();
   modal: ComponentType<any> = ModalComponent;
@@ -38,10 +43,11 @@ export class UserDashboardComponent implements AfterViewInit, OnDestroy {
   showList: boolean = false;
   showFormData: boolean = false;
   showTabularData: boolean = false;
-  columnsToDisplay: string[] = ['formulario_captura_scene', 'formulario_captura_apro_digital', 'zoomTo', 'qualityAssessment', 'edit'];
+  columnsToDisplay: string[] = ['formulario_captura_scene', 'formulario_captura_aprobacion', 'zoomTo', 'qualityAssessment', 'edit'];
+  columnsToDisplayQa: string[] = ['formulario_captura_scene', 'formulario_captura_aprobacion', 'zoomTo'];
   excludedFields = ['28', '55']; //hardCoded
-  columnsToDisplayQA: string[] =  ['formulario_campo_nombre','formulario_captura_campo_aprobado','formulario_captura_campo_valor','formulario_captura_campo_capturaencampo',  'observaciones'];
-  onSiteFields = ['29', '33', '42', '43', '44', '45', '46', '47', '48', '49', '56', '57', '58', '59', '60']; //hardCoded
+  columnsToDisplayQA: string[] = ['formulario_campo_nombre', 'formulario_captura_campo_aprobado', 'formulario_captura_campo_valor', 'formulario_captura_campo_capturaencampo', 'observaciones'];
+  onSiteFields = ['29', '33', '42', '43', '44', '45', '46', '47', '48', '49', '56', '57', '58', '59', '60', '63']; //hardCoded
   currentView: string;
   filterDictionary = new Map<string, string>()
   selectedElement: any
@@ -52,10 +58,11 @@ export class UserDashboardComponent implements AfterViewInit, OnDestroy {
   paginators: QueryList<MatPaginator>
 
   dialogClosed: boolean = false;
+  qaSelection: number = 0 // 0 for digital data, 1 for on site data
 
   @ViewChild('input') filterInput;
 
-  @ViewChildren(MatPaginator) 
+  @ViewChildren(MatPaginator)
 
   set paginator(queryList: QueryList<MatPaginator>) {
     this.paginators = queryList
@@ -72,15 +79,15 @@ export class UserDashboardComponent implements AfterViewInit, OnDestroy {
     private loginService: LoginService,
     private mapService: MapService,
     protected dialog: MatDialog,
-    protected formCapRowService: FormCapRowService) { 
-      
-    }
+    protected formCapRowService: FormCapRowService) {
+
+  }
 
   ngOnDestroy() {
     this.highlightItem?.remove()
   }
 
-  onCloseEdit(){
+  onCloseEdit() {
     this.highlightItem?.remove()
   }
 
@@ -91,13 +98,18 @@ export class UserDashboardComponent implements AfterViewInit, OnDestroy {
     this.isMinimized = false;
   }
   async ngAfterViewInit() {
-    
-
-    const userData = await this.assetService.getActivesByUserId({usuario_realgisIdF: this.userId}).toPromise();
-    this.myForms = userData['SDTformulario_captura'].filter(e => e.formulario_id === environment.formId);
+    if (this.userRole === 'Calidad') {
+      console.log('calidad')
+      const data = await this.assetService.getAllActives().toPromise();
+      this.myForms = data.filter(e => e.formulario_id === environment.formId && e.formulario_captura_usuario_cc === Number(this.userId));
+    } else if (this.userRole === 'Reconocedor') {
+      const userData = await this.assetService.getActivesByUserId({ usuario_realgisIdF: this.userId }).toPromise();
+      this.myForms = userData['SDTformulario_captura'].filter(e => e.formulario_id === environment.formId);
+    }
+    // console.log(this.myForms)
     this.filteredForms.data = this.myForms;
-    
-    const numberOfRejecteds = this.myForms.filter(e=> e.formulario_captura_apro_digital === 'Rechazado');
+
+    const numberOfRejecteds = this.myForms.filter(e => e.formulario_captura_apro_digital === 'Rechazado');
     this.loginService.setNumberOfRejectedForms(numberOfRejecteds.length)
 
 
@@ -114,19 +126,20 @@ export class UserDashboardComponent implements AfterViewInit, OnDestroy {
     }
 
     this.myForms.forEach(e => {
-      let stateName;
-
-      if (this.userRole === 'Reconocedor') {
-        stateName = e.formulario_captura_apro_digital;
-      } else if (this.userRole === 'Reconocedor campo') {
-        stateName = e.formulario_captura_apro_campo;
+      if (e.formulario_captura_apro_digital) {
+        const stateName = e.formulario_captura_apro_digital;
+        const index = this.chartData.findIndex((item) => item.name === stateName);
+        this.chartData[index].value++;
       }
 
-      const index = this.chartData.findIndex((item) => item.name === stateName);
-
-      this.chartData[index].value++;
+      if (this.userRole === 'Calidad' && e.formulario_captura_apro_campo) {
+        const stateName_alt = e.formulario_captura_apro_campo;
+        const index_alt = this.chartData_alt.findIndex((item) => item.name === stateName_alt);
+        this.chartData_alt[index_alt].value++;
+      }
     })
 
+    this.userRole === 'Calidad' ? this.removeKeyIfQa() : null;
 
     //this looks for the layer based on name.
     const map = this.mapService.getMap();
@@ -162,6 +175,11 @@ export class UserDashboardComponent implements AfterViewInit, OnDestroy {
     window.open(url)
   }
 
+  removeKeyIfQa() {
+    this.chartData.shift();
+    this.chartData_alt.shift();
+  }
+
   clearInput() {
     this.filterDictionary.set('formulario_captura_scene', '')
     this.filterInput.nativeElement.value = '';
@@ -170,6 +188,7 @@ export class UserDashboardComponent implements AfterViewInit, OnDestroy {
 
   reEstablish() {
     this.filterDictionary.set('formulario_captura_apro_digital', '')
+    this.filterDictionary.set('formulario_captura_apro_campo', '')
     this.currentView = '';
     this.setTableFilter();
   }
@@ -226,22 +245,22 @@ export class UserDashboardComponent implements AfterViewInit, OnDestroy {
     return [filteredFieldsA, filteredFieldsB];
   }
 
-  async openQA(formulario_captura_id, formulario_captura_scene){
-    
-    const data  = await this.formCapRowService.getFormularioCapturaCampoByFormId({formulario_captura_id:formulario_captura_id}).toPromise();
+  async openQA(formulario_captura_id, formulario_captura_scene) {
+
+    const data = await this.formCapRowService.getFormularioCapturaCampoByFormId({ formulario_captura_id: formulario_captura_id }).toPromise();
     const filteredFields = this.filterFields(data['SDTformulario_captura_campo'])[0]
     this.dataForm.data = filteredFields;
 
-    this.dataForm.paginator =  this.paginators.toArray()[1];
+    this.dataForm.paginator = this.paginators.toArray()[1];
     this.showList = !this.showList;
     this.showFormData = !this.showFormData;
-    this.selectedNic =  formulario_captura_scene;
-   
+    this.selectedNic = formulario_captura_scene;
+
   }
-  backToList(){
+  backToList() {
     this.showFormData = !this.showFormData;
     this.showList = !this.showList;
-    
+
   }
 
   private unsubscribeFromEvent() {
@@ -250,5 +269,13 @@ export class UserDashboardComponent implements AfterViewInit, OnDestroy {
       this.eventSubscription.unsubscribe();
       this.eventSubscription = null;
     }
+  }
+
+  switchData(qaSelection: number) {
+    const field = qaSelection === 0 ? 'formulario_captura_apro_digital' : 'formulario_captura_apro_campo';
+    this.qaSelection = qaSelection;
+    this.reEstablish();
+    this.clearInput();
+    this.filteredForms.data = this.myForms.filter(x => x[field] !== '');
   }
 }
