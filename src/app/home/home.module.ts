@@ -45,6 +45,7 @@ import { NgxChartsModule } from "@swimlane/ngx-charts";
 import { MatSortModule } from "@angular/material/sort";
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatStepperModule } from '@angular/material/stepper';
+import { UserDashboardMinimalComponent } from './components/user-dashboard-minimal/user-dashboard-minimal.component';
 
 
 @NgModule({
@@ -69,6 +70,7 @@ import { MatStepperModule } from '@angular/material/stepper';
         ConfirmDialogComponent,
         TableReportComponent,
         UserDashboardComponent,
+        UserDashboardMinimalComponent,
     ],
     imports: [
         WidgetsModule,
