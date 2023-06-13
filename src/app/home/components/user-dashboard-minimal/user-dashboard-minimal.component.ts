@@ -279,5 +279,9 @@ export class UserDashboardMinimalComponent implements AfterViewInit, OnDestroy {
     this.showDashboard = true;
     this.showList = false;
   }
+  
+  round(number){
+    return Math.round(number)
+  }
 }
 

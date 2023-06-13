@@ -375,6 +375,8 @@ export class TableReportComponent implements OnInit, OnDestroy {
     this.showOnSiteData = false;
     this.showUnitsData = false;
     this.estado_calidad = 'Inconcluso'
+    this.unitsArray =[];
+    this.formUnitsData.data = this.unitsArray;
 
     const buttonDigital = document.getElementById('digitalDataButton')
     buttonDigital.className = 'icon'
@@ -389,4 +391,5 @@ export class TableReportComponent implements OnInit, OnDestroy {
     this.onSiteFinished = false;
     this.showFinalButton = false;
   }
+
 }

@@ -20,7 +20,7 @@
                 <mat-list>
                     <div mat-subheader>Encuestas Totales: {{myForms.length}}</div>
                     <mat-list-item *ngFor="let category of categories" (click)="selectCategory(category,  'formulario_captura_apro_campo')">
-                        <span matListItemIcon>{{+listData[category] / myForms.length * 100}}%</span>
+                        <span matListItemIcon>{{round(+listData[category] / myForms.length * 100) }}%</span>
                         <div matListItemTitle>{{listData[category]}}</div>
                         <div matListItemLine>{{category}}</div>
                     </mat-list-item>
@@ -62,7 +62,7 @@
                             <th mat-header-cell *matHeaderCellDef></th>
                             <td mat-cell *matCellDef="let element">
                                 <span (click)="openQA(element.formulario_captura_id, element.formulario_captura_scene)"
-                                    [class]="element.formulario_captura_apro_digital === 'Rechazado'?'enabled':'disabled'">QA</span>
+                                    [class]="element.formulario_captura_apro_campo== 'Rechazado'?'enabled':'disabled'">QA</span>
                             </td>
                         </ng-container>
                         <ng-container matColumnDef="edit">
