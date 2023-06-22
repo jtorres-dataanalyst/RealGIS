@@ -61,7 +61,7 @@ export class TableReportComponent implements OnInit, OnDestroy {
   estado_calidad: string = 'Inconcluso'
   // accesToken: any
 
-  showFinalButton:boolean = false;
+  showFinalButton: boolean = false;
   digitalFinished: boolean = false;
   onSiteFinished: boolean = false;
 
@@ -249,7 +249,7 @@ export class TableReportComponent implements OnInit, OnDestroy {
       }
     });
 
-    this.formOnSiteData.data.forEach(row =>{
+    this.formOnSiteData.data.forEach(row => {
       if (row.formulario_captura_campo_aprobado === true) {
         this.onSiteSelection.select(row)
         this.observation.get(row.formulario_campo_nombre).disable()
@@ -375,7 +375,7 @@ export class TableReportComponent implements OnInit, OnDestroy {
     this.showOnSiteData = false;
     this.showUnitsData = false;
     this.estado_calidad = 'Inconcluso'
-    this.unitsArray =[];
+    this.unitsArray = [];
     this.formUnitsData.data = this.unitsArray;
 
     const buttonDigital = document.getElementById('digitalDataButton')
@@ -383,13 +383,15 @@ export class TableReportComponent implements OnInit, OnDestroy {
 
     const buttonOnSite = document.getElementById('onSiteDataButton')
     buttonOnSite.className = 'icon'
-    this.observation.reset()
+    this.observation.reset();
+    this.observation.enable();
     this.highlightItem?.remove();
     this.digitalSelection.clear();
     this.onSiteSelection.clear();
     this.digitalFinished = false;
     this.onSiteFinished = false;
     this.showFinalButton = false;
+    this.paginator.toArray().map(x => x.pageIndex = 0);
   }
 
 }

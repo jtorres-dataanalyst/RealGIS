@@ -11,7 +11,7 @@ export const environment = {
   residencialFormId: '3', //prod:3  des: 40
   noResidencialFormId: '4', // prod:4 des: 39
   imagesDate: "Septiembre 2022", // use this format: 01 enero 1990
-  dashboardUrl:"https://gisrealidad5.com/ideportal/apps/dashboards/5591b4c01fa14d548a1e1ca31e37a319",
+  dashboardUrl:"https://gisrealidad5.com/portal/apps/dashboards/c28f0d6e7dd74d1b8a601d0524a631e6",
   documentationUrl:"",
   modules: {
     view360: true,
