@@ -65,6 +65,8 @@ export class TableReportComponent implements OnInit, OnDestroy {
   digitalFinished: boolean = false;
   onSiteFinished: boolean = false;
 
+  isFormReseted: boolean = false;
+
   constructor(
     protected assetService: AssetService,
     protected assetDataService: FormCapRowService,
@@ -164,6 +166,7 @@ export class TableReportComponent implements OnInit, OnDestroy {
   }
   // Method get form data when first step is completed
   async getFormData(formulario_captura_id: any, nic: any) {
+
     const fields = [];
 
     const data = await this.assetDataService.getFormularioCapturaCampoByFormId({ formulario_captura_id: formulario_captura_id }).toPromise()
@@ -179,7 +182,15 @@ export class TableReportComponent implements OnInit, OnDestroy {
         formulario_captura_campo_aprobado: element.formulario_captura_campo_aprobado,
       };
 
-      this.observation.addControl(element.formulario_campo_nombre, new FormControl(element.formulario_captura_campo_observacion));
+      if (this.isFormReseted) {
+        this.observation.get(element.formulario_campo_nombre).setValue(element.formulario_captura_campo_observacion)
+      }
+      else {
+        this.observation.addControl(element.formulario_campo_nombre, new FormControl(element.formulario_captura_campo_observacion));
+      }
+
+
+
       fields.push(row)
     });
 
@@ -392,6 +403,7 @@ export class TableReportComponent implements OnInit, OnDestroy {
     this.onSiteFinished = false;
     this.showFinalButton = false;
     this.paginator.toArray().map(x => x.pageIndex = 0);
+    this.isFormReseted = true;
   }
 
 }

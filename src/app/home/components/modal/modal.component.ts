@@ -531,6 +531,7 @@ export class ModalComponent implements OnInit {
           nameFile = this.selectedFilesArray[i].name
           const convertedFile = await toBase64(this.selectedFilesArray[i]);
           const reqPost = { "NombreImagen": nameFile, "ImagenBase64": convertedFile.toString().split(',')[1] }
+          console.log(reqPost)
           this.formService.postImages(reqPost).subscribe((res) => {
             console.log(res)
           })
