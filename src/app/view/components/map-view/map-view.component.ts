@@ -50,7 +50,10 @@ export class MapViewComponent implements OnInit {
       const hotSpotLayer = this.view.map.allLayers.find(function (layer) {
         return layer.title.toLowerCase().includes('hotspot');
       });
-      hotSpotLayer.listMode = 'hide'
+      if (hotSpotLayer){
+        hotSpotLayer.listMode = 'hide'
+      }
+      
     });
   }
 

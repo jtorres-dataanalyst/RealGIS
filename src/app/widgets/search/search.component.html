@@ -63,7 +63,7 @@
   </div>
 </div>
 
-<div *ngIf="progressBar || searchResults.length>0 || noResults">
+<div *ngIf="progressBar || searchResults.length>0">
   <div class="titleResult">
     <p id="titleResultado">Resultados
       <b *ngIf="searchResults.length > 0 && searchResults.length <= 1000"> {{searchResults.length}} </b>
@@ -95,6 +95,6 @@
         </mat-menu>
       </mat-list-item>
     </mat-list>
-    <p *ngIf="noResults">No se encontraron resultados <br> con los parametros dados</p>
+    <p *ngIf="searchResults.length === 0">No se encontraron resultados <br> con los parametros dados</p>
   </div>
 </div>

@@ -27,7 +27,6 @@ export class SearchComponent implements OnInit, OnDestroy {
   layerControl = new FormControl('');
   selectForm = 0;
   progressBar = false;
-  noResults = false;
   searchResults: any[] = [];
   highlightItem: any;
   validCatastral = false;
@@ -35,13 +34,13 @@ export class SearchComponent implements OnInit, OnDestroy {
   constructor(protected mapService: MapService) { }
 
   ngOnInit(): void {
-    this.layers = this.mapService.getViewMap().map.layers;
+    this.layers = this.mapService.getViewMap().map.allLayers;
   }
 
   ngOnDestroy() {
     this.clear();
   }
-  // this searchs for features based on user inputs
+  // this searches for features based on user inputs
   searchFeatures() {
     this.searchResults = [];
     this.progressBar = true;
@@ -53,6 +52,7 @@ export class SearchComponent implements OnInit, OnDestroy {
         consulta = `${Object.keys(this.catastralForm.value)[0]} = '${Object.values(this.catastralForm.value)[0]}'`;
 
         this.layers.forEach(layer => {
+
           if (layer.title.includes("Terreno") || layer.title.includes("Predio")) {
             layer.queryFeatures({
               returnGeometry: true,
@@ -63,9 +63,6 @@ export class SearchComponent implements OnInit, OnDestroy {
             }).then((response) => {
               if (response.features.length != 0) {
                 this.searchResults = response.features;
-                this.noResults = false;
-              } else {
-                this.noResults = true;
               }
               this.progressBar = false;
             })
@@ -95,10 +92,7 @@ export class SearchComponent implements OnInit, OnDestroy {
           this.progressBar = false;
           if (response.features.length) {
             this.searchResults = response.features;
-            this.noResults = false;
-          } else {
-            this.noResults = true;
-          }
+          } 
         });
 
         break
@@ -156,7 +150,6 @@ export class SearchComponent implements OnInit, OnDestroy {
     this.searchResults = [];
     this.progressBar = false;
     this.validCatastral = false;
-    this.noResults = false;
     this.sqlForm.setValue({ capa: "", atributo: "", condicion: "", valor: "" });
     this.catastralForm.setValue({ codigo_ant: "", codigo: "", matricula: "" });
     Object.keys(this.catastralForm.controls).forEach(element => {
