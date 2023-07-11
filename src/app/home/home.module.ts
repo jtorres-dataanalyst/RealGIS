@@ -46,6 +46,7 @@ import { MatSortModule } from "@angular/material/sort";
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatStepperModule } from '@angular/material/stepper';
 import { UserDashboardMinimalComponent } from './components/user-dashboard-minimal/user-dashboard-minimal.component';
+import { AdmonViewComponent } from './components/admon-view/admon-view.component';
 
 
 @NgModule({
@@ -71,6 +72,7 @@ import { UserDashboardMinimalComponent } from './components/user-dashboard-minim
         TableReportComponent,
         UserDashboardComponent,
         UserDashboardMinimalComponent,
+        AdmonViewComponent,
     ],
     imports: [
         WidgetsModule,

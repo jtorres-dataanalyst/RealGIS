@@ -21,6 +21,12 @@
       *ngIf="loginService.getUserRol()=='Calidad'" [disabled]="isDialogOpened">
       <img id="iconForm" class="icon" src="assets/img/SVG/qualityIcon.svg" />
     </button>
+    <button mat-icon-button matTooltip="Consulta información" class="widgetButton"
+      (click)="openDialog('DialogAdmonView',admonView)"
+      *ngIf="loginService.getUserRol()=='Administrador' || loginService.getUserRol()=='Consulta'"
+      [disabled]="isDialogOpened">
+      <img id="iconForm" class="icon" src="assets/img/SVG/qualityIcon.svg" />
+    </button>
     <button mat-icon-button matTooltip="Lista de Capas" class="widgetButton"
       (click)="openDialog('DialogLayersList',layerList, position['topRight'])"
       *ngIf="projectEnvironment.modules.layerList && !homeComponent.activatedViewDashboard">

@@ -41,7 +41,7 @@
 
           <input *ngIf="field.formulario_campo_nombre != 'Dirección'" matInput
             [required]="field.formulario_campo_requerido" [type]="field.type"
-            [formControlName]="field.formulario_campo_nombre" />
+            [formControlName]="field.formulario_campo_nombre" min="0" />
 
           <input *ngIf="field.formulario_campo_nombre == 'Dirección'" matInput
             [required]="field.formulario_campo_requerido" [type]="field.type"
@@ -119,7 +119,7 @@
                     <mat-label>{{fieldUn.formulario_campo_nombre}}</mat-label>
 
                     <input *ngIf="fieldUn.formulario_campo_nombre !=='Actividad Económica'" matInput
-                      [required]="fieldUn.formulario_campo_requerido" [type]="fieldUn.type"
+                      [required]="fieldUn.formulario_campo_requerido" [type]="fieldUn.type" min="0"
                       [formControlName]="fieldUn.formulario_campo_nombre" />
 
                     <input *ngIf="fieldUn.formulario_campo_nombre =='Actividad Económica'" matInput

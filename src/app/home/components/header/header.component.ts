@@ -16,6 +16,7 @@ import { PrintComponent } from 'src/app/widgets/print/print.component';
 import { ComponentType } from '@angular/cdk/portal';
 import { ModalComponent } from '../modal/modal.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { AdmonViewComponent } from '../admon-view/admon-view.component';
 import { TableReportComponent } from '../table-report/table-report.component';
 import Legend from "@arcgis/core/widgets/Legend";
 
@@ -45,6 +46,7 @@ export class HeaderComponent {
   print: ComponentType<any> = PrintComponent;
   modal: ComponentType<any> = ModalComponent;
   tableReport: ComponentType<any> = TableReportComponent;
+  admonView: ComponentType<any> = AdmonViewComponent;
   isDialogOpened: boolean = false;
   listeningClick: boolean = false;
   eventoClick:any

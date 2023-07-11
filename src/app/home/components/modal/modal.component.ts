@@ -256,7 +256,13 @@ export class ModalComponent implements OnInit {
     const dataField = await this.fieldFormService.getFieldForm({ formulario_id: formId }).toPromise();
     const fieldsArray = dataField['SDTFormularioid'];
     fieldsArray.forEach(element => {
-      formGroup.addControl(element.formulario_campo_nombre, this.formBuilder.control(''));
+      if (element.formulario_campo_nombre === 'Numero de pisos'){
+        formGroup.addControl(element.formulario_campo_nombre, this.formBuilder.control(1));
+      }
+      else {
+        formGroup.addControl(element.formulario_campo_nombre, this.formBuilder.control(''));
+      }
+      
     });
     return fieldsArray;
   }

@@ -1,0 +1,96 @@
+.quality-module-container {
+    overflow: hidden;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .mat-mdc-form-field {
+    width: 100%;
+    font-size: 12px;
+  }
+  
+  .mat-mdc-list-item-icon {
+    color: rgba(0, 0, 0, 0.54);
+  }
+  
+  .list-container {
+    width: 95%;
+    margin-bottom: 13px;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+  }
+  
+  .action-button {
+    display: flex;
+    justify-content: flex-end;
+    margin-right: 10px;
+    margin-top: 10px;
+  }
+  
+  .icons-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    padding-right: 18px;
+  }
+  
+  .icon {
+    height: 35px;
+    cursor: pointer;
+  }
+  
+  .icon+.icon {
+    margin-left: 5px;
+  }
+  
+  .mat-column-formulario_captura_campo_capturaencampo {
+    width: 5%;
+    text-align: center;
+  }
+  
+  .mat-column-select {
+    width: 5%;
+    text-align: center;
+  }
+  
+  .mdc-data-table__header-cell {
+    text-align: center;
+    font-size: 13px;
+  }
+  
+  .mdc-data-table__cell {
+    font-size: 13px;
+  }
+  
+  .image-icon {
+    cursor: pointer
+  }
+  
+  .image-icon-container {
+    display: flex;
+    justify-content: center;
+  }
+  
+  .final-message {
+    max-width: 300px;
+  }
+  
+  .disabled {
+    margin-right: 5px;
+    margin-left: 5px;
+    height: 35px;
+    pointer-events: none;
+    filter: grayscale(100%);
+  }
+  
+  .message{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }

@@ -25,9 +25,11 @@ export class HomeComponent implements OnInit {
   ver = environment.version;
   proyect = environment.project;
   safeUrl: SafeResourceUrl;
+  safeUrlConsulta : SafeResourceUrl;
   splitAreaSizeMap = 50;
   splitAreaSizePanoramic = 50;
   sidenavView:boolean =  false;
+  userRole = this.loginService.getUserRol()
 
   constructor(
     protected panoramicService: PanoramicService,
@@ -46,6 +48,7 @@ export class HomeComponent implements OnInit {
     }
     //sanitize dashboard url
     this.safeUrl = this.domSanitizer.bypassSecurityTrustResourceUrl(this.domSanitizer.sanitize(SecurityContext.URL, environment.dashboardUrl));
+    this.safeUrlConsulta = this.domSanitizer.bypassSecurityTrustResourceUrl(this.domSanitizer.sanitize(SecurityContext.URL, environment.dashboardUrlConsulta));
   }
 
   openSidenav() {
