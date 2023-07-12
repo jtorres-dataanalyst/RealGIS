@@ -63,13 +63,12 @@
   </div>
 </div>
 
-<div *ngIf="progressBar || searchResults.length>0">
+<div *ngIf="showResultsSection">
   <div class="titleResult">
-    <p id="titleResultado">Resultados
+    <span id="titleResultado">Resultados: </span>
+      <b *ngIf="searchResults.length === 0"> {{searchResults.length}} </b>
       <b *ngIf="searchResults.length > 0 && searchResults.length <= 1000"> {{searchResults.length}} </b>
       <b *ngIf="searchResults.length > 1000"> (>1000) </b>
-    </p>
-
   </div>
   <div id="results" class="listResults">
     <mat-progress-bar mode="indeterminate" *ngIf="progressBar"></mat-progress-bar>
@@ -95,6 +94,7 @@
         </mat-menu>
       </mat-list-item>
     </mat-list>
-    <p *ngIf="searchResults.length === 0">No se encontraron resultados <br> con los parametros dados</p>
+    <span class="noDataMessage" *ngIf="searchResults.length === 0">No se encontraron resultados con los parametros
+      dados</span>
   </div>
 </div>

@@ -5,7 +5,7 @@ export const environment = {
   login: false,
   version: "3.3", //Migrated to angular v15
   portalUrl: "https://gisrealidad5.com/portal/",
-  mapId: "981122660a3142cbb41622cbd960b9ad", //Barranca_desarrollo
+  mapId: "981122660a3142cbb41622cbd960b9ad",
   apiKeyArcGIS: null,
   imagesDate: "01 enero 1990", // use this format: 01 enero 1990
   dashboardUrl:"https://gisrealidad5.com/portal/apps/dashboards/61d7a67b96474fc09a40c89ca284bf7d",

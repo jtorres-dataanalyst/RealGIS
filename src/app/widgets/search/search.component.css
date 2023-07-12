@@ -22,12 +22,11 @@
 }
 
 .titleResult {
-  background-color:#264b84 ;
+  background-color: #264b84;
   color: white;
   text-align: center;
-  height: 35px;
-  display: flex;
-  flex-direction: column-reverse;
+  padding-top: 5px;
+  padding-bottom: 5px;
 }
 
 .listResults {
@@ -35,6 +34,7 @@
   height: auto;
   background-color: white;
   overflow-y: auto;
+  /* max-width: 200px; */
 }
 
 .formContainer {
@@ -47,4 +47,10 @@
 .itemResult {
   display: flex;
   justify-content: space-evenly;
+}
+
+.noDataMessage{
+  margin: 5px;
+  display: flex;
+  width: 250px;
 }

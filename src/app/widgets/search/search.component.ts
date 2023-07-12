@@ -30,6 +30,7 @@ export class SearchComponent implements OnInit, OnDestroy {
   searchResults: any[] = [];
   highlightItem: any;
   validCatastral = false;
+  showResultsSection: boolean =  false;
 
   constructor(protected mapService: MapService) { }
 
@@ -66,7 +67,9 @@ export class SearchComponent implements OnInit, OnDestroy {
               }
               this.progressBar = false;
             })
+            console.log(this.searchResults)
           }
+          
         });
         break
 
@@ -97,6 +100,8 @@ export class SearchComponent implements OnInit, OnDestroy {
 
         break
     }
+
+    this.showResultsSection = true;
   }
 
   inputForm(event) {
@@ -148,6 +153,7 @@ export class SearchComponent implements OnInit, OnDestroy {
 
   clear() {
     this.searchResults = [];
+    this.showResultsSection =  false;
     this.progressBar = false;
     this.validCatastral = false;
     this.sqlForm.setValue({ capa: "", atributo: "", condicion: "", valor: "" });
