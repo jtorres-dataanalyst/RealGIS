@@ -1,7 +1,7 @@
 export const environment = {
   production: true,
   apiUrl: "http://10.0.12.10:8080/REAL_GIS_DESJava/rest",
-  project: "Desarrollo",
+  project: "Zipaquirá",
   login: false,
   version: "3.3", //Migrated to angular v15
   portalUrl: "https://gisrealidad5.com/portal/",
