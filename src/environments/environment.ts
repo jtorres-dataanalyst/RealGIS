@@ -1,14 +1,14 @@
 export const environment = {
   production: true,
-  apiUrl: "http://10.0.12.10:8080/REAL_GIS_DESJava/rest",
-  project: "Zipaquirá",
+  apiUrl: "",
+  project: "Sahagún",
   login: false,
   version: "3.3", //Migrated to angular v15
   portalUrl: "https://gisrealidad5.com/portal/",
-  mapId: "981122660a3142cbb41622cbd960b9ad",
+  mapId: "b59ec7c5772240b4abcaae57d072a301",
   apiKeyArcGIS: null,
-  imagesDate: "01 enero 1990", // use this format: 01 enero 1990
-  dashboardUrl:"https://gisrealidad5.com/portal/apps/dashboards/61d7a67b96474fc09a40c89ca284bf7d",
+  imagesDate: "", // use this format: 01 enero 1990
+  dashboardUrl:"",
   documentationUrl:"https://drive.google.com/file/d/1a1nHHbRTxpW2emJ2EqGXbiKfciuRICR7/view?usp=sharing",
   modules: {
     view360: false,

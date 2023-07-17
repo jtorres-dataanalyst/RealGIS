@@ -67,7 +67,7 @@ export class SearchComponent implements OnInit, OnDestroy {
               }
               this.progressBar = false;
             })
-            console.log(this.searchResults)
+            
           }
           
         });
