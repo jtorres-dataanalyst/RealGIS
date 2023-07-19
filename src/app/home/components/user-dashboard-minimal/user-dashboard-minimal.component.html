@@ -61,7 +61,7 @@
                         <ng-container matColumnDef="qualityAssessment">
                             <th mat-header-cell *matHeaderCellDef></th>
                             <td mat-cell *matCellDef="let element">
-                                <span (click)="openQA(element.formulario_captura_id, element.formulario_captura_scene)"
+                                <span (click)="openQA(element.formulario_captura_id, element.formulario_captura_scene, element.formulario_captura_usu_campo === element.usuario_realgisid)"
                                     [class]="element.formulario_captura_apro_campo== 'Rechazado'?'enabled':'disabled'">QA</span>
                             </td>
                         </ng-container>
