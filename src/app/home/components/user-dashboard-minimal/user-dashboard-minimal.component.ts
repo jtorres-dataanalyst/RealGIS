@@ -24,16 +24,10 @@ export class UserDashboardMinimalComponent implements AfterViewInit, OnDestroy {
   listData = {
     Creado: 0,
     Aprobado: 0,
-    Rechazado: 0,
+    Por_Corregir: 0,
     Corregido: 0
   }
 
-  // chartData = [
-  //   { name: "Creado", value: 0 },
-  //   { name: "Aprobado", value: 0 },
-  //   { name: "Rechazado", value: 0 },
-  //   { name: "Corregido", value: 0 },
-  // ];
   categories = Object.keys(this.listData)
   userRole = this.loginService.getUserRol()
   userId = this.loginService.getuserId();
@@ -103,8 +97,15 @@ export class UserDashboardMinimalComponent implements AfterViewInit, OnDestroy {
     // const userData = await this.assetService.getActivesByUserId({usuario_realgisIdF: this.userId}).toPromise();
     this.myForms = data.filter(e => e.formulario_id === environment.formId && e.formulario_captura_usu_campo === this.userId);
 
+    // this is used to change the word 'Rechazado' as it generates conflict with people
+    this.myForms.map(form =>{
+      if (form.formulario_captura_apro_campo === 'Rechazado'){
+        form.formulario_captura_apro_campo = 'Por_Corregir'
+      }
+    })
+
     this.filteredForms.data = this.myForms;
-    const numberOfRejecteds = this.myForms.filter(e => e.formulario_captura_apro_campo === 'Rechazado');
+    const numberOfRejecteds = this.myForms.filter(e => e.formulario_captura_apro_campo === 'Por_Corregir');
     this.loginService.setNumberOfRejectedForms(numberOfRejecteds.length)
 
 

@@ -59,7 +59,7 @@
                             <th mat-header-cell *matHeaderCellDef></th>
                             <td mat-cell *matCellDef="let element">
                                 <span (click)="openQA(element.formulario_captura_id, element.formulario_captura_scene)"
-                                    [class]="element.formulario_captura_apro_digital === 'Rechazado'?'enabled':'disabled'">QA</span>
+                                    [class]="element.formulario_captura_apro_digital === 'Por Corregir'?'enabled':'disabled'">QA</span>
                             </td>
                         </ng-container >
                         <ng-container matColumnDef="edit"  *ngIf="userRole !== 'Calidad'">

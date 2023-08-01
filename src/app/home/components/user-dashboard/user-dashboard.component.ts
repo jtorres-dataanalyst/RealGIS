@@ -25,13 +25,13 @@ export class UserDashboardComponent implements AfterViewInit, OnDestroy {
   chartData = [
     { name: "Creado", value: 0 },
     { name: "Aprobado", value: 0 },
-    { name: "Rechazado", value: 0 },
+    { name: "Por Corregir", value: 0 },
     { name: "Corregido", value: 0 },
   ];
   chartData_alt = [
     { name: "Creado", value: 0 },
     { name: "Aprobado", value: 0 },
-    { name: "Rechazado", value: 0 },
+    { name: "Por Corregir", value: 0 },
     { name: "Corregido", value: 0 },
   ];
   userRole = this.loginService.getUserRol()
@@ -97,19 +97,26 @@ export class UserDashboardComponent implements AfterViewInit, OnDestroy {
   onMaximize() {
     this.isMinimized = false;
   }
+
   async ngAfterViewInit() {
     if (this.userRole === 'Calidad') {
-      console.log('calidad')
+      
       const data = await this.assetService.getAllActives().toPromise();
       this.myForms = data.filter(e => e.formulario_id === environment.formId && e.formulario_captura_usuario_cc === Number(this.userId));
     } else if (this.userRole === 'Reconocedor') {
       const userData = await this.assetService.getActivesByUserId({ usuario_realgisIdF: this.userId }).toPromise();
       this.myForms = userData['SDTformulario_captura'].filter(e => e.formulario_id === environment.formId);
     }
-    // console.log(this.myForms)
+    // this is used to change the word 'Rechazado' as it generates conflict with people
+    this.myForms.map(form =>{
+      if (form.formulario_captura_apro_digital === 'Rechazado'){
+        form.formulario_captura_apro_digital = 'Por Corregir'
+      }
+    })
+    
     this.filteredForms.data = this.myForms;
 
-    const numberOfRejecteds = this.myForms.filter(e => e.formulario_captura_apro_digital === 'Rechazado');
+    const numberOfRejecteds = this.myForms.filter(e => e.formulario_captura_apro_digital === 'Por Corregir');
     this.loginService.setNumberOfRejectedForms(numberOfRejecteds.length)
 
 

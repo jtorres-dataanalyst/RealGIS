@@ -24,12 +24,12 @@
                                 [value]="[element.formulario_captura_scene, element.formulario_captura_id, element.formulario_captura_observacion]">
 
                                 <div matListItemTitle>NIC: {{element.formulario_captura_scene}}
-                                    <mat-icon>{{geticon(element.formulario_captura_estado_captura)}}</mat-icon>
+                                    <!-- <mat-icon>{{geticon(element.formulario_captura_estado_captura)}}</mat-icon> -->
                                 </div>
-                                <div matListItemLine>Estado de la encuesta digital:
+                                <!-- <div matListItemLine>Estado de la encuesta digital:
                                     {{element.formulario_captura_apro_digital}}</div>
                                 <div matListItemLine>Estado de la encuesta en sitio:
-                                    {{element.formulario_captura_apro_campo}}</div>
+                                    {{element.formulario_captura_apro_campo}}</div> -->
                             </mat-list-option>
                         </mat-selection-list>
                         <mat-paginator [style]="filteredList.length<pageSize?'display : none;':''" #paginator
