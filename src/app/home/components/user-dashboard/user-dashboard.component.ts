@@ -100,19 +100,26 @@ export class UserDashboardComponent implements AfterViewInit, OnDestroy {
 
   async ngAfterViewInit() {
     if (this.userRole === 'Calidad') {
-      
       const data = await this.assetService.getAllActives().toPromise();
       this.myForms = data.filter(e => e.formulario_id === environment.formId && e.formulario_captura_usuario_cc === Number(this.userId));
     } else if (this.userRole === 'Reconocedor') {
       const userData = await this.assetService.getActivesByUserId({ usuario_realgisIdF: this.userId }).toPromise();
       this.myForms = userData['SDTformulario_captura'].filter(e => e.formulario_id === environment.formId);
     }
+
     // this is used to change the word 'Rechazado' as it generates conflict with people
     this.myForms.map(form =>{
       if (form.formulario_captura_apro_digital === 'Rechazado'){
         form.formulario_captura_apro_digital = 'Por Corregir'
       }
     })
+
+    this.myForms.map(form =>{
+      if (form.formulario_captura_apro_campo === 'Rechazado'){
+        form.formulario_captura_apro_campo = 'Por Corregir'
+      }
+    })
+    
     
     this.filteredForms.data = this.myForms;
 
