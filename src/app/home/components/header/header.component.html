@@ -59,6 +59,11 @@
         *ngIf="!homeComponent.activatedViewDashboard">
         <img [class]="legendView?'icon-activated':'icon'" src="assets/img/SVG/legendIcon.svg" />
       </button>
+      <button mat-icon-button matTooltip="Editor" class="widgetButton"
+      (click)="openEditor()"  *ngIf="projectEnvironment.modules.editor">
+        <img class='icon' src="assets/img/SVG/editorIcon.svg" />
+      </button>
+
 
       <mat-divider [vertical]="true"></mat-divider>
 

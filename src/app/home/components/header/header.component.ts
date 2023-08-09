@@ -15,6 +15,7 @@ import { OverviewMapComponent } from 'src/app/widgets/overview-map/overview-map.
 import { PrintComponent } from 'src/app/widgets/print/print.component';
 import { ComponentType } from '@angular/cdk/portal';
 import Legend from "@arcgis/core/widgets/Legend";
+import Editor from "@arcgis/core/widgets/Editor.js";
 
 @Component({
   selector: 'app-header',
@@ -26,6 +27,7 @@ export class HeaderComponent {
   @Output() sidenavOpen = new EventEmitter();;
 
   legendView: boolean = false;
+  editorView: boolean =  false;
   projectEnvironment = environment;
   currentCategory: any;
   currentLayer: any;
@@ -93,4 +95,21 @@ export class HeaderComponent {
       this.legendView = true;
     }
   }
+
+openEditor(){
+  const view = this.mapService.getViewMap()
+  const editor = new Editor({
+    view: view,
+    id :'editor'
+  });
+  
+  if (this.editorView) {
+    view.ui.remove('editor');
+    this.editorView = false;
+  } else {
+    view.ui.add(editor, 'top-right');
+    this.editorView = true;
+  }
+}
+
 }
