@@ -65,6 +65,7 @@ export class AddLayerComponent implements OnInit {
       publishParameters: JSON.stringify(params),
       f: 'json',
     };
+    
     const form = document.getElementById('uploadForm');
     var formData = new FormData();
     var file = e.target.files[0];
