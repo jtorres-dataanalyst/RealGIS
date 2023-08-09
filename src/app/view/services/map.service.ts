@@ -30,6 +30,7 @@ export class MapService {
   newScene: boolean = false;
   showPano: boolean = false;
   currentScene: any;
+  view:any
 
   constructor(
     private activeService: ActiveService,
@@ -51,6 +52,12 @@ export class MapService {
       this.layer.queryFeatures(query)
         .then(function (response) {
           if (response) {
+
+            // este if remueve el highlight inmediatamente anterior
+            // if (this.highlight) {
+            //   this.highlight.remove();
+            // }
+            
             this.newScene = true;
             let activeMarker = response.features[0].geometry;
 
@@ -58,6 +65,7 @@ export class MapService {
 
             this.mapView.goTo(activeMarker); // aca se pasa la geometria del punto --DS
             this.mapView.zoom = 19;
+            // this.highlight = this.view.highlight(response.features[0].attributes.fid); // aca se pasa el fid del punto
           }
         }.bind(this)
         );
@@ -111,6 +119,12 @@ export class MapService {
 
     this.layer.visible=true
     this.layer.outFields = ["*"];
+
+    this.mapView.whenLayerView(this.layer).then(layerView => {
+      this.view = layerView
+     
+    });
+  
     this.activeScene(krpano);
 
     //this is simbology based on zoom level --DS
