@@ -69,7 +69,7 @@ export class AddLayerComponent implements OnInit {
     var formData = new FormData();
     var file = e.target.files[0];
     formData.append('file', file);
-    esriRequest(this.portalUrl + 'sharing/rest/content/features/generate', {
+    esriRequest('https://www.arcgis.com/sharing/rest/content/features/generate', {
       query: myContent,
       body: formData,
       responseType: 'json',
