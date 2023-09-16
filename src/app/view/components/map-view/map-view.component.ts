@@ -13,6 +13,8 @@ import ScaleBar from '@arcgis/core/widgets/ScaleBar';
 import { environment } from "../../../../environments/environment";
 import { HomeBarComponent } from "../../../widgets/home-bar/home-bar.component";
 import { WidgetDirective } from "../../../widgets/directiva/directive-widget.directive";
+import WMSLayer from "@arcgis/core/layers/WMSLayer.js";
+
 
 @Component({
   selector: 'app-view-map',
@@ -53,6 +55,8 @@ export class MapViewComponent implements OnInit {
       if (hotSpotLayer){
         hotSpotLayer.listMode = 'hide'
       }
+
+      
       
     });
   }
