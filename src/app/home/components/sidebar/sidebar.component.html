@@ -17,7 +17,7 @@
       <button mat-icon-button class="widgetButton" class="sideNav-button" (click)="viewMapPot()" matTooltip="Ver POT"
         [matTooltipPosition]="'left'"
         *ngIf="projectEnvironment.modules.mapPot && !homeComponent.activatedViewDashboard">
-        <img class="icon" src="assets/img/SVG/potIcon.svg" />
+        <img  [class]="potActivated? 'icon-activated': 'icon'" src="assets/img/SVG/potIcon.svg" />
       </button>
       <button mat-icon-button class="widgetButton" class="sideNav-button" (click)="viewMapPot()"
         matTooltip="Ver observaotorio inmobiliario" [matTooltipPosition]="'left'"

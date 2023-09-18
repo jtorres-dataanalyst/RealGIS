@@ -7,6 +7,7 @@ import { ModalWindowComponent } from '../modal-window/modal-window.component';
 import { HomeComponent } from '../home/home.component';
 import { MapService } from 'src/app/view/services/map.service';
 import { MatSnackBar } from "@angular/material/snack-bar";
+import WebMap from "@arcgis/core/WebMap";
 
 @Component({
   selector: 'app-sidebar',
@@ -20,6 +21,7 @@ export class SidebarComponent {
   project: string = environment.project;
   version: string = environment.version;
   documentationUrl: string = environment.documentationUrl;
+  potActivated:boolean = false;
 
   constructor(
     protected dialog: MatDialog,
@@ -27,7 +29,7 @@ export class SidebarComponent {
     public homeComponent: HomeComponent,
     public mapService: MapService,
     private _snackBar: MatSnackBar
-    ){
+  ) {
   }
 
   toggle() {
@@ -47,8 +49,8 @@ export class SidebarComponent {
     this.dialog.open(ModalWindowComponent, { autoFocus: false });
   }
 
-  displayInitial360Message(){
-    if (!this.mapService.currentScene){
+  displayInitial360Message() {
+    if (!this.mapService.currentScene) {
       this._snackBar.open("Seleccione un marcador en el mapa para activar la vista 360", " cerrar", {
         duration: 7000,
         horizontalPosition: "center",
@@ -83,5 +85,27 @@ export class SidebarComponent {
 
   viewMapPot() {
 
+    let webMapActual = this.mapService.getViewMap().map as WebMap;
+    const webMapIni = new WebMap({                        // Define the web map pot
+      portalItem: {
+        id: this.projectEnvironment.mapId
+      }
+    });
+
+    const webMapPot = new WebMap({                        // Define the web map pot
+      portalItem: {
+        id: this.projectEnvironment.mapIdPot,
+      }
+    });
+
+    if (webMapActual.portalItem.id === this.projectEnvironment.mapIdPot) {
+      this.mapService.getViewMap().map = webMapIni;
+      this.potActivated = !this.potActivated
+    } else {
+      this.mapService.getViewMap().map = webMapPot;
+      this.potActivated = !this.potActivated
+      
+    }
+    this.homeComponent.changeViewMap();
   }
 }
