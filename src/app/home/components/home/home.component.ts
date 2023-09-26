@@ -21,6 +21,7 @@ export class HomeComponent implements OnInit {
   activatedViewMap: Boolean = true;
   activatedViewPanoramic: Boolean = false;
   activatedViewDashboard: Boolean = false;
+  activatedViewCesium: Boolean = false;
   login: Boolean = environment.login;
   ver = environment.version;
   proyect = environment.project;

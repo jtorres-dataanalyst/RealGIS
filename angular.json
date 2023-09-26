@@ -17,7 +17,7 @@
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
             "allowedCommonJsDependencies": [
-              "pbf"
+              "pbf", "crypto"
            ],
             "outputPath": "dist/realgis",
             "index": "src/index.html",

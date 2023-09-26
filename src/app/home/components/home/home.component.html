@@ -8,6 +8,9 @@
         <as-split-area [size]="splitAreaSizePanoramic" *ngIf="activatedViewPanoramic" [ngClass]="mapService.showPano? 'show' : 'hide'" >
             <app-view-panoramic></app-view-panoramic>
         </as-split-area>
+        <as-split-area [size]="splitAreaSizePanoramic" *ngIf="activatedViewCesium" [ngClass]="mapService.showPano? 'show' : 'hide'" >
+            <app-scene-view></app-scene-view>
+        </as-split-area>
     </as-split>
     <iframe class="dashboard" *ngIf="activatedViewDashboard" [src]="safeUrl"></iframe>
     <app-sidebar #sidenav></app-sidebar>

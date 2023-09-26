@@ -9,9 +9,10 @@ import { PanoramicViewComponent } from './components/panoramic-view/panoramic-vi
 import { MapService } from './services/map.service';
 import { MaterialModule } from '../material/material.module';
 import { WidgetsModule } from "../widgets/widgets.module";
+import { SceneViewComponent } from './components/scene-view/scene-view.component';
 
 @NgModule({
-    declarations: [MapViewComponent, PanoramicViewComponent],
+    declarations: [MapViewComponent, PanoramicViewComponent, SceneViewComponent],
     imports: [
         CommonModule,
         MatGridListModule,
@@ -25,7 +26,7 @@ import { WidgetsModule } from "../widgets/widgets.module";
     exports: [
         MapViewComponent,
         PanoramicViewComponent,
-
+        SceneViewComponent
     ]
 })
 export class ViewModule { }
