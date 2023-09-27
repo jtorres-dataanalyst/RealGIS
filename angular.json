@@ -17,23 +17,33 @@
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
             "allowedCommonJsDependencies": [
-              "pbf", "crypto"
-           ],
+              "pbf",
+              "crypto"
+            ],
             "outputPath": "dist/realgis",
             "index": "src/index.html",
             "main": "src/main.ts",
-            "polyfills": [ "zone.js" ],
+            "polyfills": [
+              "zone.js"
+            ],
             "tsConfig": "tsconfig.app.json",
             "assets": [
+              {
+                "glob": "**/*", 
+                "input": "./node_modules/cesium/Build/Cesium",
+                "output": "./assets/cesium"
+              },
               "src/favicon.ico",
               "src/assets"
             ],
             "styles": [
               "./node_modules/@angular/material/prebuilt-themes/indigo-pink.css",
+              "./node_modules/cesium/Build/Cesium/Widgets/widgets.css",
               "src/styles.css"
             ],
             "scripts": [
-              "src/assets/panoramic/tour.js"
+              "src/assets/panoramic/tour.js",
+              "./node_modules/cesium/Build/Cesium/Cesium.js"
             ],
             "vendorChunk": true,
             "extractLicenses": false,
@@ -234,7 +244,8 @@
                   "maximumError": "5mb"
                 }
               ]
-            }, "cch": {
+            },
+            "cch": {
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
@@ -255,7 +266,7 @@
                   "maximumError": "5mb"
                 }
               ]
-            }, 
+            },
             "riohacha": {
               "fileReplacements": [
                 {
@@ -277,8 +288,7 @@
                   "maximumError": "5mb"
                 }
               ]
-            }
-            , 
+            },
             "villavicencio": {
               "fileReplacements": [
                 {
@@ -336,11 +346,14 @@
             },
             "arboletes": {
               "browserTarget": "realgis:build:arboletes"
-            },"cch": {
+            },
+            "cch": {
               "browserTarget": "realgis:build:cch"
-            },"riohacha": {
+            },
+            "riohacha": {
               "browserTarget": "realgis:build:riohacha"
-            },"villavicencio": {
+            },
+            "villavicencio": {
               "browserTarget": "realgis:build:villavicencio"
             }
           }
