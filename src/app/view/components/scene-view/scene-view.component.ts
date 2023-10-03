@@ -10,27 +10,41 @@ export class SceneViewComponent implements OnInit {
 
   constructor() {
   }
-  ngOnInit(): void {
+  async ngOnInit(): Promise<void> {
+    // Grant CesiumJS access to your ion assets, this is done using cesium ION, 
+    Cesium.Ion.defaultAccessToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIxMTk3ZTdlYS1jNzNhLTQzZWQtYjg1Ny1hYjI4ZjBiY2IwNDgiLCJpZCI6MTY5MTY5LCJpYXQiOjE2OTU5MzYwMDl9.UjCG4QIVArOfio74T54m7jThqlvZ4bVDxVtZ3DokLmc";
     const cesiumContainer = document.getElementById('cesiumContainer');
-    const viewer = new Cesium.Viewer(cesiumContainer,{
-      timeline: false,
-      animation: false,
-    });
-    const wyoming = viewer.entities.add({
-      polygon: {
-        hierarchy: Cesium.Cartesian3.fromDegreesArray([
-          -109.080842, 45.002073, -105.91517, 45.002073, -104.058488, 44.996596,
-          -104.053011, 43.002989, -104.053011, 41.003906, -105.728954, 40.998429,
-          -107.919731, 41.003906, -109.04798, 40.998429, -111.047063, 40.998429,
-          -111.047063, 42.000709, -111.047063, 44.476286, -111.05254, 45.002073,
-        ]),
-        height: 0,
-        material: Cesium.Color.RED.withAlpha(0.5),
-        outline: true,
-        outlineColor: Cesium.Color.BLACK,
+
+    let imgOption = {
+      tiled: false,
+      url: 'https://sahagun.realidad5.com/geoserver/Amaga/wms?',
+      layers: 'Amaga:ortofotoprueba',
+      parameters: {
+        service: 'WMS',
+        format: 'image/png',
+        transparent: true
       },
-    });
-    
-    viewer.zoomTo(wyoming);
+    }
+
+
+    try {
+      // const widget = new Cesium.CesiumWidget("cesiumContainer")
+      const widget = new Cesium.CesiumWidget(cesiumContainer, {
+        // timeline: false,
+        // animation: false,       
+        terrainProvider: await Cesium.CesiumTerrainProvider.fromIonAssetId(
+          //2297448
+          1
+        ),
+      });
+      const provider = new Cesium.WebMapServiceImageryProvider({...imgOption
+      });
+      const imageryLayer = new Cesium.ImageryLayer(provider,{});
+
+
+      widget.imageryLayers.add(imageryLayer);
+    } catch (error) {
+      console.log(error);
+    }
   }
 }

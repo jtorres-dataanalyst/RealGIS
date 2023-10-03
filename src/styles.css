@@ -58,3 +58,13 @@ body {
   --mdc-snackbar-supporting-text-color: black;
   --mdc-snackbar-supporting-text-weight: 500;
 }
+
+.cesium-widget-credits a, .cesium-widget-credits a:visited {
+  color: transparent;
+  pointer-events: none;
+  user-select: none
+}
+
+.cesium-widget-credits {
+  text-shadow: 0px 0px 2px #00000000;
+}
