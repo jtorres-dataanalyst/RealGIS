@@ -67,4 +67,7 @@ body {
 
 .cesium-widget-credits {
   text-shadow: 0px 0px 2px #00000000;
+} 
+.cesium-viewer .cesium-widget-credits {
+  text-shadow: 0px 0px 2px #00000000;
 }

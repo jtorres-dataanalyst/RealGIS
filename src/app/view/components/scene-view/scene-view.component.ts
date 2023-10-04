@@ -28,23 +28,61 @@ export class SceneViewComponent implements OnInit {
 
 
     try {
-      // const widget = new Cesium.CesiumWidget("cesiumContainer")
-      const widget = new Cesium.CesiumWidget(cesiumContainer, {
-        // timeline: false,
-        // animation: false,       
-        terrainProvider: await Cesium.CesiumTerrainProvider.fromIonAssetId(
-          //2297448
-          1
-        ),
-      });
-      const provider = new Cesium.WebMapServiceImageryProvider({...imgOption
-      });
-      const imageryLayer = new Cesium.ImageryLayer(provider,{});
+
+      // const widget = new Cesium.CesiumWidget(cesiumContainer, {
+      //   // timeline: false,
+      //   // animation: false,       
+      //   terrainProvider: await Cesium.CesiumTerrainProvider.fromIonAssetId(
+      //     //2297448
+      //     1
+      //   ),
+      // });
+      // const provider = new Cesium.WebMapServiceImageryProvider({...imgOption
+      // });
+      // const imageryLayer = new Cesium.ImageryLayer(provider,{});
 
 
-      widget.imageryLayers.add(imageryLayer);
+      // widget.imageryLayers.add(imageryLayer);
+
+      const viewer = new Cesium.Viewer(cesiumContainer, {
+        timeline: false,
+        animation: false,
+        terrain: Cesium.Terrain.fromWorldTerrain(),
+        baseLayerPicker: false,
+        scene3DOnly: true,
+        fullscreenButton: false
+        // terrainProvider: await Cesium.CesiumTerrainProvider.fromIonAssetId(
+        //   2297448
+        // ),
+      });
+      const provider = new Cesium.WebMapServiceImageryProvider({
+        ...imgOption
+      });
+      const imageryLayer = new Cesium.ImageryLayer(provider, {});
+
+
+      viewer.imageryLayers.add(imageryLayer);
+
+      const toolbar = document.querySelector("div.cesium-viewer-toolbar");
+      const modeButton = document.querySelector("span.cesium-sceneModePicker-wrapper");
+     
+
+
+      const myButton = document.createElement("button");
+      myButton.classList.add("cesium-button", "cesium-toolbar-button");
+      myButton.innerHTML = "<svg:svg class='cesium-svgPath-svg' width='32' height='32' viewBox='0 0 32 32' > </svg:svg>";
+      toolbar.insertBefore(myButton, modeButton);
+     
+    
+      // geocoderButton.setAttribute('placeholder','holaaaaaaaa')
+      
+
     } catch (error) {
       console.log(error);
     }
+    const geocoderButton = document.querySelector("input.cesium-geocoder-input");
+    geocoderButton.setAttribute('placeholder','Busqueda de lugares')
+
+
   }
 }
