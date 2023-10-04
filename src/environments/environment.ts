@@ -11,7 +11,7 @@ export const environment = {
   dashboardUrl:"",
   documentationUrl:"https://drive.google.com/file/d/1a1nHHbRTxpW2emJ2EqGXbiKfciuRICR7/view?usp=sharing",
   modules: {
-    view360: false,
+    view360: true,
     baseMapGallery: true,
     layerList: true,
     search: true,
