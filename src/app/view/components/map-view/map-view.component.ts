@@ -13,8 +13,6 @@ import ScaleBar from '@arcgis/core/widgets/ScaleBar';
 import { environment } from "../../../../environments/environment";
 import { HomeBarComponent } from "../../../widgets/home-bar/home-bar.component";
 import { WidgetDirective } from "../../../widgets/directiva/directive-widget.directive";
-import WMSLayer from "@arcgis/core/layers/WMSLayer.js";
-
 
 @Component({
   selector: 'app-view-map',
@@ -52,12 +50,9 @@ export class MapViewComponent implements OnInit {
       const hotSpotLayer = this.view.map.allLayers.find(function (layer) {
         return layer.title.toLowerCase().includes('hotspot');
       });
-      if (hotSpotLayer){
+      if (hotSpotLayer) {
         hotSpotLayer.listMode = 'hide'
       }
-
-      
-      
     });
   }
 
@@ -98,13 +93,13 @@ export class MapViewComponent implements OnInit {
   }
 
   addWidgets() {
-    
+
     new ScaleBar({
       view: this.view,
       container: 'scaleBar',
       unit: 'metric',
     });
-  
+
     this.appDirectiveWidget = new WidgetDirective(this.viewContainer);
     const elementDom = this.appDirectiveWidget.viewContainerRef.createComponent(HomeBarComponent);
     this.view.ui.add(elementDom.location.nativeElement, 'bottom-right');
