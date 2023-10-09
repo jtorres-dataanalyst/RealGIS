@@ -13,7 +13,7 @@ export class SceneViewComponent implements OnInit {
 
   constructor(protected mapService: MapService,) {
   }
-  ngOnInit() {
+  async ngOnInit() {
     // Grant CesiumJS access to your ion assets, this is done using cesium ION, 
     Cesium.Ion.defaultAccessToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIxMTk3ZTdlYS1jNzNhLTQzZWQtYjg1Ny1hYjI4ZjBiY2IwNDgiLCJpZCI6MTY5MTY5LCJpYXQiOjE2OTU5MzYwMDl9.UjCG4QIVArOfio74T54m7jThqlvZ4bVDxVtZ3DokLmc";
     const cesiumContainer = document.getElementById('cesiumContainer');
@@ -33,13 +33,13 @@ export class SceneViewComponent implements OnInit {
     this.viewer = new Cesium.Viewer(cesiumContainer, {
       timeline: false,
       animation: false,
-      terrain: Cesium.Terrain.fromWorldTerrain(),
+      // terrain: Cesium.Terrain.fromWorldTerrain(),
       baseLayerPicker: false,
       scene3DOnly: true,
       fullscreenButton: false,
-      // terrainProvider: await Cesium.CesiumTerrainProvider.fromIonAssetId(
-      //   2297448
-      // ),
+      terrainProvider: await Cesium.CesiumTerrainProvider.fromIonAssetId(
+        2297448
+      ),
     });
 
     const provider = new Cesium.WebMapServiceImageryProvider({
