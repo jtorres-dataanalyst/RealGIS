@@ -13,7 +13,8 @@ export const environment = {
   imagesDate: "Septiembre 2022", // use this format: 01 enero 1990
   dashboardUrl:"https://gisrealidad5.com/portal/apps/dashboards/c28f0d6e7dd74d1b8a601d0524a631e6",
   dashboardUrlConsulta : "https://gisrealidad5.com/portal/apps/dashboards/5bce38b7be88488b990e9a3ee83d9b18",
-  documentationUrl:"",
+  documentationUrl:"https://gisrealidad5.com/portal/sharing/rest/content/items/50e49ad2f1b148cb95ec708cf6495af7/data",
+  resultsUrl : "https://gisrealidad5.com/portal/sharing/rest/content/items/682d5442a1e44ab8a7402ceb57d20827/data",
   modules: {
     view360: true,
     baseMapGallery: true,

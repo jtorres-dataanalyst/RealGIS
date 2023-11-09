@@ -24,6 +24,7 @@ export class SidebarComponent {
   project: string = environment.project;
   version: string = environment.version;
   documentationUrl: string = environment.documentationUrl;
+  resultsUrl: string = environment.resultsUrl;
   rejectedForms:number
 
   constructor(
@@ -87,6 +88,12 @@ export class SidebarComponent {
     }
     this.toggle();
   }
+
+
+  viewResults() {
+    window.open(this.resultsUrl, "_blank")
+  }
+
 
   viewMapPot() {
 
