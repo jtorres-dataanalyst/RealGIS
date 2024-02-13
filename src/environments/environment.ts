@@ -1,13 +1,14 @@
 export const environment = {
   production: true,
   apiUrl: "", //http://10.0.12.10:8080/REAL_GIS_DESJava/rest
-  project: "Cajicá",
+  project: "Zipaquirá",
   login: false,
   version: "3.3", //Migrated to angular v15
   portalUrl: "https://gisrealidad5.com/portal/",
-  mapId: "ab0f8f4af1f64626a4c62b36947f22c7", // cajica privado
+  mapId: "981122660a3142cbb41622cbd960b9ad", // 
+  mapIdPot: "ab41fdd5f9184f3fa251c49b456c287f",
   apiKeyArcGIS: null,
-  imagesDate: "", // use this format: 01 enero 1990
+  imagesDate: "Diciembre 2023", // use this format: 01 enero 1990
   dashboardUrl:"",
   documentationUrl:"https://drive.google.com/file/d/1a1nHHbRTxpW2emJ2EqGXbiKfciuRICR7/view?usp=sharing",
   modules: {
@@ -24,7 +25,7 @@ export const environment = {
     print: true,
     dashboard: false,
     editor: false,
-    mapPot: false,
+    mapPot: false ,
     observatory: false,
     lifeQuality: false
   }

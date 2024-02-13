@@ -30,7 +30,7 @@ export class MapService {
   newScene: boolean = false;
   showPano: boolean = false;
   currentScene: any;
-  view:any
+  view: any
 
   constructor(
     private activeService: ActiveService,
@@ -48,16 +48,10 @@ export class MapService {
     let setActiveMarker = () => {
       this.currentScene = krpano.get('scene[get(xml.scene)].name');
       let query = this.layer.createQuery();
-      query.where = `scene ='${this.currentScene}'`;
+      query.where = `LOWER(scene) ='${this.currentScene}'`;
       this.layer.queryFeatures(query)
         .then(function (response) {
           if (response) {
-
-            // este if remueve el highlight inmediatamente anterior
-            // if (this.highlight) {
-            //   this.highlight.remove();
-            // }
-            
             this.newScene = true;
             let activeMarker = response.features[0].geometry;
 
@@ -65,7 +59,6 @@ export class MapService {
 
             this.mapView.goTo(activeMarker); // aca se pasa la geometria del punto --DS
             this.mapView.zoom = 19;
-            // this.highlight = this.view.highlight(response.features[0].attributes.fid); // aca se pasa el fid del punto
           }
         }.bind(this)
         );
@@ -105,26 +98,33 @@ export class MapService {
       if (hlookat !== this.lastHlookAt || this.newScene) {
         this.drawMarker(feature, hlookat);
 
-      } 
+      }
     };
 
     krpano.set('events.onviewchange', viewChange)
   }
 
   addMarkersLayer(krpano) {
-  
+
     this.layer = this.mapView.map.allLayers.find(function (layer) {
       return layer.title.toLowerCase().includes('hotspot') && layer.type === 'feature';
     });
 
-    this.layer.visible=true
+    this.layer.visible = true
     this.layer.outFields = ["*"];
 
     this.mapView.whenLayerView(this.layer).then(layerView => {
       this.view = layerView
-     
+
     });
-  
+    
+    this.layer
+      .when(() => {
+        return this.layer.queryExtent();
+      })
+      .then((response) => {
+        this.mapView.goTo(response.extent);
+      });
     this.activeScene(krpano);
 
     //this is simbology based on zoom level --DS
@@ -148,7 +148,7 @@ export class MapService {
         };
         this.mapView.hitTest(event, opts).then((response) => {
           if (response.results.length) {
-            if(!this.showPano){this.showPano = true;}
+            if (!this.showPano) { this.showPano = true; }
             const graphic = response.results[0].graphic;
             let sceneXml = graphic.attributes.xml_origen;
             let sceneName = graphic.attributes.scene;
