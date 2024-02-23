@@ -30,7 +30,8 @@ export class SearchComponent implements OnInit, OnDestroy {
   searchResults: any[] = [];
   highlightItem: any;
   validCatastral = false;
-  showResultsSection: boolean =  false;
+  showResultsSection: boolean = false;
+  matriculaActiva: boolean = false;
 
   constructor(protected mapService: MapService) { }
 
@@ -67,9 +68,9 @@ export class SearchComponent implements OnInit, OnDestroy {
               }
               this.progressBar = false;
             })
-            
+
           }
-          
+
         });
         break
 
@@ -95,7 +96,7 @@ export class SearchComponent implements OnInit, OnDestroy {
           this.progressBar = false;
           if (response.features.length) {
             this.searchResults = response.features;
-          } 
+          }
         });
 
         break
@@ -105,6 +106,17 @@ export class SearchComponent implements OnInit, OnDestroy {
   }
 
   inputForm(event) {
+    console.log(event.target.value) 
+    if (event.target.id == 'mat-input-3') {
+      this.matriculaActiva = true
+      // if ('mat-input-3' == null) {
+      // this.matriculaActiva = false
+      // }
+      //if  (event.target.value == '') {
+        //this.matriculaActiva = false
+    //}
+    
+    }
     if (event.target.value != "") {
       this.validCatastral = true;
       Object.keys(this.catastralForm.controls).forEach(element => {
@@ -113,6 +125,7 @@ export class SearchComponent implements OnInit, OnDestroy {
         }
       });
     } else {
+      this.matriculaActiva = false;
       this.validCatastral = false;
       Object.keys(this.catastralForm.controls).forEach(element => {
         this.catastralForm.controls[element].enable();
@@ -153,7 +166,7 @@ export class SearchComponent implements OnInit, OnDestroy {
 
   clear() {
     this.searchResults = [];
-    this.showResultsSection =  false;
+    this.showResultsSection = false;
     this.progressBar = false;
     this.validCatastral = false;
     this.sqlForm.setValue({ capa: "", atributo: "", condicion: "", valor: "" });
