@@ -5,8 +5,8 @@ export const environment = {
   login: false,
   version: "3.3", //Migrated to angular v15
   portalUrl: "https://gisrealidad5.com/portal/",
-  mapId: "981122660a3142cbb41622cbd960b9ad", // 
-  mapIdPot: "ab41fdd5f9184f3fa251c49b456c287f",
+  mapId: "981122660a3142cbb41622cbd960b9ad",
+  mapIdPot: "", 
   apiKeyArcGIS: null,
   imagesDate: "Diciembre 2023", // use this format: 01 enero 1990
   dashboardUrl:"",
@@ -19,14 +19,12 @@ export const environment = {
     searchCatastral: true,
     select: true,
     measurement: true,
-    tableAttribute: false,
+    tableAttribute: false, // widget en planeación
     addLayer: true,
     overviewMap: true,
     print: true,
     dashboard: false,
     editor: false,
-    mapPot: false ,
-    observatory: false,
-    lifeQuality: false
+    mapPot: false
   }
 };
