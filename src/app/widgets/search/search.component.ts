@@ -104,17 +104,16 @@ export class SearchComponent implements OnInit, OnDestroy {
 
     this.showResultsSection = true;
   }
+  onKeyDown(event: KeyboardEvent) {
+    if (!/^\d$/.test(event.key)) {
+      event.preventDefault();
+    }
+  }
 
   inputForm(event) {
-    console.log(event.target.value) 
     if (event.target.id == 'mat-input-3') {
       this.matriculaActiva = true
-      // if ('mat-input-3' == null) {
-      // this.matriculaActiva = false
-      // }
-      //if  (event.target.value == '') {
-        //this.matriculaActiva = false
-    //}
+  
     
     }
     if (event.target.value != "") {

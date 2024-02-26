@@ -5,15 +5,15 @@
       <form class="formContainer" [formGroup]="catastralForm" (input)="inputForm($event)">
         <mat-form-field>
           <mat-label>Cédula Catastral Anterior</mat-label>
-          <input matInput placeholder="Cédula Catastral Anterior" formControlName="codigo_ant">
+          <input matInput placeholder="Cédula Catastral Anterior" formControlName="codigo_ant" #input (keypress)="onKeyDown($event)">
         </mat-form-field>
         <mat-form-field>
           <mat-label>Código Predial Nacional</mat-label>
-          <input matInput placeholder="Código Predial Nacional" formControlName="codigo">
+          <input matInput placeholder="Código Predial Nacional" formControlName="codigo" #input (keypress)="onKeyDown($event)">
         </mat-form-field>
         <mat-form-field>
           <mat-label>Matrícula Inmobiliaria</mat-label>
-          <input matInput placeholder="Matrícula Inmobiliaria" formControlName="matricula">
+          <input matInput placeholder="Matrícula Inmobiliaria" formControlName="matricula" #input (keypress)="onKeyDown($event)">
           <mat-hint *ngIf="matriculaActiva">Sin circulo registral.</mat-hint>
         </mat-form-field>
       </form>
