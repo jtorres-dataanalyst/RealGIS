@@ -12,24 +12,11 @@
         *ngIf="projectEnvironment.modules.dashboard">
         <img class="icon" src="assets/img/SVG/dashboardIcon.svg" />
       </button>
-
-      <!-- functionality has to be added -->
       <button mat-icon-button class="widgetButton" class="sideNav-button" (click)="viewMapPot()" matTooltip="Ver POT"
         [matTooltipPosition]="'left'"
         *ngIf="projectEnvironment.modules.mapPot && !homeComponent.activatedViewDashboard">
         <img class="icon" src="assets/img/SVG/potIcon.svg" />
       </button>
-      <button mat-icon-button class="widgetButton" class="sideNav-button" (click)="viewMapPot()"
-        matTooltip="Ver observaotorio inmobiliario" [matTooltipPosition]="'left'"
-        *ngIf="projectEnvironment.modules.observatory && !homeComponent.activatedViewDashboard">
-        <img class="icon" src="assets/img/SVG/oCatastralIcon.svg" />
-      </button>
-      <button mat-icon-button class="widgetButton" class="sideNav-button" (click)="viewMapPot()"
-        matTooltip="Ver observaotorio calidad vida" [matTooltipPosition]="'left'"
-        *ngIf="projectEnvironment.modules.lifeQuality && !homeComponent.activatedViewDashboard">
-        <img class="icon" src="assets/img/SVG/oCalidadIcon.svg" />
-      </button>
-      <!-- functionality has to be added -->
     </div>
 
     <div class="footer-content">
