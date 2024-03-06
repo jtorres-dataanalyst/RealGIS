@@ -24,7 +24,7 @@ export const environment = {
     overviewMap: true,
     print: true,
     dashboard: false,
-    editor: false,
+    editor: true,
     mapPot: false
   }
 };
