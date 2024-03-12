@@ -115,8 +115,8 @@ export class ModalComponent implements OnInit {
       this.fieldTypes = data;
       this.fields = await this.getFields(this.formId, this.myForm);
       
-      this.graphic ? this.myForm.get('Predio').setValue(this.graphic.attributes.codigo_uni) : null;
-      this.myForm.get('Correo electronico').setValidators([Validators.email])
+     // this.graphic ? this.myForm.get('Predio').setValue(this.graphic.attributes.codigo_uni) : null;
+     // this.myForm.get('Correo electronico').setValidators([Validators.email])
       await this.getTypes(this.fields);
       this.fields.forEach(field => {
         this.myFormCheck.addControl(field.formulario_campo_nombre, this.formBuilder.control(false))
@@ -193,9 +193,9 @@ export class ModalComponent implements OnInit {
   formNicChange(): void {
     if (this.myNic.value && this.myNic.value.trim().length > 3) {
       this.nicAutoCompleteTrigger.openPanel();
-      this.myForm.get('NIC').setValue(this.myNic.value);
-      this.residencialFormGroup[0].get('NIC').setValue(this.myNic.value);
-      this.noResidencialFormGroup[0].get('NIC').setValue(this.myNic.value);
+      //this.myForm.get('NIC').setValue(this.myNic.value);
+      //this.residencialFormGroup[0].get('NIC').setValue(this.myNic.value);
+      //this.noResidencialFormGroup[0].get('NIC').setValue(this.myNic.value);
     } else {
       this.nicAutoCompleteTrigger.closePanel();
     }
