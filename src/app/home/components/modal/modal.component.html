@@ -1,11 +1,11 @@
-<app-title-bar [title]='"FORMULARIO SUSCRIPTOR"' [icon]="'assets/img/SVG/formIcon.svg'" (minimizeDialog)="onMinimize()"
+<app-title-bar [title]='"FORMULARIO ECOPETROL"' [icon]="'assets/img/SVG/formIcon.svg'" (minimizeDialog)="onMinimize()"
   (maximizeDialog)="onMaximize()"></app-title-bar>
 <div class="spinner">
   <mat-spinner *ngIf="showSpinner && !waitFor"></mat-spinner>
 </div>
 <div [hidden]="isMinimized" *ngIf="!showSpinner || waitFor">
   <mat-dialog-content class="dialogContainer">
-    <div class="add-active">
+    <!-- <div class="add-active">
       <mat-form-field appearance="outline" subscriptSizing="dynamic">
         <mat-icon matSuffix class="clear-icon" (click)="clearNic(); nicInput.focus();">close</mat-icon>
         <mat-label>NIC</mat-label>
@@ -19,17 +19,17 @@
       </mat-form-field>
       <mat-icon [class]="editRecord?'edit-location-icon':'location-icon-disabled'" (click)="movePoint()"
         matTooltip="">edit_location</mat-icon>
-    </div>
+    </div> -->
     <mat-progress-bar *ngIf="waitFor"  mode="indeterminate"></mat-progress-bar>
-    <button *ngIf="showButton && !waitFor" mat-raised-button class="my-button" (click)="checkNic()">
+    <!-- <button *ngIf="showButton && !waitFor" mat-raised-button class="my-button" (click)="checkNic()">
       <mat-icon>check</mat-icon> Validar NIC
-    </button>
+    </button> -->
     <span *ngIf="existingRecord">El suscriptor fue censado</span>
     <span *ngIf="newRecord" style="display: block">El suscriptor no ha sido censado</span>
     <button
       *ngIf="displayEditButton && (creationUser === usuarioId || loginService.getUserRol() === 'Reconocedor campo')"
       mat-raised-button class="my-button" (click)="displayExistingData()"> editar</button>
-    <div *ngIf="newRecord || editRecord">
+    <div >
 
       <div *ngFor="let field of filterFields(fields);" [formGroup]="editRecord?existingDataForm:myForm">
 
