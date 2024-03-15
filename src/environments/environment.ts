@@ -5,7 +5,7 @@ export const environment = {
   login: true,
   version: "3.3.1", //Migrated to angular v15
   portalUrl: "https://gisrealidad5.com/portal/",
-  mapId: "1cb9c60316c54d1ea3edf503504d58c0", //Riohacha des : 87272f6174924f84bfb3055f91edf353 prod: e63bf18a40c948dc8a49ab7cd6d4641e  
+  mapId: "d52dc5d1695b4e1f9c630c6be49c95d5", //Riohacha des : 87272f6174924f84bfb3055f91edf353 prod: e63bf18a40c948dc8a49ab7cd6d4641e  
   apiKeyArcGIS: null,
   formId: '42', //prod : '5', des: '41'
   residencialFormId: '40', //prod:3  des: 40
