@@ -5,8 +5,8 @@ export const environment = {
   login: false,
   version: "3.3", //Migrated to angular v15
   portalUrl: "https://gisrealidad5.com/portal/",
-  mapId: "981122660a3142cbb41622cbd960b9ad",
-  mapIdPot: "", 
+  mapId: "fdd468658bd04e48bc6e17f5015e3046",
+  mapIdPot: "ab41fdd5f9184f3fa251c49b456c287f", 
   apiKeyArcGIS: null,
   imagesDate: "Diciembre 2023", // use this format: 01 enero 1990
   dashboardUrl:"",
@@ -24,7 +24,7 @@ export const environment = {
     overviewMap: true,
     print: true,
     dashboard: false,
-    editor: true,
-    mapPot: false
+    editor: false,
+    mapPot: true
   }
 };
