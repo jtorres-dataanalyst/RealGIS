@@ -27,7 +27,7 @@ export const environment = {
     addLayer: true,
     overviewMap: true,
     print: true,
-    dashboard: true,
+    dashboard: false,
     mapPot: false,
     observatory: false,
     lifeQuality: false
