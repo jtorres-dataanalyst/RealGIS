@@ -169,10 +169,10 @@
     </div>
 
   </mat-dialog-content>
-  <mat-dialog-actions *ngIf="newRecord || editRecord">
+  <mat-dialog-actions >  <!--*ngIf="newRecord || editRecord">-->
 
-    <button class="my-button" *ngIf="newRecord" mat-raised-button type="submit" (click)="createForm()" cdkFocusInitial
-      matTooltip="Envía la encuesta con los datos ingresados">Enviar
+    <button class="my-button"  mat-raised-button type="submit" (click)="createForm()" cdkFocusInitial
+      matTooltip="Envía la encuesta con los datos ingresados">Enviar <!--Revisar las funciones y quitarlas *ngIf="newRecord"-->
       encuesta</button>
     <button class="my-button" *ngIf="editRecord" mat-raised-button type="submit" (click)="updateFormAttributes()"
       cdkFocusInitial matTooltip="Envía la encuesta con los datos ingresados">Confirmar</button>
