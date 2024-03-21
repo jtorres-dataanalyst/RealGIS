@@ -1,6 +1,6 @@
 export const environment = {
   production: true,
-  apiUrl: "http://10.0.12.10:8080/REAL_GIS_DESJava/rest", // Riohacha prod: https://www.realidad5.com/realgisriohachamain/rest des: http://10.0.12.10:8080/REAL_GIS_DESJava/rest
+  apiUrl: "https://www.realidad5.com/REAL_GIS_DES/rest",//Riohacha desarrollo:localhost:8080/REAL_GIS_DES/rest  // Riohacha prod: https://www.realidad5.com/realgisriohachamain/rest des: http://10.0.12.10:8080/REAL_GIS_DESJava/rest
   project: "Ecopetrol",
   login: true,
   version: "3.3.1", //Migrated to angular v15
