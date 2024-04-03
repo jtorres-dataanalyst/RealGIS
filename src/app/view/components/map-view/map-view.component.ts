@@ -62,15 +62,14 @@ export class MapViewComponent implements OnInit {
     });
   }
 
-
   ngOnDestroy() {
     document.getElementById('coordenadas').innerHTML = '';
     document.getElementById("scaleBar").innerHTML = '';
   }
 
-  chargeMap(): Promise<any> {
-    const container = this.mapViewEl.nativeElement;
-    esriConfig.portalUrl = this.urlPortal;
+  async chargeMap(): Promise<any> {
+  const container = this.mapViewEl.nativeElement;
+  esriConfig.portalUrl = this.urlPortal;
 
     const webmap = new WebMap({
       portalItem: {

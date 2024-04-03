@@ -28,7 +28,8 @@ import Graphic from '@arcgis/core/Graphic';
 export class ModalComponent implements OnInit {
   @ViewChildren(MatPaginator) paginatorList: QueryList<MatPaginator>;
   @ViewChild('nicInput', { read: MatAutocompleteTrigger }) nicAutoCompleteTrigger: MatAutocompleteTrigger;
-
+  
+  
   isMinimized: boolean = false;
   myNic = new FormControl('');
   nicOptions: any[] = []
@@ -743,4 +744,6 @@ export class ModalComponent implements OnInit {
       });
     })
   }
+  cambiarFormId(event: any) {
+    environment.formId = event.value;}
 } 
