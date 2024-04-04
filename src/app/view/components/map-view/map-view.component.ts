@@ -13,6 +13,13 @@ import ScaleBar from '@arcgis/core/widgets/ScaleBar';
 import { environment } from "../../../../environments/environment";
 import { HomeBarComponent } from "../../../widgets/home-bar/home-bar.component";
 import { WidgetDirective } from "../../../widgets/directiva/directive-widget.directive";
+import proj4 from 'proj4';
+
+const ctm12 = '+proj=tmerc +lat_0=4.0 +lon_0=-73.0 +k=0.9992 +x_0=5000000 +y_0=2000000 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs';//Nuevo
+
+function convertToCTM12(longitude: number, latitude: number) {//Nuevo
+  return proj4('WGS84', ctm12, [longitude, latitude]);
+}
 
 @Component({
   selector: 'app-view-map',
@@ -83,8 +90,9 @@ export class MapViewComponent implements OnInit {
         x: event.x,
         y: event.y,
       });
+      const [x, y] = convertToCTM12(point.longitude, point.latitude); 
       document.getElementById('coordenadas').innerHTML =
-        point.latitude.toFixed(5) + ' , ' + point.longitude.toFixed(5);
+        `E: ${x.toFixed(2)}, N: ${y.toFixed(2)}`;
     });
     this.view = viewMap;
     this.mapService.setViewMap(this.view);
