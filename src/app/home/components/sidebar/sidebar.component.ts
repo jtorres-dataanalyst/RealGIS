@@ -22,6 +22,7 @@ export class SidebarComponent {
   version: string = environment.version;
   documentationUrl: string = environment.documentationUrl;
   potActivated: boolean = false
+  facActivated: boolean = false
 
   constructor(
     protected dialog: MatDialog,
@@ -104,6 +105,31 @@ export class SidebarComponent {
     } else {
       this.mapService.getViewMap().map = webMapPot;
       this.potActivated = !this.potActivated
+      
+    }
+    this.homeComponent.changeViewMap();
+  }
+  viewMapFact() {
+
+    let webMapActual = this.mapService.getViewMap().map as WebMap;
+    const webMapIni = new WebMap({                        // Define the web map
+      portalItem: {
+        id: this.projectEnvironment.mapId
+      }
+    });
+
+    const webMapFact = new WebMap({                        // Define the web map fac
+      portalItem: {
+        id: this.projectEnvironment.mapIdfact,
+      }
+    });
+
+    if (webMapActual.portalItem.id === this.projectEnvironment.mapIdfact) {
+      this.mapService.getViewMap().map = webMapIni;
+      this.facActivated = !this.facActivated
+    } else {
+      this.mapService.getViewMap().map = webMapFact;
+      this.facActivated = !this.facActivated
       
     }
     this.homeComponent.changeViewMap();

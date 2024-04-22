@@ -7,6 +7,7 @@ export const environment = {
   portalUrl: "https://gisrealidad5.com/portal/",
   mapId: "fdd468658bd04e48bc6e17f5015e3046",
   mapIdPot: "ab41fdd5f9184f3fa251c49b456c287f", 
+  mapIdfact: "45d10a51b7854b1aa56c7ee72abb9d15",
   apiKeyArcGIS: null,
   imagesDate: "Diciembre 2023", // use this format: 01 enero 1990
   dashboardUrl:"",

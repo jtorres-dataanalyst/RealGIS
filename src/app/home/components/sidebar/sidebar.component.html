@@ -17,6 +17,11 @@
         *ngIf="projectEnvironment.modules.mapPot && !homeComponent.activatedViewDashboard">
         <img class="icon" src="assets/img/SVG/potIcon.svg" />
       </button>
+      <button mat-icon-button class="widgetButton" class="sideNav-button" (click)="viewMapFact()" matTooltip="Ver Facturación"
+        [matTooltipPosition]="'left'"
+        *ngIf="projectEnvironment.modules.mapPot && !homeComponent.activatedViewDashboard">
+        <img class="icon" src="assets/img/PREDIAL.svg" />
+      </button>
     </div>
 
     <div class="footer-content">
