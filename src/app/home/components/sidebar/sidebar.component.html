@@ -7,19 +7,20 @@
         <img src="assets/img/SVG/360Icon.svg"
           [class]="homeComponent.activatedViewPanoramic? 'icon-activated': 'icon'" />
       </button>
-      <button mat-icon-button (click)="viewDashboard()" class="sideNav-button"
-        matTooltip="Ver estadisticas observatorio" [matTooltipPosition]="'left'"
-        *ngIf="projectEnvironment.modules.dashboard">
-        <img class="icon" src="assets/img/SVG/dashboardIcon.svg" />
-      </button>
+      
       <button mat-icon-button class="widgetButton" class="sideNav-button" (click)="viewMapPot()" matTooltip="Ver POT"
         [matTooltipPosition]="'left'"
         *ngIf="projectEnvironment.modules.mapPot && !homeComponent.activatedViewDashboard">
         <img class="icon" src="assets/img/SVG/potIcon.svg" />
       </button>
-      <button mat-icon-button class="widgetButton" class="sideNav-button" (click)="viewMapFact()" matTooltip="Ver Facturación"
+      <!-- <button mat-icon-button class="widgetButton" class="sideNav-button" (click)="viewMapFact()" matTooltip="Ver Facturación"
         [matTooltipPosition]="'left'"
         *ngIf="projectEnvironment.modules.mapPot && !homeComponent.activatedViewDashboard">
+        <img class="icon" src="assets/img/PREDIAL.svg" /> -->
+      <!-- </button> -->
+      <button mat-icon-button (click)="viewDashboard()" class="sideNav-button"
+        matTooltip="Ver avance de facturación" [matTooltipPosition]="'left'"
+        *ngIf="projectEnvironment.modules.dashboard">
         <img class="icon" src="assets/img/PREDIAL.svg" />
       </button>
     </div>

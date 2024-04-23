@@ -7,10 +7,10 @@ export const environment = {
   portalUrl: "https://gisrealidad5.com/portal/",
   mapId: "fdd468658bd04e48bc6e17f5015e3046",
   mapIdPot: "ab41fdd5f9184f3fa251c49b456c287f", 
-  mapIdfact: "45d10a51b7854b1aa56c7ee72abb9d15",
+  mapIdfact: "a82bb4fb3c6f455e8893cbba05f4dc5b",
   apiKeyArcGIS: null,
   imagesDate: "Diciembre 2023", // use this format: 01 enero 1990
-  dashboardUrl:"",
+  dashboardUrl:"https://gisrealidad5.com/portal/apps/dashboards/a82bb4fb3c6f455e8893cbba05f4dc5b",
   documentationUrl:"https://drive.google.com/file/d/1a1nHHbRTxpW2emJ2EqGXbiKfciuRICR7/view?usp=sharing",
   modules: {
     view360: true,
@@ -24,7 +24,7 @@ export const environment = {
     addLayer: true,
     overviewMap: true,
     print: true,
-    dashboard: false,
+    dashboard: true,
     editor: false,
     mapPot: true
   }
