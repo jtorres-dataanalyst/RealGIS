@@ -5,7 +5,7 @@ export const environment = {
   login: false,
   version: "3.3", //Migrated to angular v15
   portalUrl: "https://gisrealidad5.com/portal/",
-  mapId: "fdd468658bd04e48bc6e17f5015e3046",
+  mapId: "b59ec7c5772240b4abcaae57d072a301",
   mapIdPot: "ab41fdd5f9184f3fa251c49b456c287f", 
   mapIdfact: "a82bb4fb3c6f455e8893cbba05f4dc5b",
   apiKeyArcGIS: null,
@@ -26,6 +26,6 @@ export const environment = {
     print: true,
     dashboard: true,
     editor: false,
-    mapPot: true
+    mapPot: false
   }
 };
