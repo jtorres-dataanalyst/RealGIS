@@ -6,6 +6,15 @@ import SketchViewModel from "@arcgis/core/widgets/Sketch/SketchViewModel";
 import { MapService } from "../../view/services/map.service";
 import GraphicsLayer from "@arcgis/core/layers/GraphicsLayer";
 import * as geometryEngineAsync from "@arcgis/core/geometry/geometryEngineAsync";
+import { saveAs } from 'file-saver';
+import { FeatureCollection, Feature, Geometry } from 'geojson';
+import JSZip from 'jszip';
+import { environment } from "../../../environments/environment";
+
+
+interface CustomFeatureCollection extends FeatureCollection {
+  name: string;
+}
 
 @Component({
   selector: 'app-select',
@@ -13,6 +22,7 @@ import * as geometryEngineAsync from "@arcgis/core/geometry/geometryEngineAsync"
   styleUrls: ['./select.component.css']
 })
 export class SelectComponent implements OnInit, OnDestroy {
+
   selectForm = new FormGroup({
     selectionForm: new FormControl('') as any
   });
@@ -28,11 +38,13 @@ export class SelectComponent implements OnInit, OnDestroy {
     iconRegistry.addSvgIcon("point", sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/selectbyPoint.svg"));
     iconRegistry.addSvgIcon("polyline", sanitizer.bypassSecurityTrustResourceUrl("assets/img/SVG/selectbyLine.svg"));
   }
+
   ngOnDestroy(): void {
     this.clearResults();
   }
 
   ngOnInit(): void {}
+  
 
   startSelect() {
     const sketch = new SketchViewModel({
@@ -110,6 +122,82 @@ export class SelectComponent implements OnInit, OnDestroy {
       features: [feature]
     });
   }
+
+  download = environment.modules.allowdownload;
+
+  downloadGeoJSON() {
+    const zip = new JSZip();
+    const layerNames = this.getUniqueLayerNames();
+  
+    layerNames.forEach(layerName => {
+      const fileName = layerName + '.geojson';
+      const featureCollection = this.collectSelectedFeaturesAsFeatureCollection(fileName, layerName);
+      const geoJSONData = JSON.stringify(featureCollection);
+      zip.file(fileName, geoJSONData);
+    });
+  
+    zip.generateAsync({type:"blob"})
+      .then(function(content) {
+        saveAs(content, "layers_WGS84.zip");
+      });
+  }
+  
+  getUniqueLayerNames(): string[] {
+    const layerNames = [];
+    this.resultSelect.forEach(group => {
+      if (layerNames.indexOf(group.layerView.layer.title) === -1) {
+        layerNames.push(group.layerView.layer.title);
+      }
+    });
+    return layerNames;
+  }
+  
+  collectSelectedFeaturesAsFeatureCollection(fileName: string, layerName: string) {
+    const selectedFeatures = [];
+    this.resultSelect.forEach(group => {
+      if (group.layerView.layer.title === layerName) {
+        group.features.forEach(feature => {
+          let coordinates = [];
+          const geometryType = feature.geometry.type.charAt(0).toUpperCase() + feature.geometry.type.slice(1); 
+  
+          if (geometryType === 'Point') {
+            coordinates = [feature.geometry.x, feature.geometry.y]; 
+          } else if (geometryType === 'Polygon') {
+            const rings = feature.geometry.rings.map(ring => {
+              ring.push(ring[0]);
+              return ring;
+            });
+            coordinates = rings;
+          } else if (geometryType === 'LineString') {
+            coordinates = [feature.geometry.paths.map(path => {
+              return path.map(point => [point[0], point[1]]);
+            })];
+          }
+  
+          const properties = feature.attributes; 
+  
+          const selectedFeature = {
+            type: 'Feature',
+            geometry: {
+              type: geometryType, 
+              coordinates: coordinates
+            },
+            properties: properties
+          };
+          selectedFeatures.push(selectedFeature);
+        });
+      }
+    });
+  
+    const featureCollection: CustomFeatureCollection = {
+      type: 'FeatureCollection',
+      features: selectedFeatures,
+      name: fileName 
+    };
+  
+    return featureCollection;
+  }
+  
 
   removeFeature(feature, group) {
     if (group.features.length === 1) {

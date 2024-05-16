@@ -26,6 +26,7 @@ export const environment = {
     print: true,
     dashboard: true,
     editor: false,
-    mapPot: false
+    mapPot: false,
+    allowdownload: true
   }
 };

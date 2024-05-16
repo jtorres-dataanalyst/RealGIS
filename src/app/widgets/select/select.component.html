@@ -38,7 +38,7 @@
     <mat-expansion-panel *ngFor="let group of resultSelect" [disabled]="clickButton" (click)="clickButton=false">
       <mat-expansion-panel-header>
         <mat-panel-title>
-          <mat-checkbox color="primary" [checked]="group.check" (click)="changeCheck(group)"></mat-checkbox>
+          <mat-checkbox color="primary" [checked]="group.check" (click)="$event.stopPropagation(); changeCheck(group)"></mat-checkbox>
           &nbsp;{{group.features[0].layer.title}}
         </mat-panel-title>
         <mat-panel-description>
@@ -82,5 +82,8 @@
       </mat-list>
     </mat-expansion-panel>
   </mat-accordion>
-
-</div>
+  <div class="contenedor" *ngIf="download">
+    <button mat-icon-button aria-label="Download selected element" matTooltip="Descargar"  (click)="downloadGeoJSON()" title="Descargar">
+      <mat-icon class="custom-icon">download</mat-icon>
+    </button>
+  </div>
