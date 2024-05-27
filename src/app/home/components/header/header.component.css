@@ -3,6 +3,13 @@
   margin-top: 8px;
 }
 
+.logoimg{
+  height: 40px;
+  width: 170px;
+  margin-top: 10px;
+  margin-left: 15px;
+}
+
 @media screen and (max-width: 991px) {
   .logo {
     height: 30px;
