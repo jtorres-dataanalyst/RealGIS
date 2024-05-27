@@ -1,6 +1,6 @@
 .styleBar {
     display: inline-grid;
-    background-color: #ffffff87;
+    background-color: #ffffff88;
     width: 35px;
     height: auto;
     border-radius: 15px;
@@ -13,7 +13,6 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    
 }
 
 .iconButton {
@@ -43,7 +42,7 @@ input[type="range"] {
 /******** Chrome, Safari, Opera and Edge Chromium styles ********/
 /* slider track */
 input[type="range"]::-webkit-slider-runnable-track {
-    background-color: #032040 ;
+    background-color: #032040a1 ;
     border-radius: 2rem;
     height: 0.5rem;
 }
@@ -55,7 +54,7 @@ input[type="range"]::-webkit-slider-thumb {
     appearance: none;
     /* Centers thumb on the track */
     margin-top: -6px;
-    background-color:#F5F5F5 ;
+    background-color:#032040 ;
     box-shadow: 0 0 4px 0 black;
     transition: background .3s ease-in-out;
     /* background-image: url("/assets/img/SVG/RealGISicon_scroll.svg"); */
@@ -66,7 +65,7 @@ input[type="range"]::-webkit-slider-thumb {
 /*********** Firefox styles ***********/
 /* slider track */
 input[type="range"]::-moz-range-track {
-    background-color: #032040 ;
+    background-color: #032040a1 ;
     border-radius: 2rem;
     height: 0.5rem;
 }
@@ -74,7 +73,7 @@ input[type="range"]::-moz-range-track {
 /* slider thumb */
 /* slider thumb */
 input[type="range"]::-moz-range-thumb {
-    background-color:#F5F5F5;
+    background-color:#032040;
     /* background-image: url("/assets/img/SVG/RealGISicon_scroll.svg"); */
     border: none;
     box-shadow: 0 0 4px 0 black;

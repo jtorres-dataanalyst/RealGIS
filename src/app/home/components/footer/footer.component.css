@@ -10,8 +10,23 @@
 .map-footer {
     display: flex;
     justify-content: space-between;
+    align-items: left;
 }
 
 .coordenadas {
     color: white;
+    align-items: left;
+    margin-top: 6px;
+}
+
+.scaleBar {
+    background: #ffff;
+    border-radius: 30px;
+    align-items: left;
+    margin-top: 6px;
+}
+
+.logoimg{
+    height: 20px;
+    width: 170px;
 }

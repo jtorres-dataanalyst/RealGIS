@@ -11,8 +11,8 @@ main {
 
 app-footer {
     display: flex;
-    background: #264b84 !important;
-    padding: 0.3em;
+    background: #00335C !important;
+    padding: 0.6em;
     justify-content: space-between;
 }
 

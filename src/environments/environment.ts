@@ -1,11 +1,11 @@
 export const environment = {
   production: true,
   apiUrl: "https://www.realidad5.com/realgisriohachamain/rest", // Riohacha prod: https://www.realidad5.com/realgisriohachamain/rest des: http://10.0.12.10:8080/REAL_GIS_DESJava/rest
-  project: "Riohacha",
-  login: true,
+  project: "Banistmo",
+  login: false,
   version: "3.3.1", //Migrated to angular v15
   portalUrl: "https://gisrealidad5.com/portal/",
-  mapId: "e63bf18a40c948dc8a49ab7cd6d4641e", //Riohacha des : 87272f6174924f84bfb3055f91edf353 prod: e63bf18a40c948dc8a49ab7cd6d4641e  
+  mapId: "1919eb9d42b449a393250522d92436e5", //Riohacha des : 87272f6174924f84bfb3055f91edf353 prod: e63bf18a40c948dc8a49ab7cd6d4641e  
   apiKeyArcGIS: null,
   formId: '5', //prod : '5', des: '41'
   residencialFormId: '3', //prod:3  des: 40
@@ -16,11 +16,11 @@ export const environment = {
   documentationUrl:"https://gisrealidad5.com/portal/sharing/rest/content/items/50e49ad2f1b148cb95ec708cf6495af7/data",
   resultsUrl : "https://gisrealidad5.com/portal/sharing/rest/content/items/682d5442a1e44ab8a7402ceb57d20827/data",
   modules: {
-    view360: true,
+    view360: false,
     baseMapGallery: true,
     layerList: true,
     search: true,
-    searchCatastral: false,
+    searchCatastral: true,
     select: true,
     measurement: true,
     tableAttribute: false,

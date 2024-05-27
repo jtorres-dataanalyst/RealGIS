@@ -10,13 +10,13 @@
     <mat-icon svgIcon="homeBar:home" class="iconButton"></mat-icon>
   </button>
   <button mat-icon-button class="buttonBar" (click)="zoomIn()">
-    <mat-icon svgIcon="homeBar:zoomin" class="iconButton" style="BACKGROUND-COLOR: WHITE;"></mat-icon>
+    <mat-icon svgIcon="homeBar:zoomin" class="iconButton"></mat-icon>
   </button>
    <div class="slidecontainer">
     <input type="range" min="0" max="23" [value]="mapService.getViewMap().zoom" class="rotated" #ref
       (input)="changeZoom(ref.value)">
   </div> 
   <button mat-icon-button class="buttonBar" (click)="zoomOut()">
-    <mat-icon svgIcon="homeBar:zoomout" class="iconButton" style="BACKGROUND-COLOR: WHITE;"></mat-icon>
+    <mat-icon svgIcon="homeBar:zoomout" class="iconButton"></mat-icon>
   </button>
 </div>
