@@ -4,7 +4,7 @@
   <div id="divSearch" class="search">
     <mat-tab-group [(selectedIndex)]="selectForm">
       <!--search NIC-->
-      <mat-tab label="Basica">
+      <mat-tab label="Basica" *ngIf="viewNic">
         <form class="formContainer" [formGroup]="nicForm">
           <mat-form-field>
             <mat-label>NIC</mat-label>

@@ -32,10 +32,11 @@ export class SearchComponent implements OnInit, OnDestroy {
     matricula: new FormControl('')
   });
 
+  viewNic= environment.modules.searchNic
   viewCatastral = environment.modules.searchCatastral;
   layers: any;
   layerControl = new FormControl('');
-  selectForm = 0;
+  selectForm = 1;
   progressBar = false;
   noResults = false;
   searchResults: any[] = [];
