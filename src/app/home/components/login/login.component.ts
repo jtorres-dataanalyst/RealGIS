@@ -1,5 +1,4 @@
 import { Component, OnInit } from "@angular/core";
-import { LoginService } from "../../services/login/login.service";
 import { MatDialogRef } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 
@@ -20,9 +19,38 @@ export class LoginComponent implements OnInit {
   rol: string;
   showProgressBar: boolean = false;
 
+  // Usuarios definidos en el código
+  private usuarios = [
+    {
+      usuario: "Realtix",
+      clave: "R34lt1x2024",
+      nombre: "Realtix",
+      apellido: "Realidad",
+      estado: "Activo",
+      rol: "Admin",
+      funciones: "Settings*Layers*Search*Create Active*Views*Zoom*Measure Line*Measure Polygon",
+    },
+    {
+      usuario: "Banistmo1",
+      clave: "Banistmo2024",
+      nombre: "User",
+      apellido: "Banistmo",
+      estado: "Activo",
+      rol: "Usuario",
+      funciones: "Search*Zoom*Measure Line",
+    },
+    {
+      usuario: "Banistmo2",
+      clave: "Banistmo2024",
+      nombre: "User",
+      apellido: "Banistmo2",
+      estado: "Activo",
+      rol: "Usuario",
+      funciones: "Search*Zoom*Measure Line",
+    },
+  ];
 
   constructor(
-    public loginservice: LoginService,
     private dialogRef: MatDialogRef<LoginComponent>,
     private _snackBar: MatSnackBar,
   ) { }
@@ -47,51 +75,33 @@ export class LoginComponent implements OnInit {
   async validacion(): Promise<void> {
     this.showProgressBar = true;
     const user = {
-      usuario_realgisUsuario: this.user,
-      usuario_realgisClave: this.pass,
+      usuario: this.user,
+      clave: this.pass,
     };
-    (await this.loginservice.login(user)).subscribe(async (data) => {
-      if (data["SDTUsuaroRolFuncion"].length > 0) {
-        this.status = data["SDTUsuaroRolFuncion"][0].Estado;
-        if (this.status == "Activo") {
-          this.name = data["SDTUsuaroRolFuncion"][0].usuario_realgisNombre1;
-          this.lastname = data["SDTUsuaroRolFuncion"][0].usuario_realgisApellido1;
-          this.usuarioId = data["SDTUsuaroRolFuncion"][0].usuario_realgisId;
-          this.loginservice.userId = this.usuarioId;
-          this.rol = data["SDTUsuaroRolFuncion"][0].Rol_Nombre;
-          var funciones = "";
-          funciones = data["SDTUsuaroRolFuncion"][0].Funciones;
-          this.functions = funciones.split("*");
-          this.loginservice.userName = this.name;
-          this.loginservice.userLastname = this.lastname;
-          this.loginservice.userRol = this.rol;
-          this.loginservice.settings = this.functions.includes("Settings");
-          this.loginservice.layers = this.functions.includes("Layers");
-          this.loginservice.search = this.functions.includes("Search");
-          this.loginservice.createActive = this.functions.includes("Create Active");
-          this.loginservice.views = this.functions.includes("Views");
-          this.loginservice.zoom = this.functions.includes("Zoom");
-          this.loginservice.mLine = this.functions.includes("Measure Line");
-          this.loginservice.mPol = this.functions.includes("Measure Polygon");
-          if ( this.rol === 'Reconocedor'){
-            const datos = await this.loginservice.queryNumberOfRejectedForms();
-            this.loginservice.setNumberOfRejectedForms(datos);
-          }
-          
-          this.openSnackBar(
-            "Ingreso Correcto: " + this.name + " " + this.lastname
-          );
-          this.dialogRef.close();
-        } else {
-          this.openSnackBar(
-            "Usuario " + this.status
-          );
-        }
+
+    const foundUser = this.usuarios.find(u => u.usuario === user.usuario && u.clave === user.clave);
+
+    if (foundUser) {
+      this.status = foundUser.estado;
+      if (this.status === "Activo") {
+        this.name = foundUser.nombre;
+        this.lastname = foundUser.apellido;
+        this.rol = foundUser.rol;
+        this.functions = foundUser.funciones.split("*");
+
+        this.openSnackBar(
+          "Ingreso Correcto: " + this.name + " " + this.lastname
+        );
+        this.dialogRef.close();
       } else {
-        this.showProgressBar = false;
-        this.openSnackBar("Datos de ingreso incorrectos");
-        this.limpiarLogin();
+        this.openSnackBar(
+          "Usuario " + this.status
+        );
       }
-    });
+    } else {
+      this.showProgressBar = false;
+      this.openSnackBar("Datos de ingreso incorrectos");
+      this.limpiarLogin();
+    }
   }
 }

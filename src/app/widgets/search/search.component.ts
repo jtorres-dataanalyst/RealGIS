@@ -15,41 +15,29 @@ export class SearchComponent implements OnInit, OnDestroy {
   modal: ComponentType<any> = ModalComponent;
   isMinimized: boolean = false;
 
-  sqlForm = new FormGroup({
-    capa: new FormControl('', Validators.required) as any,
-    atributo: new FormControl('', Validators.required) as any,
-    condicion: new FormControl('', Validators.required) as any,
-    valor: new FormControl('', Validators.required) as any,
+  // Actualización de los formularios
+  searchForm = new FormGroup({
+    idcredit: new FormControl(''),
+    acreditado: new FormControl(''),
+    cedula: new FormControl('')
   });
 
-  nicForm = new FormGroup({
-    nic: new FormControl('')
-  });
-
-  catastralForm = new FormGroup({
-    codigo_ant: new FormControl(''),
-    codigo: new FormControl(''),
-    matricula: new FormControl('')
-  });
-
-  viewNic= environment.modules.searchNic
-  viewCatastral = environment.modules.searchCatastral;
   layers: any;
-  layerControl = new FormControl('');
-  selectForm = 1;
   progressBar = false;
   noResults = false;
   searchResults: any[] = [];
-  searchResultsNic: any[] = [];
   highlightItem: any;
-  validCatastral = false;
   map = this.mapService.getMap();
 
   constructor(protected mapService: MapService, protected dialog: MatDialog) { }
 
   ngOnInit(): void {
     const allLayers = this.map.allLayers;
-    this.layers = this.filterLayers(allLayers['items'])
+    this.layers = this.filterLayers(allLayers['items']);
+    // Imprimir los nombres de las capas
+    this.layers.forEach(layer => {
+      console.log(`Capa: ${layer.title}`);
+    });
   }
 
   ngOnDestroy() {
@@ -59,6 +47,7 @@ export class SearchComponent implements OnInit, OnDestroy {
   onMinimize() {
     this.isMinimized = true;
   }
+
   onMaximize() {
     this.isMinimized = false;
   }
@@ -66,98 +55,60 @@ export class SearchComponent implements OnInit, OnDestroy {
   searchFeatures() {
     this.searchResults = [];
     this.progressBar = true;
-    let consulta = "";
 
-    switch (this.selectForm) {
-      case 0:
-        const layerCaptura = this.layers.find(function (layer) {
-          return layer.title.toLowerCase().includes('captura');
-        });
+    const { idcredit, acreditado, cedula } = this.searchForm.value;
+    const conditions = [];
 
-        consulta = `formulario_captura_scene = '${this.nicForm.value.nic}' AND formulario_id =${environment.formId}`
-        layerCaptura.sublayers.items[0].queryFeatures({
-          returnGeometry: true,
-          outFields: ["*"],
-          where: consulta,
-        }).then((response_nic) => {
-          this.progressBar = false;
-          if (response_nic.features.length != 0) {
-            this.searchResultsNic = response_nic.features;
-            this.noResults = this.searchResultsNic.length === 0;
-          } else {
-            this.noResults = true;
-          }
-        });
-        break
+    if (idcredit) {
+      conditions.push(`idcredit LIKE '%${idcredit}%'`);
+    }
+    if (acreditado) {
+      conditions.push(`acreditado = ${acreditado}`);
+    }
+    if (cedula) {
+      conditions.push(`cedula LIKE '%${cedula}%'`);
+    }
 
-      case 1:
-        const { atributo } = this.sqlForm.value;
-        const searchValue = this.sqlForm.value.valor.toLowerCase();
-        const fieldName = atributo.type === 'string'
-          ? `Lower(${atributo.name}) ${this.sqlForm.value.condicion}`
-          : `${atributo.name} ${this.sqlForm.value.condicion}`;
+    const consulta = conditions.length > 0 ? conditions.join(' AND ') : '1=1';
+    console.log(`Consulta: ${consulta}`);
 
-        consulta = searchValue && fieldName
-          ? `${fieldName} ${this.sqlForm.value.condicion == 'like' ? `'%${searchValue}%'` : `'${searchValue}'`}`
-          : '';
+    const prioritariosLayer = this.layers.find(layer => layer.title.toLowerCase().includes('puntos verificados pnm'));
+    console.log(`Prioritarios Layer: ${prioritariosLayer?.title}`);
 
-        this.sqlForm.value.capa.queryFeatures({
-          returnGeometry: true,
-          outFields: ["*"],
-          where: consulta || "1=1",
-          start: 0,
-          num: 1000
-        }).then((response) => {
-          this.progressBar = false;
-          if (response.features.length) {
-            this.searchResults = response.features;
-            this.noResults = false;
-          } else {
-            this.noResults = true;
-          }
-        });
-
-        break
-
-      case 2:
-        consulta = `${Object.keys(this.catastralForm.value)[0]} = '${Object.values(this.catastralForm.value)[0]}'`;
-
-        this.layers.forEach(layer => {
-          if (layer.title.includes("Terreno") || layer.title.includes("Predio")) {
-            layer.queryFeatures({
-              returnGeometry: true,
-              outFields: ["*"],
-              where: consulta,
-              start: 0,
-              num: 1000
-            }).then((response) => {
-              if (response.features.length != 0) {
-                this.searchResults = response.features;
-                this.noResults = false;
-              } else {
-                this.noResults = true;
-              }
-              this.progressBar = false;
-            })
-          }
-        });
-        break
+    if (prioritariosLayer) {
+      prioritariosLayer.queryFeatures({
+        returnGeometry: true,
+        outFields: ["*"],
+        where: consulta,
+        start: 0,
+        num: 1000
+      }).then((response) => {
+        this.progressBar = false;
+        if (response.features.length) {
+          this.searchResults = response.features;
+          this.noResults = false;
+        } else {
+          this.noResults = true;
+        }
+      }).catch((error) => {
+        console.error('Error en la consulta:', error);
+        this.progressBar = false;
+        this.noResults = true;
+      });
+    } else {
+      console.error('No se encontró la capa "Puntos Verificados Pnm"');
+      this.progressBar = false;
+      this.noResults = true;
     }
   }
 
-  inputForm(event) {
-    if (event.target.value != "") {
-      this.validCatastral = true;
-      Object.keys(this.catastralForm.controls).forEach(element => {
-        if (element != event.target.attributes[3].nodeValue) {
-          this.catastralForm.controls[element].disable();
-        }
-      });
-    } else {
-      this.validCatastral = false;
-      Object.keys(this.catastralForm.controls).forEach(element => {
-        this.catastralForm.controls[element].enable();
-      });
+  clear() {
+    this.searchResults = [];
+    this.progressBar = false;
+    this.noResults = false;
+    this.searchForm.reset();
+    if (this.highlightItem) {
+      this.highlightItem.remove();
     }
   }
 
@@ -185,46 +136,32 @@ export class SearchComponent implements OnInit, OnDestroy {
 
     viewMap.goTo(feature);
 
-    popup.visible ? popup.close() : null
+    popup.visible ? popup.close() : null;
     viewMap.whenLayerView(layer).then(layerView => {
-      this.highlightItem ? this.highlightItem.remove() : null
-      this.highlightItem = layerView.highlight(feature)
+      this.highlightItem ? this.highlightItem.remove() : null;
+      this.highlightItem = layerView.highlight(feature);
     });
   }
 
-  clear() {
-    this.searchResults = [];
-    this.searchResultsNic = [];
-    this.progressBar = false;
-    this.validCatastral = false;
-    this.noResults = false;
-    this.nicForm.setValue({ nic: "" });
-    this.sqlForm.setValue({ capa: "", atributo: "", condicion: "", valor: "" });
-    this.catastralForm.setValue({ codigo_ant: "", codigo: "", matricula: "" });
-    Object.keys(this.catastralForm.controls).forEach(element => {
-      this.catastralForm.controls[element].enable();
-    });
-    if (this.highlightItem) {
-      this.highlightItem.remove()
-    }
-
-  }
-
-  removeFeature(feature) {
-    this.searchResults = this.searchResults.filter(item => item !== feature)
-    this.searchResultsNic = this.searchResultsNic.filter(item => item !== feature)
-
-  }
-
-  // filtra la capa de HotSpot para que no salga en la busqueda
   filterLayers(layers) {
-    let filteredLayers = layers.filter(item => {
-      return !item.title.toLowerCase().includes("spot") && (item.type === 'feature' || item.type ==='map-image')
-    })
-    return filteredLayers
+    return layers.filter(item => {
+      return !item.title.toLowerCase().includes("spot") && (item.type === 'feature' || item.type === 'map-image');
+    });
   }
 
-  editForm(foundNic) {
-    this.dialog.open(this.modal, { autoFocus: false, hasBackdrop: false, data: foundNic.attributes })
+  editForm(foundFeature) {
+    this.dialog.open(this.modal, { autoFocus: false, hasBackdrop: false, data: foundFeature.attributes });
+  }
+
+  // Nueva función para remover una característica
+  removeFeature(feature) {
+    const index = this.searchResults.indexOf(feature);
+    if (index > -1) {
+      this.searchResults.splice(index, 1);
+    }
+    if (this.highlightItem) {
+      this.highlightItem.remove();
+      this.highlightItem = null;
+    }
   }
 }

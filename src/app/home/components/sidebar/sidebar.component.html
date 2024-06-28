@@ -9,7 +9,7 @@
       </button>
       <button mat-icon-button (click)="viewDashboard()" class="sideNav-button"
         matTooltip="Ver tablero de control" [matTooltipPosition]="'left'"
-        *ngIf="projectEnvironment.modules.dashboard && (loginService.getUserRol()=='Consulta' || loginService.getUserRol()=='Administrador')">
+        *ngIf="projectEnvironment.modules.dashboard ">
         <img class="icon" src="assets/img/SVG/dashboardIcon.svg" />
       </button>
       <button mat-icon-button (click)="viewResults()" class="sideNav-button"

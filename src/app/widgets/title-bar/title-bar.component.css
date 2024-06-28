@@ -1,9 +1,9 @@
 .bar {
-    color: white;
+    color: #00335C;
     font-size: medium;
     display: flex;
     height: 35px;
-    background-color: #264b84;
+    background-color: #ECECEC;
     align-items: center;
 }
 

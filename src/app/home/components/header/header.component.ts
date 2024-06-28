@@ -19,6 +19,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { AdmonViewComponent } from '../admon-view/admon-view.component';
 import { TableReportComponent } from '../table-report/table-report.component';
 import Legend from "@arcgis/core/widgets/Legend";
+import { DownloadBdComponent } from 'src/app/widgets/download-bd/download-bd.component';
+
 
 @Component({
   selector: 'app-header',
@@ -47,6 +49,7 @@ export class HeaderComponent {
   modal: ComponentType<any> = ModalComponent;
   tableReport: ComponentType<any> = TableReportComponent;
   admonView: ComponentType<any> = AdmonViewComponent;
+  downloadBd: ComponentType<any> = DownloadBdComponent;
   isDialogOpened: boolean = false;
   listeningClick: boolean = false;
   eventoClick:any
@@ -70,6 +73,11 @@ export class HeaderComponent {
   ) { }
   toggleSidenav() {
     this.sidenavOpen.emit();
+  }
+
+  descargarArchivo() {
+    const downloadComponent = new DownloadBdComponent();
+    downloadComponent.descargarArchivo();
   }
 
   getPrediosLayer() {

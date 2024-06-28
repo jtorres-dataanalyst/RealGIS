@@ -12,7 +12,7 @@
 }
 
 .buttonAction {
-  background-color: #264b84 ;
+  background-color: #00335C ;
   color: white;
   border: none;
   text-decoration: none;
@@ -22,16 +22,19 @@
 }
 
 .titleResult {
-  background-color:#264b84 ;
-  color: white;
-  text-align: center;
+  background-color:white ;
+  color: #00335C;
+  text-align: left;
   height: 35px;
   display: flex;
   flex-direction: column-reverse;
+  margin-left: 30px;
+  margin-top: 15px;
+  font-size: 20px;
 }
 
 .listResults {
-  text-align: center;
+  text-align: left;
   height: auto;
   background-color: white;
   overflow-y: auto;
