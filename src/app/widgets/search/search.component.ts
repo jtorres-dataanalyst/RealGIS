@@ -15,7 +15,6 @@ export class SearchComponent implements OnInit, OnDestroy {
   modal: ComponentType<any> = ModalComponent;
   isMinimized: boolean = false;
 
-  // Actualización de los formularios
   searchForm = new FormGroup({
     idcredit: new FormControl(''),
     acreditado: new FormControl(''),
@@ -34,10 +33,6 @@ export class SearchComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     const allLayers = this.map.allLayers;
     this.layers = this.filterLayers(allLayers['items']);
-    // Imprimir los nombres de las capas
-    this.layers.forEach(layer => {
-      console.log(`Capa: ${layer.title}`);
-    });
   }
 
   ngOnDestroy() {
@@ -70,10 +65,8 @@ export class SearchComponent implements OnInit, OnDestroy {
     }
 
     const consulta = conditions.length > 0 ? conditions.join(' AND ') : '1=1';
-    console.log(`Consulta: ${consulta}`);
 
-    const prioritariosLayer = this.layers.find(layer => layer.title.toLowerCase().includes('puntos verificados pnm'));
-    console.log(`Prioritarios Layer: ${prioritariosLayer?.title}`);
+    const prioritariosLayer = this.layers.find(layer => layer.title.toLowerCase().includes('verificados'));
 
     if (prioritariosLayer) {
       prioritariosLayer.queryFeatures({
@@ -96,7 +89,7 @@ export class SearchComponent implements OnInit, OnDestroy {
         this.noResults = true;
       });
     } else {
-      console.error('No se encontró la capa "Puntos Verificados Pnm"');
+      console.error('No se encontró la capa "Verificados"');
       this.progressBar = false;
       this.noResults = true;
     }
@@ -153,7 +146,6 @@ export class SearchComponent implements OnInit, OnDestroy {
     this.dialog.open(this.modal, { autoFocus: false, hasBackdrop: false, data: foundFeature.attributes });
   }
 
-  // Nueva función para remover una característica
   removeFeature(feature) {
     const index = this.searchResults.indexOf(feature);
     if (index > -1) {
