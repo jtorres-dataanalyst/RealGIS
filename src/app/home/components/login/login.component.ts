@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ViewEncapsulation } from "@angular/core";
 import { MatDialogRef } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 
@@ -6,11 +6,12 @@ import { MatSnackBar } from "@angular/material/snack-bar";
   selector: "app-login",
   templateUrl: "./login.component.html",
   styleUrls: ["./login.component.css"],
+  encapsulation: ViewEncapsulation.None
 })
 export class LoginComponent implements OnInit {
   hide = true;
-  user: string;
-  pass: string;
+  user: string = '';
+  pass: string = '';
   usuarioId: number;
   name: string;
   lastname: string;
@@ -19,7 +20,6 @@ export class LoginComponent implements OnInit {
   rol: string;
   showProgressBar: boolean = false;
 
-  // Usuarios definidos en el código
   private usuarios = [
     {
       usuario: "Realtix",
@@ -53,7 +53,7 @@ export class LoginComponent implements OnInit {
   constructor(
     private dialogRef: MatDialogRef<LoginComponent>,
     private _snackBar: MatSnackBar,
-  ) { }
+  ) {}
 
   ngOnInit() {
     this.dialogRef.addPanelClass("loginDialog");
@@ -64,7 +64,7 @@ export class LoginComponent implements OnInit {
     this.pass = "";
   }
 
-  openSnackBar(message) {
+  openSnackBar(message: string) {
     this._snackBar.open(message, "", {
       duration: 2000,
       horizontalPosition: "center",
@@ -73,13 +73,14 @@ export class LoginComponent implements OnInit {
   }
 
   async validacion(): Promise<void> {
-    this.showProgressBar = true;
-    const user = {
-      usuario: this.user,
-      clave: this.pass,
-    };
+    if (!this.user || !this.pass) {
+      this.openSnackBar("Por favor, ingrese usuario y contraseña");
+      return;
+    }
 
-    const foundUser = this.usuarios.find(u => u.usuario === user.usuario && u.clave === user.clave);
+    this.showProgressBar = true;
+
+    const foundUser = this.usuarios.find(u => u.usuario === this.user && u.clave === this.pass);
 
     if (foundUser) {
       this.status = foundUser.estado;
@@ -90,13 +91,14 @@ export class LoginComponent implements OnInit {
         this.functions = foundUser.funciones.split("*");
 
         this.openSnackBar(
-          "Ingreso Correcto: " + this.name + " " + this.lastname
+          `Bienvenido, ${this.name} ${this.lastname}`
         );
-        this.dialogRef.close();
+        setTimeout(() => {
+          this.dialogRef.close({success: true, user: foundUser});
+        }, 1000);
       } else {
-        this.openSnackBar(
-          "Usuario " + this.status
-        );
+        this.showProgressBar = false;
+        this.openSnackBar(`Usuario ${this.status}`);
       }
     } else {
       this.showProgressBar = false;
