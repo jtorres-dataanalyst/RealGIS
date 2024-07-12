@@ -55,13 +55,13 @@ export class SearchComponent implements OnInit, OnDestroy {
     const conditions = [];
 
     if (idcredit) {
-      conditions.push(`idcredit LIKE '%${idcredit}%'`);
+      conditions.push(`id_credit = '${idcredit}'`);
     }
     if (acreditado) {
-      conditions.push(`acreditado = ${acreditado}`);
+      conditions.push(`acreditado = '${acreditado}'`);
     }
     if (cedula) {
-      conditions.push(`cedula LIKE '%${cedula}%'`);
+      conditions.push(`cedula = '${cedula}'`);
     }
 
     const consulta = conditions.length > 0 ? conditions.join(' AND ') : '1=1';
@@ -89,7 +89,7 @@ export class SearchComponent implements OnInit, OnDestroy {
         this.noResults = true;
       });
     } else {
-      console.error('No se encontró la capa "Verificados"');
+      console.error('No se encontró la capa "verificados"');
       this.progressBar = false;
       this.noResults = true;
     }
