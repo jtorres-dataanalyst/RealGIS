@@ -84,12 +84,10 @@ export class SearchComponent implements OnInit, OnDestroy {
           this.noResults = true;
         }
       }).catch((error) => {
-        console.error('Error en la consulta:', error);
         this.progressBar = false;
         this.noResults = true;
       });
     } else {
-      console.error('No se encontró la capa "verificados"');
       this.progressBar = false;
       this.noResults = true;
     }
