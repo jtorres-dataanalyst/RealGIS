@@ -75,9 +75,9 @@ export class HeaderComponent {
     this.sidenavOpen.emit();
   }
 
-  descargarArchivo() {
-    const downloadComponent = new DownloadBdComponent();
-    downloadComponent.descargarArchivo();
+  descargarArchivo(tipo: string) {
+    const downloadComponent = new DownloadBdComponent(this.mapService);
+    downloadComponent.descargarArchivo(tipo);
   }
 
   getPrediosLayer() {
