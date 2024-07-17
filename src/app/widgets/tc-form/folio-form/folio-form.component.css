@@ -1,0 +1,20 @@
+.titleFolio {
+    background-color: #ececec;
+    font-size: small;
+    color: #00335C;
+    padding: 10px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.contentFolio {
+    background-color: white;
+    font-size: small;
+    color: #00335C;
+    padding: 10px;
+    text-align: center;
+}
+
+.formFolio {
+    width: 200px;
+  }

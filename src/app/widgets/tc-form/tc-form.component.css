@@ -1,0 +1,111 @@
+.search {
+    width: auto;
+    overflow-y: hidden;
+    height: auto;
+  }
+  
+  .actionsButtons {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 0px 0px 0px 0px;
+  }
+  
+  .infAddBtn {
+    background-color: white ;
+    color: #00335C;
+    font-size: 12px;
+    text-align: center;
+    border-radius: 100px;
+    font-weight: bold;
+    border-color: #00335C;
+  }
+  
+  .titleResult {
+    background-color:white ;
+    color: #00335C;
+    text-align: left;
+    height: 35px;
+    display: flex;
+    flex-direction: column-reverse;
+    margin-left: 30px;
+    margin-top: 15px;
+    font-size: 20px;
+  }
+  
+  .listResults {
+    text-align: left;
+    height: auto;
+    background-color: white;
+    overflow-y: auto;
+  }
+  
+  .formContainer {
+    text-align: left;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .itemResult {
+    display: flex;
+    justify-content: space-evenly;
+  }
+
+  .formCard {
+    width: 500px;
+    margin-bottom: 8px;
+    color: #00335C;
+  }
+
+  .titleCard {
+    font-size: medium;
+    font-weight: bold;
+  }
+
+  .subtitleCard {
+    color: #00335C;
+    font-size: small;
+    line-height: 18px;
+  }
+
+  .contentCard {
+    font-size: small;
+    line-height: normal;
+    margin-top: 10px;
+  }
+
+  .text-inside-grid {
+    position: absolute;
+    left: 1px;
+  }
+
+  .icon-inside-grid {
+    margin-top: 6px;
+  }  
+  
+  .titleInfAdd {
+    background-color: #ececec;
+    font-size: medium;
+    color: #00335C;
+    padding: 10px;
+  }
+
+  .contentInfAdd{
+    color: #00335C;
+    font-size:small;
+    margin-left: 16px;
+  }
+
+  .iconProduct{
+    font-size: medium;
+    display: contents;
+  }
+
+  .iconVerify{
+    width: 25px;
+    position: absolute;
+    right: 95px;
+    top: 30px;
+    z-index: 1;
+  }

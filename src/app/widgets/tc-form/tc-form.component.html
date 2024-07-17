@@ -1,0 +1,254 @@
+<app-title-bar [title]='"Tarjeta de Contacto"' [logo]="'assets/img/SVG/logo_banistmoazul.svg'" [isDownload]='true' (downloadDialog)="onDownload()" (minimizeDialog)="onMinimize()"
+  (maximizeDialog)="onMaximize()" (closeDialog_)="onClose()"></app-title-bar>
+<div id="formTC" [hidden]="isMinimized">
+  <!-- <div id="DialogTC"> -->
+   
+  <mat-card class="formCard" appearance="outlined">
+    <mat-card-header>
+      <mat-card-title-group>
+        <mat-card-title class="titleCard">ID DE CRÉDITO: {{data.idcredit}}</mat-card-title>
+        <mat-card-subtitle class="subtitleCard">
+          <b>No. Acreditado: {{data.acreditado}}</b><br>
+          {{data.nombre}}<br>
+          Cédula de Ciudadanía: {{data.cedula}}<br>
+        </mat-card-subtitle>
+        <img mat-card-md-image class="iconVerify" src="assets/img/SVG/verificacion_completa.svg">
+        <img mat-card-md-image src="assets/img/SVG/usuario_icono.svg">
+      </mat-card-title-group>
+    </mat-card-header>
+    <mat-card-content class="contentCard">
+      <mat-grid-list cols="3" rowHeight="fit" style="height: 30px;">
+        <mat-grid-tile>
+          <div class="text-inside-grid"><b>Teléfono Móvil</b></div>
+        </mat-grid-tile>
+        <mat-grid-tile>
+          <div class="text-inside-grid"><b>Teléfono Vivienda</b></div>
+        </mat-grid-tile>
+        <mat-grid-tile>
+          <div class="text-inside-grid"><b>Teléfono Laboral</b></div>
+        </mat-grid-tile>        
+        <mat-grid-tile>
+          <div class="text-inside-grid">{{data.celular}}</div>
+        </mat-grid-tile>
+        <mat-grid-tile>
+          <div class="text-inside-grid">{{data.telefono_v}}</div>
+        </mat-grid-tile>
+        <mat-grid-tile>
+          <div class="text-inside-grid">{{data.telefono_o}}</div>
+        </mat-grid-tile>                
+      </mat-grid-list>
+      <mat-grid-list cols="2" rowHeight="fit" style="height: 20px; margin-top: 10px;">
+        <mat-grid-tile>
+          <div class="text-inside-grid"><b>Dirección de Residencia</b></div>
+        </mat-grid-tile>
+        <mat-grid-tile>
+          <div class="text-inside-grid"><b>Dirección Laboral</b></div>
+        </mat-grid-tile>
+      </mat-grid-list>      
+      <mat-grid-list cols="2" rowHeight="fit" style="height: 30px;">
+        <mat-grid-tile>
+          <div class="text-inside-grid">{{data.direccion}}</div>
+        </mat-grid-tile>
+        <mat-grid-tile>
+          <div class="text-inside-grid">{{data.dirlaboral}}</div>
+        </mat-grid-tile>
+      </mat-grid-list>            
+
+      <mat-grid-list cols="1" rowHeight="fit" style="height: 20px; margin-top: 10px;">
+        <mat-grid-tile>
+          <div class="text-inside-grid"><b>Correo Electrónico</b></div>
+        </mat-grid-tile>
+      </mat-grid-list>      
+      <mat-grid-list cols="1" rowHeight="fit" style="height: 15px;">
+        <mat-grid-tile>
+          <div class="text-inside-grid">{{data.correo}}</div>
+        </mat-grid-tile>
+      </mat-grid-list>   
+      <div style="text-align: right;">
+        <button mat-raised-button id="viewInfBtn" class="infAddBtn" (click)="viewInfAdd()" type="submit">Información Adicional</button>          
+      </div>
+    </mat-card-content>
+  </mat-card>
+  <div id="infAdd" [hidden]="!isInfAddView">
+    <div class="titleInfAdd">
+      <mat-label>Información Adicional</mat-label>
+    </div>
+    <div class="contentInfAdd">
+      <mat-grid-list cols="1" rowHeight="fit" style="height: 20px; margin-top: 10px;">
+        <mat-grid-tile>
+          <div class="text-inside-grid"><b>Producto</b></div>
+        </mat-grid-tile>
+      </mat-grid-list>            
+      <mat-grid-list cols="4" rowHeight="fit" style="height: 20px; font-size: x-small;">
+        <mat-grid-tile> 
+          <div class="icon-inside-grid">
+            <mat-icon *ngIf="data.producto === 'Prestamo Hipotecario'" class="iconProduct">check_circle</mat-icon>
+            <mat-icon *ngIf="data.producto != 'Prestamo Hipotecario'" class="iconProduct">check_circle_outline</mat-icon>
+          </div>
+          <div>
+            Prestamo Hipotecario
+          </div>          
+        </mat-grid-tile>
+        <mat-grid-tile>
+          <div class="icon-inside-grid">
+            <mat-icon *ngIf="data.producto === 'Tarjeta de Credito'" class="iconProduct">check_circle</mat-icon>
+            <mat-icon *ngIf="data.producto != 'Tarjeta de Credito'" class="iconProduct">check_circle_outline</mat-icon>
+          </div>
+          <div>
+            Tarjeta de Crédito
+          </div>          
+        </mat-grid-tile>
+        <mat-grid-tile>
+          <div class="icon-inside-grid">
+            <mat-icon *ngIf="data.producto === 'Prestamo Personal'" class="iconProduct">check_circle</mat-icon>
+            <mat-icon *ngIf="data.producto != 'Prestamo Personal'" class="iconProduct">check_circle_outline</mat-icon>
+          </div>
+          <div>
+            Prestamo Personal
+          </div>          
+        </mat-grid-tile>
+        <mat-grid-tile>
+          <div class="icon-inside-grid">
+            <mat-icon *ngIf="data.producto === 'FINANCOMER'" class="iconProduct">check_circle</mat-icon>
+            <mat-icon *ngIf="data.producto != 'FINANCOMER'" class="iconProduct">check_circle_outline</mat-icon>
+          </div>
+          <div>
+            FINANCOMER
+          </div>          
+        </mat-grid-tile>                  
+      </mat-grid-list>
+      
+      <mat-grid-list cols="3" rowHeight="fit" style="height: 50px; margin-top: 10px;">
+        <mat-grid-tile>
+          <div class="text-inside-grid">
+            <mat-card>
+              <mat-card-content style="background-color: #0e335c; color: white; padding-bottom: 5px; padding-top: 5px; border-radius: 100px;"><b>Saldo: {{data.saldo}}</b></mat-card-content>
+            </mat-card>  
+          </div>
+        </mat-grid-tile>        
+      </mat-grid-list>            
+
+      <mat-grid-list cols="1" rowHeight="fit" style="height: 30px; margin-top: 10px;">
+        <mat-grid-tile>
+          <div class="text-inside-grid"><b>Dirección Hipoteca</b></div>
+        </mat-grid-tile>
+      </mat-grid-list>            
+      <mat-grid-list cols="2" rowHeight="fit" style="height: 30px;">
+        <mat-grid-tile> 
+          <div class="text-inside-grid">
+            <b>Provincia:</b>
+          </div>
+        </mat-grid-tile>
+        <mat-grid-tile>
+          <div class="text-inside-grid">
+            <b>Distrito:</b>
+          </div>
+        </mat-grid-tile>      
+        <mat-grid-tile> 
+          <div class="text-inside-grid">
+            {{data.lmpr_nomb}}
+          </div>
+        </mat-grid-tile>
+        <mat-grid-tile>
+          <div class="text-inside-grid">
+            {{data.lmdi_nomb}}
+          </div>
+        </mat-grid-tile>
+      </mat-grid-list>      
+      <mat-grid-list cols="2" rowHeight="fit" style="height: 30px; margin-top: 5px;">
+        <mat-grid-tile>
+          <div class="text-inside-grid">
+            <b>Corregimiento:</b>
+          </div>
+        </mat-grid-tile>
+        <mat-grid-tile>
+          <div class="text-inside-grid">
+            <b>Dirección:</b>
+          </div>
+        </mat-grid-tile>        
+        <mat-grid-tile>
+          <div class="text-inside-grid">
+            {{data.corregimiento}}
+          </div>
+        </mat-grid-tile>
+        <mat-grid-tile>
+          <div class="text-inside-grid">
+            {{data.dir_hipotecta}}
+          </div>
+        </mat-grid-tile>                          
+      </mat-grid-list>      
+
+
+      <mat-grid-list cols="1" rowHeight="fit" style="height: 30px; margin-top: 10px;">
+        <mat-grid-tile>
+          <div class="text-inside-grid"><b>Otros Télefonos</b></div>
+        </mat-grid-tile>
+      </mat-grid-list>            
+      <mat-grid-list cols="3" rowHeight="fit" style="height: 35px;">
+        <mat-grid-tile> 
+          <div class="text-inside-grid">
+            <b>Télefono 1:</b>
+          </div>
+        </mat-grid-tile>
+        <mat-grid-tile>
+          <div class="text-inside-grid">
+            <b>Télefono 2:</b>
+          </div>
+        </mat-grid-tile>
+        <mat-grid-tile>
+          <div class="text-inside-grid">
+            <b>Télefono 3:</b>
+          </div>
+        </mat-grid-tile>
+        <mat-grid-tile> 
+          <div class="text-inside-grid">
+            {{data.telefono_1}}
+          </div>
+        </mat-grid-tile>
+        <mat-grid-tile>
+          <div class="text-inside-grid">
+            {{data.telefono_2}}
+          </div>
+        </mat-grid-tile>
+        <mat-grid-tile>
+          <div class="text-inside-grid">
+            {{data.telefono_a}}
+          </div>
+        </mat-grid-tile>
+      </mat-grid-list>    
+    
+      <form [formGroup]="selectFolio">
+        <mat-form-field style="margin-top: 10px;">
+          <mat-label>Otras Fincas</mat-label>
+          <mat-select (selectionChange)="selectFolioChange($event.value)" formControlName="selectFolio">
+            <mat-option>--</mat-option>
+            <mat-option *ngFor="let folio of data.folios" [value]="folio.id">{{folio.nombre}}: {{folio.numero}}</mat-option>
+          </mat-select>
+        </mat-form-field>      
+      </form>
+      
+    </div>
+  </div>
+    <!-- <mat-label>{{data.idcredit}}</mat-label> -->
+
+
+    <!-- <form class="formContainer" [formGroup]="TCForm">
+      <mat-form-field>
+        <mat-label>ID DE CRÉDITO:</mat-label> -->
+        <!-- <input matInput placeholder="Ej. 12345" formControlName="idcredit">
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>No. de Acreditado</mat-label>
+        <input matInput placeholder="Ej. 12345" formControlName="acreditado">
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Identificación (Cédula)</mat-label>
+        <input matInput placeholder="Ej. 123-456-789" formControlName="cedula">
+      </mat-form-field> -->
+    <!-- </form> -->
+    <!-- <div class="actionsButtons">
+      <button mat-raised-button class="buttonAction" (click)="searchFeatures()" type="submit">Buscar</button>
+      <button mat-raised-button class="buttonAction" (click)="clear()">Limpiar</button>
+    </div> -->
+  <!-- </div> -->
+</div>

@@ -19,6 +19,14 @@
     margin-right: 5px;
     margin-left: 5px;
 }
+
+.widget-logo{
+    height: 15px;
+    margin-right: 5px;
+    margin-left: 5px;
+    margin-top: 5px;
+}
+
 /* bigger icon exceeds mat-icon container */
 .icon { 
     height: 24px;

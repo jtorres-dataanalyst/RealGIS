@@ -28,6 +28,10 @@ import { AddLayerComponent } from './add-layer/add-layer.component';
 import { OverviewMapComponent } from './overview-map/overview-map.component';
 import { PrintComponent } from './print/print.component';
 import { DownloadBdComponent } from './download-bd/download-bd.component';
+import { TcFormComponent } from './tc-form/tc-form.component';
+import { MatCardModule } from '@angular/material/card';
+import { MatGridListModule } from '@angular/material/grid-list';
+import { FolioFormComponent } from './tc-form/folio-form/folio-form.component';
 
 @NgModule({
   declarations: [
@@ -43,6 +47,8 @@ import { DownloadBdComponent } from './download-bd/download-bd.component';
     OverviewMapComponent,
     PrintComponent,
     DownloadBdComponent,
+    TcFormComponent,
+    FolioFormComponent,
   ],
   imports: [
     CommonModule,
@@ -61,7 +67,9 @@ import { DownloadBdComponent } from './download-bd/download-bd.component';
     MatCheckboxModule,
     MatListModule,
     MatMenuModule,
-    MatExpansionModule
+    MatExpansionModule,
+    MatCardModule,
+    MatGridListModule
   ],
   exports: [
     HomeBarComponent,
