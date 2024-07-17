@@ -9,11 +9,11 @@
   <span class="first_spacer"></span>
 
   <div class="widgetsButtons">
-    <button mat-icon-button matTooltip="Descargar BD" class="widgetButton" (click)="descargarArchivo()">
+    <button mat-icon-button matTooltip="Descargar BD" (click)="openDialog('DialogDownloadBd', downloadBd, position['middleLeft'])" class="widgetButton"> 
       <img class="icon" src="assets/img/SVG/downloadBD.svg" />
     </button>
     <button mat-icon-button matTooltip="Galeria de Mapas Base"
-      (click)="openDialog('DialogBasemapGallery',baseMapGallery)" class="widgetButton"
+      (click)="openDialog('DialogBasemapGallery', baseMapGallery)" class="widgetButton"
       *ngIf="projectEnvironment.modules.baseMapGallery && !homeComponent.activatedViewDashboard">
       <img class="icon" src="assets/img/SVG/basemapIcon.svg" />
     </button>

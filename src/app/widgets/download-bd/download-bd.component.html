@@ -1,1 +1,6 @@
-<button mat-raised-button color="primary" (click)="descargarArchivo()">Descargar Archivo</button>
+<app-title-bar [title]='"Descargar BD"' [icon]="'assets/img/SVG/downloadBD.svg'" (minimizeDialog)="onMinimize()"
+(maximizeDialog)="onMaximize()"></app-title-bar>
+<div [hidden]="isMinimized" class="download-modal-content">
+  <button mat-button class="download-button" (click)="descargarArchivo('csv')">Descargar CSV</button>
+  <button mat-button class="download-button" (click)="descargarArchivo('xlsx')">Descargar Excel</button>
+</div>
