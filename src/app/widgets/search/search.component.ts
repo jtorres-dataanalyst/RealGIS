@@ -64,7 +64,7 @@ export class SearchComponent implements OnInit, OnDestroy, AfterViewInit {
     const conditions = [];
 
     if (idcredit) {
-      conditions.push(`id_credit = '${idcredit}'`);
+      conditions.push(`idcredit = '${idcredit}'`);
     }
     if (acreditado) {
       conditions.push(`acreditado = '${acreditado}'`);
