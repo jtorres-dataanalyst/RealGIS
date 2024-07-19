@@ -1,4 +1,4 @@
-<app-title-bar [title]='"Tarjeta de Contacto"' [logo]="'assets/img/SVG/logo_banistmoazul.svg'" [isDownload]='true' (downloadDialog)="onDownload()" (minimizeDialog)="onMinimize()"
+<app-title-bar style="font-weight: bold;" [title]='"Tarjeta de Contacto"' [logo]="'assets/img/SVG/logo_banistmoazul.svg'" [isDownload]='true' (downloadDialog)="onDownload()" (minimizeDialog)="onMinimize()"
   (maximizeDialog)="onMaximize()" (closeDialog_)="onClose()"></app-title-bar>
 <div id="formTC" [hidden]="isMinimized">   
   <mat-card class="formCard" appearance="outlined">
@@ -73,7 +73,7 @@
   </mat-card>
   <div id="infAdd" [hidden]="!isInfAddView">
     <div class="titleInfAdd">
-      <mat-label>Información Adicional</mat-label>
+      <mat-label><b>Información Adicional</b></mat-label>
     </div>
     <div class="contentInfAdd">
       <mat-grid-list cols="1" rowHeight="fit" style="height: 20px; margin-top: 10px;">

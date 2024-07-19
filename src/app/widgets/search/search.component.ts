@@ -103,9 +103,9 @@ export class SearchComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   clear() {
-    if (document.getElementById("DialogTC")) {
-      this.dialog.getDialogById("DialogTC").close();
-    }    
+    // if (document.getElementById("DialogTC")) {
+    //   this.dialog.getDialogById("DialogTC").close();
+    // }    
     this.searchResults = [];
     this.progressBar = false;
     this.noResults = false;

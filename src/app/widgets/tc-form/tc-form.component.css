@@ -53,9 +53,10 @@
   }
 
   .formCard {
-    width: 500px;
+    width: 600px;
     margin-bottom: 8px;
     color: #00335C;
+    /* font-family: CenturyGothic; */
   }
 
   .titleCard {
