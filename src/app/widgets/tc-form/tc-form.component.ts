@@ -19,6 +19,7 @@ export class TcFormComponent implements OnInit, OnDestroy {
   selectFolio: FormGroup;
 
   layers: any;
+  //verify: any;
   highlightItem: any;
   map = this.mapService.getMap();
 
@@ -40,6 +41,8 @@ export class TcFormComponent implements OnInit, OnDestroy {
 		});
     const allLayers = this.map.allLayers;
     this.layers = this.filterLayers(allLayers['items']);
+    //this.verify = this.verifyData(this.data);
+    //console.log(this.verify);
   }
 
   ngOnDestroy() {
@@ -56,12 +59,12 @@ export class TcFormComponent implements OnInit, OnDestroy {
 
   onDownload() {
     let dataForm: any = document.getElementById('formTC');
-    html2canvas(dataForm, {useCORS: true}).then((canvas) => {
-      let fileWidth = 208;
+    html2canvas(dataForm, {useCORS: true, scale: 2, allowTaint: true}).then((canvas) => {
+      let fileWidth = 120;
       let fileHeight = (canvas.height * fileWidth) / canvas.width;
 
       const FILEURI = canvas.toDataURL('image/png');
-      let PDF = new jsPDF('p', 'mm', 'a4');
+      let PDF = new jsPDF('p', 'mm', [fileWidth, fileHeight]);
       let position = 0;
       PDF.addImage(FILEURI, 'PNG', 0, position, fileWidth, fileHeight);
       PDF.save('Tarjeta_Contacto.pdf');
@@ -130,6 +133,21 @@ export class TcFormComponent implements OnInit, OnDestroy {
     this.dialog.open(component, { id: id, autoFocus: false, hasBackdrop: false, position: position, data: data }).afterClosed().subscribe(() => {
       //console.log('Form folio is open')
     });
-  }   
+  } 
   
+  // verifyData(features) {  
+  //   let verify = 0;
+  //   if (features.verificado || features.verificado === 'SI') {
+  //     verify = verify + 1;
+  //   }
+
+  //   if (features.verifica_1 || features.verificado === 'SI') {
+  //     verify = verify + 1;
+  //   }
+
+  //   if (features.verifica_2 || features.verificado === 'SI') {
+  //     verify = verify + 1;
+  //   }
+  //   return verify;
+  // }
 }

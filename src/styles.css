@@ -100,3 +100,7 @@ body {
 .mat-step-header .mat-step-icon-selected, .mat-step-header .mat-step-icon-state-done, .mat-step-header .mat-step-icon-state-edit{
   background-color: #00335C !important;
 }
+
+.mat-grid-tile .mat-grid-tile-content {
+  align-items: flex-start;
+}

@@ -54,6 +54,9 @@ export class SearchComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   searchFeatures() {
+    if (document.getElementById("DialogTC")) {
+      this.dialog.getDialogById("DialogTC").close();
+    }    
     this.searchResults = [];
     this.progressBar = true;
 
@@ -100,6 +103,9 @@ export class SearchComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   clear() {
+    if (document.getElementById("DialogTC")) {
+      this.dialog.getDialogById("DialogTC").close();
+    }    
     this.searchResults = [];
     this.progressBar = false;
     this.noResults = false;
@@ -162,14 +168,7 @@ export class SearchComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   viewTCForm(feature){
-    // viewTCForm(){
-    var resultItems = [];
-    var featureAttributes = feature.attributes;
-    console.log(featureAttributes);
-    for (var attr in featureAttributes) {
-      resultItems.push("<b>" + attr + ":</b>  " + featureAttributes[attr] + "<br>");
-    }
-  
+    const featureAttributes = feature.attributes;
     const viewMap = this.mapService.getViewMap();
     const popup = viewMap.popup;
 
@@ -181,54 +180,83 @@ export class SearchComponent implements OnInit, OnDestroy, AfterViewInit {
       this.highlightItem = layerView.highlight(feature);
     });
     
+    //const nombreCompleto = featureAttributes.prim_nom + " " + featureAttributes.seg_nom + " " + featureAttributes.prim_apel + " " + featureAttributes.seg_apel;
+    const arrayFolios = this.getArrayFolios(featureAttributes);
+    //const arrayDireccion = this.getArrayDireccion(featureAttributes.dir_geo);
 
     const arrayData = {
-      idcredit: '12345678',
-      acreditado: 'BCD123456789',
-      nombre: 'Cesar David Revelo Apraez',
-      cedula: '1.085.270.555',
-      celular: '3005030081',
-      telefono_v: '+57 3005030081',
-      telefono_o: '+57 3005030081',
-      direccion: 'Calle 9 # 40-04 Ed Atures Apto 606, Mariluz 3',
-      dirlaboral: 'Calle 9 # 40-04 Ed Atures Apto 606, Mariluz 3',
-      correo: 'ing.revelo@gmail.com',   
-      producto: 'Prestamo Hipotecario',
-      saldo: '200.000,85',
-      lmpr_nomb: 'Panamá',
-      lmdi_nomb: 'Arraijan, Veracruz (08005)',
-      corregimiento: 'Panamá Pacifico Woodlands',
-      dir_hipotecta: 'Casa 170',
-      telefono_1: '2298550',
-      telefono_2: '2298550',
-      telefono_a: '2298550',
-      folios: [
-        {
-          id: 1,
-          nombre: 'Folio 1',
-          numero: '12345',
-          ubicacion: '8001',
-          direccion: 'CRA 5A E # 16-29 BARRIO lORENZO, MUNICIPIO DE PASTO, DEPARTAMENTO DE NARIÑO - COLOMBIA', 
-        },
-        {
-          id: 2,
-          nombre: 'Folio 2',
-          numero: '67891',
-          ubicacion: '8002',
-          direccion: 'CRA 5A E # 16-29 BARRIO lORENZO, MUNICIPIO DE PASTO, DEPARTAMENTO DE NARIÑO - COLOMBIA', 
-        },
-        {
-          id: 3,
-          nombre: 'Folio 3',
-          numero: '34567',
-          ubicacion: '8003',
-          direccion: 'CRA 5A E # 16-29 BARRIO lORENZO, MUNICIPIO DE PASTO, DEPARTAMENTO DE NARIÑO - COLOMBIA', 
-        },
-      ]      
+      idcredit: featureAttributes.idcredit,
+      acreditado: featureAttributes.acreditado,
+      nombre: featureAttributes.nombre,
+      cedula: featureAttributes.cedula,
+      celular: featureAttributes.celular,
+      telefono_v: featureAttributes.tel_viv,
+      telefono_o: featureAttributes.tel_ofic,
+      direccion: featureAttributes.dir_resid,
+      dirlaboral: featureAttributes.dir_labor,
+      correo: featureAttributes.email,   
+      producto: featureAttributes.tip_produc.toUpperCase(),
+      saldo: featureAttributes.saldo,
+      //lmpr_nomb: arrayDireccion.provincia,
+      //lmdi_nomb: arrayDireccion.distrito,
+      //corregimiento: arrayDireccion.corregimiento,
+      dir_hipotecta: featureAttributes.dir_geo,
+      telefono_1: featureAttributes.tel_aux1,
+      telefono_2: featureAttributes.tel_aux2,
+      telefono_a: featureAttributes.tel_aux3,
+      folios: arrayFolios,
     };
 
-    this.openDialog('DialogTC', this.tcForm, { top: '200px', left: '150px' }, arrayData)
+    // const arrayData = {
+    //   idcredit: '12345678',
+    //   acreditado: 'BCD123456789',
+    //   nombre: 'Cesar David Revelo Apraez',
+    //   cedula: '1.085.270.555',
+    //   celular: '3005030081',
+    //   telefono_v: '+57 3005030081',
+    //   telefono_o: '+57 3005030081',
+    //   direccion: 'Calle 9 # 40-04 Ed Atures Apto 606, Mariluz 3',
+    //   dirlaboral: 'Calle 9 # 40-04 Ed Atures Apto 606, Mariluz 3',
+    //   correo: 'ing.revelo@gmail.com',   
+    //   producto: 'PRESTAMO HIPOTECARIO',
+    //   saldo: '200.000,85',
+    //   lmpr_nomb: 'Panamá',
+    //   lmdi_nomb: 'Arraijan, Veracruz (08005)',
+    //   corregimiento: 'Panamá Pacifico Woodlands',
+    //   dir_hipotecta: 'Casa 170',
+    //   telefono_1: '2298550',
+    //   telefono_2: '2298550',
+    //   telefono_a: '2298550',
+    //   verificado: 'NO',
+    //   verifica_1: 'NO',
+    //   verifica_2: 'NO',
+    //   folios: 
+    //   [
+    //     {
+    //       id: 1,
+    //       nombre: 'Folio 1',
+    //       numero: '12345',
+    //       ubicacion: '8001',
+    //       direccion: 'CRA 5A E # 16-29 BARRIO lORENZO, MUNICIPIO DE PASTO, DEPARTAMENTO DE NARIÑO - COLOMBIA', 
+    //     },
+    //     {
+    //       id: 2,
+    //       nombre: 'Folio 2',
+    //       numero: '67891',
+    //       ubicacion: '8002',
+    //       direccion: 'CRA 5A E # 16-29 BARRIO lORENZO, MUNICIPIO DE PASTO, DEPARTAMENTO DE NARIÑO - COLOMBIA', 
+    //     },
+    //     {
+    //       id: 3,
+    //       nombre: 'Folio 3',
+    //       numero: '34567',
+    //       ubicacion: '8003',
+    //       direccion: 'CRA 5A E # 16-29 BARRIO lORENZO, MUNICIPIO DE PASTO, DEPARTAMENTO DE NARIÑO - COLOMBIA', 
+    //     },
+    //   ]      
+    // };    
 
+    this.openDialog('DialogTC', this.tcForm, { top: '200px', left: '150px' }, arrayData)
   }
 
   openDialog(id: string, component: ComponentType<unknown>, position?: {}, data?, afterClosed?) {    
@@ -242,5 +270,57 @@ export class SearchComponent implements OnInit, OnDestroy, AfterViewInit {
       //console.log('Form is open')
     });
   } 
+
+  getArrayFolios(features?: {}) {  
+    var arrayFolios = [];
+    const varNames = [
+      {numero: 'folio_r1', ubicacion: 'ubi1', direccion: 'direccion1'},
+      {numero: 'folio_r2', ubicacion: 'ubi2', direccion: 'direccion2'},
+      {numero: 'folio_r3', ubicacion: 'ubi3', direccion: 'direccion3'},
+      {numero: 'folio_r4', ubicacion: 'ubi4', direccion: 'direccion4'},
+      {numero: 'folio_r5', ubicacion: 'ubi5', direccion: 'direccion5'},
+      {numero: 'folio_r6', ubicacion: 'ubi6', direccion: 'direccion6'},
+      {numero: 'folio_r7', ubicacion: 'ubi7', direccion: 'direccion7'},
+      {numero: 'folio_r8', ubicacion: 'ubi8', direccion: 'direccion8'},
+      {numero: 'folio_r9', ubicacion: 'ubi9', direccion: 'direccion9'},
+      {numero: 'folio_r10', ubicacion: 'ubi10', direccion: 'direccion10'},
+      {numero: 'folio_r11', ubicacion: 'ubi11', direccion: 'direccion11'},
+      {numero: 'folio_r12', ubicacion: 'ubi12', direccion: 'direccion12'},
+      {numero: 'folio_r13', ubicacion: 'ubi13', direccion: 'direccion13'},
+      {numero: 'folio_r14', ubicacion: 'ubi14', direccion: 'direccion14'},
+      {numero: 'folio_r15', ubicacion: 'ubi15', direccion: 'direccion15'},
+      {numero: 'folio_r16', ubicacion: 'ubi16', direccion: 'direccion16'}
+    ];
+    varNames.forEach(function(varName, index) {
+      if (!features[varName.numero] || features[varName.numero] === ' ') {
+        return arrayFolios
+      }
+      let id_ = index + 1; 
+      arrayFolios.push(
+        {
+          id: id_,
+          nombre: 'Folio ' + id_,
+          numero: features[varName.numero],
+          ubicacion: features[varName.ubicacion],
+          direccion: features[varName.direccion],
+        }
+      )
+    });    
+    return arrayFolios          
+  }   
+
+  getArrayDireccion(direccion?: string) { 
+    const arrayDireccion = {
+      provincia: '',
+      distrito: '',
+      corregimiento: '',
+      complemento: ''
+    } 
+    if (!direccion || direccion === ' ') {
+      return arrayDireccion
+    }
+    const arrayAux = direccion.split(",");
+    return arrayAux
+  }     
 
 }
