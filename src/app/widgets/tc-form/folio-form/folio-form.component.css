@@ -1,10 +1,21 @@
-.titleFolio {
+.bar {
     background-color: #ececec;
     font-size: small;
     color: #00335C;
     padding: 10px;
     font-weight: bold;
     text-align: center;
+}
+
+.drag {
+    cursor: move;
+    flex-grow: 1;
+    align-items: center;
+}
+
+.formFolio {
+    width: 200px;
+    display: flex;
 }
 
 .contentFolio {
@@ -14,7 +25,3 @@
     padding: 10px;
     text-align: center;
 }
-
-.formFolio {
-    width: 200px;
-  }

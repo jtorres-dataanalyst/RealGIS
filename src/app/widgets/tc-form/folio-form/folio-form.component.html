@@ -1,7 +1,9 @@
-<div class="formFolio">
-    <div class="titleFolio">
-        <mat-label>{{data.nombre}}: {{data.numero}}</mat-label>
+<div class="bar">
+    <div cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragBoundary=".cdk-overlay-container" cdkDragHandle class="drag">
+        {{data.nombre}}: {{data.numero}}
     </div>
+</div>
+<div class="formFolio">
     <div class="contentFolio">
         <mat-label><b>Ubicación</b></mat-label><br>{{data.ubicacion}}<br>
         <mat-label><b>Dirección</b></mat-label><br>{{data.direccion}}    
