@@ -168,6 +168,7 @@ export class SearchComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   viewTCForm(feature){
+    //viewTCForm(){
     const featureAttributes = feature.attributes;
     const viewMap = this.mapService.getViewMap();
     const popup = viewMap.popup;
