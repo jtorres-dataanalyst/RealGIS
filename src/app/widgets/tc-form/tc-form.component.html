@@ -1,4 +1,4 @@
-<app-title-bar style="font-weight: bold;" [title]='"Tarjeta de Contacto"' [logo]="'assets/img/SVG/logo_banistmoazul.svg'" [isDownload]='true' (downloadDialog)="onDownload()" (minimizeDialog)="onMinimize()"
+<app-title-bar style="font-weight: bold;" [title]='"Tarjeta de Contacto"' [logo]="'assets/img/SVG/logo_banistmoazul.svg'" [isDownload]='isDownload' (downloadDialog)="onDownload()" (minimizeDialog)="onMinimize()"
   (maximizeDialog)="onMaximize()" (closeDialog_)="onClose()"></app-title-bar>
 <div id="formTC" [hidden]="isMinimized">   
   <mat-card class="formCard" appearance="outlined">
@@ -83,49 +83,59 @@
       </mat-grid-list>            
       <mat-grid-list cols="4" rowHeight="fit" style="height: 20px; font-size: x-small;">
         <mat-grid-tile> 
-          <div class="icon-inside-grid">
+          <!-- <div class="icon-inside-grid">
             <mat-icon *ngIf="data.producto === 'PRESTAMO HIPOTECARIO'" class="iconProduct">check_circle</mat-icon>
             <mat-icon *ngIf="data.producto != 'PRESTAMO HIPOTECARIO'" class="iconProduct">check_circle_outline</mat-icon>
-          </div>
-          <div>
-            Prestamo Hipotecario
+          </div> -->
+          <div *ngIf="data.producto === 'PRESTAMO HIPOTECARIO'">
+            <u><b>Prestamo Hipotecario</b></u>
           </div>          
+          <div *ngIf="data.producto != 'PRESTAMO HIPOTECARIO'" style="color: darkgrey;">
+            Prestamo Hipotecario
+          </div>                    
         </mat-grid-tile>
         <mat-grid-tile>
-          <div class="icon-inside-grid">
+          <!-- <div class="icon-inside-grid">
             <mat-icon *ngIf="data.producto === 'TARJETA DE CREDITO'" class="iconProduct">check_circle</mat-icon>
             <mat-icon *ngIf="data.producto != 'TARJETA DE CREDITO'" class="iconProduct">check_circle_outline</mat-icon>
-          </div>
-          <div>
-            Tarjeta de Crédito
+          </div> -->
+          <div *ngIf="data.producto === 'TARJETA DE CREDITO'">
+            <u><b>Tarjeta de Crédito</b></u>
           </div>          
+          <div *ngIf="data.producto != 'TARJETA DE CREDITO'" style="color: darkgrey;">
+            Tarjeta de Crédito
+          </div>                    
         </mat-grid-tile>
         <mat-grid-tile>
-          <div class="icon-inside-grid">
+          <!-- <div class="icon-inside-grid">
             <mat-icon *ngIf="data.producto === 'PRESTAMO PERSONAL'" class="iconProduct">check_circle</mat-icon>
             <mat-icon *ngIf="data.producto != 'PRESTAMO PERSONAL'" class="iconProduct">check_circle_outline</mat-icon>
-          </div>
-          <div>
-            Prestamo Personal
+          </div> -->
+          <div *ngIf="data.producto === 'PRESTAMO PERSONAL'">
+            <u><b>Prestamo Personal</b></u>
           </div>          
+          <div *ngIf="data.producto != 'PRESTAMO PERSONAL'" style="color: darkgrey;">
+            Prestamo Personal
+          </div>
         </mat-grid-tile>
         <mat-grid-tile>
-          <div class="icon-inside-grid">
+          <!-- <div class="icon-inside-grid">
             <mat-icon *ngIf="data.producto === 'FINANCOMER'" class="iconProduct">check_circle</mat-icon>
             <mat-icon *ngIf="data.producto != 'FINANCOMER'" class="iconProduct">check_circle_outline</mat-icon>
-          </div>
-          <div>
-            FINANCOMER
+          </div> -->
+          <div *ngIf="data.producto === 'FINANCOMER'">
+            <u><b>FINANCOMER</b></u>
           </div>          
+          <div *ngIf="data.producto != 'FINANCOMER'" style="color: darkgrey;">
+            FINANCOMER
+          </div>
         </mat-grid-tile>                  
       </mat-grid-list>
       
       <mat-grid-list cols="3" rowHeight="fit" style="height: 50px; margin-top: 10px;">
         <mat-grid-tile>
           <div class="text-inside-grid">
-            <mat-card>
-              <mat-card-content style="background-color: #0e335c; color: white; padding-bottom: 5px; padding-top: 5px; border-radius: 100px;"><b>Saldo: {{data.saldo}}</b></mat-card-content>
-            </mat-card>  
+            <button mat-raised-button class="infAddBtn" style="background-color: #0e335c; color: white;"><b>Saldo: {{data.saldo}}</b></button>          
           </div>
         </mat-grid-tile>        
       </mat-grid-list>            

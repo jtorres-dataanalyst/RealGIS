@@ -6,6 +6,8 @@ import { ComponentType } from '@angular/cdk/portal';
 import { FolioFormComponent } from "./folio-form/folio-form.component";
 import  jsPDF from 'jspdf';
 import  html2canvas  from 'html2canvas';
+import * as htmlToImage from 'html-to-image';
+import { toPng, toJpeg, toBlob, toPixelData, toSvg } from 'html-to-image';
 
 @Component({
   selector: 'app-tc-form',
@@ -16,6 +18,7 @@ export class TcFormComponent implements OnInit, OnDestroy {
   folioForm: ComponentType<any> = FolioFormComponent;
   isMinimized: boolean = false;
   isInfAddView: boolean = false;
+  isDownload: boolean = false;
   selectFolio: FormGroup;
 
   layers: any;
@@ -58,17 +61,38 @@ export class TcFormComponent implements OnInit, OnDestroy {
   }  
 
   onDownload() {
-    let dataForm: any = document.getElementById('formTC');
-    html2canvas(dataForm, {useCORS: true, scale: 2, allowTaint: true}).then((canvas) => {
-      let fileWidth = 120;
-      let fileHeight = (canvas.height * fileWidth) / canvas.width;
+    var form = document.getElementById('formTC');
+    htmlToImage.toPng(form)
+    .then(function (dataUrl) {
+      
 
-      const FILEURI = canvas.toDataURL('image/png');
-      let PDF = new jsPDF('p', 'mm', [fileWidth, fileHeight]);
+    
+      let PDF = new jsPDF('p', 'mm', [168, 196]);
       let position = 0;
-      PDF.addImage(FILEURI, 'PNG', 0, position, fileWidth, fileHeight);
+      PDF.addImage(dataUrl, 'PNG', 0, position, 168, 196);
       PDF.save('Tarjeta_Contacto.pdf');
+
+      // var img = new Image();
+      // img.src = dataUrl;
+      // document.body.appendChild(img);
+    })
+    .catch(function (error) {
+      console.error('oops, something went wrong!', error);
     });
+
+
+
+    // let dataForm: any = document.getElementById('formTC');
+    // html2canvas(dataForm, {useCORS: true, scale: 2, allowTaint: true}).then((canvas) => {
+    //   let fileWidth = 120;
+    //   let fileHeight = (canvas.height * fileWidth) / canvas.width;
+
+    //   const FILEURI = canvas.toDataURL('image/png');
+    //   let PDF = new jsPDF('p', 'mm', [fileWidth, fileHeight]);
+    //   let position = 0;
+    //   PDF.addImage(FILEURI, 'PNG', 0, position, fileWidth, fileHeight);
+    //   PDF.save('Tarjeta_Contacto.pdf');
+    // });
   }
 
   onClose() {
@@ -80,6 +104,7 @@ export class TcFormComponent implements OnInit, OnDestroy {
   viewInfAdd() {
     if(this.isInfAddView){
       this.isInfAddView = false;
+      this.isDownload = false;
       document.getElementById("viewInfBtn").style.backgroundColor = 'white';
       document.getElementById("viewInfBtn").style.color = '#00335C';
       if (document.getElementById('DialogFolio')) {
@@ -87,6 +112,7 @@ export class TcFormComponent implements OnInit, OnDestroy {
       }
     } else{
       this.isInfAddView = true;
+      this.isDownload = true;
       document.getElementById("viewInfBtn").style.backgroundColor = '#00335C';
       document.getElementById("viewInfBtn").style.color = 'white';
     }
