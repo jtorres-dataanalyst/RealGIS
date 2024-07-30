@@ -170,6 +170,7 @@ export class SearchComponent implements OnInit, OnDestroy, AfterViewInit {
   viewTCForm(feature){
     //viewTCForm(){
     const featureAttributes = feature.attributes;
+    //console.log(featureAttributes);
     const viewMap = this.mapService.getViewMap();
     const popup = viewMap.popup;
 
@@ -201,7 +202,7 @@ export class SearchComponent implements OnInit, OnDestroy, AfterViewInit {
       //lmpr_nomb: arrayDireccion.provincia,
       //lmdi_nomb: arrayDireccion.distrito,
       //corregimiento: arrayDireccion.corregimiento,
-      dir_hipotecta: featureAttributes.dir_geo,
+      dir_hipotecta: featureAttributes.dir_ga_inm,
       telefono_1: featureAttributes.tel_aux1,
       telefono_2: featureAttributes.tel_aux2,
       telefono_a: featureAttributes.tel_aux3,
