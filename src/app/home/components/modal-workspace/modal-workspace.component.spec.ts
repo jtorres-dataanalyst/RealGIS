@@ -1,12 +1,11 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 import { ModalWorkspaceComponent } from './modal-workspace.component';
 
 describe('ModalWorkspaceComponent', () => {
   let component: ModalWorkspaceComponent;
   let fixture: ComponentFixture<ModalWorkspaceComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ ModalWorkspaceComponent ]
     })

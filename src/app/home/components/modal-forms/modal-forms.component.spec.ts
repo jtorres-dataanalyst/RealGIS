@@ -1,12 +1,11 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 import { ModalFormsComponent } from './modal-forms.component';
 
 describe('ModalFormsComponent', () => {
   let component: ModalFormsComponent;
   let fixture: ComponentFixture<ModalFormsComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ ModalFormsComponent ]
     })

@@ -1,12 +1,11 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 import { PanoramicViewComponent } from './panoramic-view.component';
 
 describe('ViewPanoramicComponent', () => {
   let component: PanoramicViewComponent;
   let fixture: ComponentFixture<PanoramicViewComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ PanoramicViewComponent ]
     })
