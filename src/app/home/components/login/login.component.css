@@ -80,6 +80,7 @@ mat-form-field {
 
 .login-button:hover {
   background-color: #045a94;
+  color: white;
 }
 
 @media (max-width: 1200px) {

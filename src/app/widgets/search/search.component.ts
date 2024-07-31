@@ -170,7 +170,7 @@ export class SearchComponent implements OnInit, OnDestroy, AfterViewInit {
   viewTCForm(feature){
     //viewTCForm(){
     const featureAttributes = feature.attributes;
-    //console.log(featureAttributes);
+    console.log(featureAttributes);
     const viewMap = this.mapService.getViewMap();
     const popup = viewMap.popup;
 
@@ -207,6 +207,9 @@ export class SearchComponent implements OnInit, OnDestroy, AfterViewInit {
       telefono_2: featureAttributes.tel_aux2,
       telefono_a: featureAttributes.tel_aux3,
       folios: arrayFolios,
+      verificado: featureAttributes.verificado,
+      verifica_1: featureAttributes.verifica_1,
+      verifica_2: featureAttributes.verifica_2
     };
 
     // const arrayData = {

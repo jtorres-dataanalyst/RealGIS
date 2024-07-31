@@ -34,7 +34,7 @@ export class TcFormComponent implements OnInit, OnDestroy {
     protected dialog: MatDialog,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) { 
-    //console.log(data);
+    console.log("Data: ", data);
     //console.log(data.folios);
   }
 

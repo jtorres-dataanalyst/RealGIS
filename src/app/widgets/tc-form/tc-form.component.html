@@ -10,8 +10,8 @@
           {{data.nombre}}<br>
           Cédula de Ciudadanía: {{data.cedula}}<br>
         </mat-card-subtitle>
-        <img *ngIf="data.verificado === 'SI' && data.verifica_1 === 'SI' && data.verifica_2 === 'SI'" mat-card-md-image class="iconVerify" src="assets/img/SVG/verificacion_completa.svg">
-        <img *ngIf="(data.verificado === 'SI' || data.verifica_1 === 'SI' || data.verifica_2 === 'SI') && (data.verificado != 'SI' || data.verifica_1 != 'SI' || data.verifica_2 != 'SI')" mat-card-md-image class="iconVerify" src="assets/img/SVG/verificacion_incompleta.svg">
+        <img *ngIf="data.verificado == 'SI' && data.verifica_1 == 'SI' && data.verifica_2 == 'SI'" mat-card-md-image class="iconVerify" src="assets/img/SVG/verificacion_completa.svg">
+        <img *ngIf="(data.verificado == 'SI' || data.verifica_1 == 'SI' || data.verifica_2 == 'SI') && (data.verificado != 'SI' || data.verifica_1 != 'SI' || data.verifica_2 != 'SI')" mat-card-md-image class="iconVerify" src="assets/img/SVG/verificacion_incompleta.svg">
         <img *ngIf="data.verificado != 'SI' && data.verifica_1 != 'SI' && data.verifica_2 != 'SI'" mat-card-md-image class="iconVerify" src="assets/img/SVG/no_verificada.svg">
         <img mat-card-md-image src="assets/img/SVG/usuario_icono.svg">
       </mat-card-title-group>
