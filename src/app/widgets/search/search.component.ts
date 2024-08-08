@@ -206,6 +206,9 @@ export class SearchComponent implements OnInit, OnDestroy, AfterViewInit {
       telefono_1: featureAttributes.tel_aux1,
       telefono_2: featureAttributes.tel_aux2,
       telefono_a: featureAttributes.tel_aux3,
+      verificado: featureAttributes.verificado,
+      verifica_1: featureAttributes.verifica_1,
+      verifica_2: featureAttributes.verifica_2,
       folios: arrayFolios,
     };
 
