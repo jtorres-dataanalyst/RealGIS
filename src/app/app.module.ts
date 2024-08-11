@@ -10,6 +10,8 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
+import { provideHttpClient } from '@angular/common/http';
+
 
 const routes: Routes = [
     {
@@ -32,7 +34,7 @@ const routes: Routes = [
     exports: [
         MatSnackBarModule
     ],
-    providers: [MatSnackBarModule],
+    providers: [MatSnackBarModule, provideHttpClient()],
     bootstrap: [AppComponent]
 })
 export class AppModule { }

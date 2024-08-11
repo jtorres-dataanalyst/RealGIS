@@ -3,6 +3,8 @@ import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { MapService } from "../../view/services/map.service";
 import { environment } from "../../../environments/environment";
 
+import { DbtablesService } from 'src/app/home/services/dbtables/dbtables.service';
+
 @Component({
   selector: 'app-search',
   templateUrl: './search.component.html',
@@ -33,15 +35,29 @@ export class SearchComponent implements OnInit, OnDestroy {
   showResultsSection: boolean = false;
   matriculaActiva: boolean = false;
 
-  constructor(protected mapService: MapService) { }
+  id: any = 11;
+  data: any[] = [];
+
+  constructor(
+    protected mapService: MapService,
+    private dbtablesService: DbtablesService) { }
 
   ngOnInit(): void {
     this.layers = this.mapService.getViewMap().map.allLayers;
+    this.loadData(this.id);
   }
 
   ngOnDestroy() {
     this.clear();
   }
+
+  loadData(_id: string){
+    this.dbtablesService.getMueblesPredio(_id).subscribe( data =>{
+      this.data = data;
+      console.log(this.data);
+    })
+  }
+
   // this searches for features based on user inputs
   searchFeatures() {
     this.searchResults = [];
@@ -65,6 +81,7 @@ export class SearchComponent implements OnInit, OnDestroy {
             }).then((response) => {
               if (response.features.length != 0) {
                 this.searchResults = response.features;
+                //console.log(this.searchResults);
               }
               this.progressBar = false;
             })
@@ -96,11 +113,12 @@ export class SearchComponent implements OnInit, OnDestroy {
           this.progressBar = false;
           if (response.features.length) {
             this.searchResults = response.features;
+            //console.log(this.searchResults);
           }
         });
-
         break
     }
+
 
     this.showResultsSection = true;
   }
