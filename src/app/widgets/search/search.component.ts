@@ -25,6 +25,7 @@ export class SearchComponent implements OnInit, OnDestroy {
   });
 
   viewCatastral = environment.modules.searchCatastral;
+  viewAvanzada = environment.modules.searchAvanzada;
   layers: any;
   layerControl = new FormControl('');
   selectForm = 0;
@@ -35,7 +36,7 @@ export class SearchComponent implements OnInit, OnDestroy {
   showResultsSection: boolean = false;
   matriculaActiva: boolean = false;
 
-  id: any = 11;
+  id: any = 143536;
   data: any[] = [];
 
   constructor(
@@ -52,7 +53,8 @@ export class SearchComponent implements OnInit, OnDestroy {
   }
 
   loadData(_id: string){
-    this.dbtablesService.getMueblesPredio(_id).subscribe( data =>{
+    this.dbtablesService.predios().subscribe( data =>{
+    //this.dbtablesService.selectPredios('circuloregistral_id','0').subscribe( data =>{
       this.data = data;
       console.log(this.data);
     })

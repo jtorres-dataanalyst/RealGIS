@@ -18,7 +18,7 @@
         </mat-form-field>
       </form>
     </mat-tab>
-    <mat-tab label="Avanzada ">
+    <mat-tab label="Avanzada" *ngIf="viewAvanzada">
       <form class="formContainer" [formGroup]="sqlForm">
         <mat-form-field>
           <mat-label>Capa</mat-label>
