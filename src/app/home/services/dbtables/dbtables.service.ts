@@ -31,7 +31,7 @@ export class DbtablesService {
     'Authorization': 'Bearer ' + this.token
   })
   
-  // HttpClient API get() method => Fetch predio by predio_id
+  // HttpClient API get() method => Fetch all predios
   predios(): Observable<any> {
     let headers = this.headers;
     return this.http.get<any>(this.apiURL + '/predios', {headers})
@@ -41,7 +41,7 @@ export class DbtablesService {
     );
   }
 
-  // HttpClient API get() method => Fetch predios
+  // HttpClient API get() method => Fetch predios by field and value
   selectPredios(field: string, value: string): Observable<any> {
     let headers = this.headers;
     let params = new HttpParams().set("field",field).set("value", value); 
@@ -53,7 +53,7 @@ export class DbtablesService {
     );
   }
 
-  // HttpClient API get() method => Fetch muebles
+  // HttpClient API get() method => Fetch muebles by field and value
   selectMuebles(field: string, value: string): Observable<any> {
     let headers = this.headers;
     let params = new HttpParams().set("field",field).set("value", value); 
@@ -64,6 +64,36 @@ export class DbtablesService {
       catchError(this.handleError)
     );
   }
+
+  // HttpClient API get() method => Fetch propietario by predio_id
+  getPropietario(id: any): Observable<any> {
+    let headers = this.headers;
+    return this.http.get<any>(this.apiURL + '/propietario/' + id, {headers})
+    .pipe(
+      retry(1),
+      catchError(this.handleError)
+    );
+  }  
+
+  // HttpClient API get() method => Fetch tipo inmueble by predio_id
+  getTipoInmueble(id: any): Observable<any> {
+    let headers = this.headers;
+    return this.http.get<any>(this.apiURL + '/tipoInmueble/' + id, {headers})
+    .pipe(
+      retry(1),
+      catchError(this.handleError)
+    );
+  }    
+
+  // HttpClient API get() method => Fetch muebles de inmueble by predio_id
+  getMueblesInmueble(id: any): Observable<any> {
+    let headers = this.headers;
+    return this.http.get<any>(this.apiURL + '/mInmueble/' + id, {headers})
+    .pipe(
+      retry(1),
+      catchError(this.handleError)
+    );
+  }      
 
   // Error handling
   handleError(error: { error: { message: string; }; status: any; message: any; }) {

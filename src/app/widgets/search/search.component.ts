@@ -36,7 +36,7 @@ export class SearchComponent implements OnInit, OnDestroy {
   showResultsSection: boolean = false;
   matriculaActiva: boolean = false;
 
-  id: any = 143536;
+  id: any = 31218;
   data: any[] = [];
 
   constructor(
@@ -53,9 +53,48 @@ export class SearchComponent implements OnInit, OnDestroy {
   }
 
   loadData(_id: string){
-    this.dbtablesService.predios().subscribe( data =>{
-    //this.dbtablesService.selectPredios('circuloregistral_id','0').subscribe( data =>{
+    this.dbtablesService.getMueblesInmueble(_id).subscribe( data =>{
+    //this.dbtablesService.selectPredios('predio_id', _id).subscribe( data =>{
+    //this.dbtablesService.predios().subscribe( data =>{
+    //this.dbtablesService.getPropietario(_id).subscribe( data =>{  
+    //this.dbtablesService.getTipoInmueble(_id).subscribe( data =>{  
       this.data = data;
+
+    // const dataPredio = {
+    //   nombre: data.predio_nombre,
+    //   propietario: data.propietario, //(getPropietario)
+    //   matricula: data.predio_matricula,
+    //   avaluo: data.predio_valortotal,
+    //   ano_avaluo: '2024',
+    //   direccion: data.predio_direppal,
+    //   tipo_inmueble: data.tipo_inmueble, (getTipoInmueble)//,
+    //   imagen: data.predio_imagen,
+    //   muebles: 
+    //   [
+    //     {
+    //       id: 1,
+    //       nombre: 'Folio 1',
+    //       numero: '12345',
+    //       ubicacion: '8001',
+    //       direccion: 'CRA 5A E # 16-29 BARRIO lORENZO, MUNICIPIO DE PASTO, DEPARTAMENTO DE NARIÑO - COLOMBIA', 
+    //     },
+    //     {
+    //       id: 2,
+    //       nombre: 'Folio 2',
+    //       numero: '67891',
+    //       ubicacion: '8002',
+    //       direccion: 'CRA 5A E # 16-29 BARRIO lORENZO, MUNICIPIO DE PASTO, DEPARTAMENTO DE NARIÑO - COLOMBIA', 
+    //     },
+    //     {
+    //       id: 3,
+    //       nombre: 'Folio 3',
+    //       numero: '34567',
+    //       ubicacion: '8003',
+    //       direccion: 'CRA 5A E # 16-29 BARRIO lORENZO, MUNICIPIO DE PASTO, DEPARTAMENTO DE NARIÑO - COLOMBIA', 
+    //     },
+    //   ]      
+    // };          
+
       console.log(this.data);
     })
   }
