@@ -27,6 +27,7 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { AddLayerComponent } from './add-layer/add-layer.component';
 import { OverviewMapComponent } from './overview-map/overview-map.component';
 import { PrintComponent } from './print/print.component';
+import { MapInfoCardComponent } from './map-info-card/map-info-card.component';
 
 @NgModule({
   declarations: [
@@ -41,6 +42,7 @@ import { PrintComponent } from './print/print.component';
     AddLayerComponent,
     OverviewMapComponent,
     PrintComponent,
+    MapInfoCardComponent
   ],
   imports: [
     CommonModule,
