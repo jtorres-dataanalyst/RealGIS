@@ -1,5 +1,5 @@
 import { Component, Inject, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialog, MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-map-info-card',

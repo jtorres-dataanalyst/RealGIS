@@ -16,7 +16,7 @@ export const environment = {
     view360: false,
     baseMapGallery: false,
     layerList: false,
-    search: true,
+    search: false,
     searchCatastral: true,
     searchAvanzada: false,
     select: false,

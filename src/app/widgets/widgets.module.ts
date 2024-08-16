@@ -28,6 +28,8 @@ import { AddLayerComponent } from './add-layer/add-layer.component';
 import { OverviewMapComponent } from './overview-map/overview-map.component';
 import { PrintComponent } from './print/print.component';
 import { MapInfoCardComponent } from './map-info-card/map-info-card.component';
+import { MatCardModule } from '@angular/material/card';
+import { MatGridListModule } from '@angular/material/grid-list';
 
 @NgModule({
   declarations: [
@@ -61,7 +63,9 @@ import { MapInfoCardComponent } from './map-info-card/map-info-card.component';
     MatCheckboxModule,
     MatListModule,
     MatMenuModule,
-    MatExpansionModule
+    MatExpansionModule,
+    MatCardModule,
+    MatGridListModule
   ],
   exports: [
     HomeBarComponent

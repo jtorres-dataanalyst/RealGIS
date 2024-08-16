@@ -1,9 +1,9 @@
 <app-header (sidenavOpen)="openSidenav()"></app-header>
-
 <main>
     <as-split direction="horizontal" *ngIf="!activatedViewDashboard" gutterSize="3"  (dragEnd)="onDragEnd($event)">
         <as-split-area [size]="splitAreaSizeMap" *ngIf="activatedViewMap" >
-            <app-view-map></app-view-map>
+            <!-- <app-view-map></app-view-map> -->
+            <app-demo-view></app-demo-view>
         </as-split-area>
         <as-split-area [size]="splitAreaSizePanoramic" *ngIf="activatedViewPanoramic" [ngClass]="mapService.showPano? 'show' : 'hide'" >
             <app-view-panoramic></app-view-panoramic>

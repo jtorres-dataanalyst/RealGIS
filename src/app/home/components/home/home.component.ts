@@ -6,6 +6,7 @@ import { LoginComponent } from "../login/login.component";
 import { environment } from "../../../../environments/environment";
 import { LoginService } from "../../services/login/login.service";
 import { MapService } from "../../../view/services/map.service";
+import { DemoService } from "../../../view/services/demo.service";
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { SecurityContext } from "@angular/core";
 import { SidebarComponent } from "../sidebar/sidebar.component";
@@ -35,6 +36,7 @@ export class HomeComponent implements OnInit {
     protected loginService: LoginService,
     public mapService: MapService,
     public domSanitizer: DomSanitizer,
+    public demoService: DemoService
   ) { }
 
 
