@@ -1,1 +1,6 @@
-<app-title-bar [title]=data.nombre [icon]="'assets/img/SVG/searchIcon.svg'"></app-title-bar>
+<app-title-bar [title]=data.nombre [icon]="'assets/img/SVG/searchIcon.svg'" (minimizeDialog)="onMinimize()"
+(maximizeDialog)="onMaximize()" (closeDialog_)="onClose()"></app-title-bar>
+
+
+
+
