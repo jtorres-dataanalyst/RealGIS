@@ -1,6 +1,207 @@
-<app-title-bar [title]=data.nombre [icon]="'assets/img/SVG/searchIcon.svg'" (minimizeDialog)="onMinimize()"
+<app-title-bar [title] = data.nombre [icon]="'assets/img/SVG/searchIcon.svg'" (minimizeDialog)="onMinimize()"
 (maximizeDialog)="onMaximize()" (closeDialog_)="onClose()"></app-title-bar>
 
+<div id="formTC" [hidden]="isMinimized">   
+    <mat-card class="formCard" appearance="outlined">
+      <mat-card-header>
+        <mat-card-title-group>
+          <mat-card-title class="titleCard">Propietario: {{data.propietario}}</mat-card-title>
+          <mat-card-subtitle class="subtitleCard">
+            <b>Folio de Matricula:</b> {{data.matricula}}<br>
+            <b>Avaluó:</b> ${{data.avaluo}}<br>
+            <b>Año de Avaluó:</b> {{data.ano_avaluo}}<br>
+            <b>Dirección:</b> {{data.direccion}}<br>
+            <b>Tipo de Inmueble:</b> {{data.tipo_inmueble}}<br>
+          </mat-card-subtitle>
+          <img mat-card-md-image src="assets/img/SVG/usuario_icono.svg">
+        </mat-card-title-group>
+      </mat-card-header>
+      <mat-card-content class="contentCard">
+          <b>Muebles:</b> {{data.total_muebles}} Unidades<br>  
 
+          <!-- <table mat-table [dataSource] = "dataSource" class="mat-elevation-z8">
+
+
+            <ng-container matColumnDef="nombre_mueble">
+              <th mat-header-cell *matHeaderCellDef> Tipo </th>
+              <td mat-cell *matCellDef="let element"> {{element.nombre_mueble}} </td>
+            </ng-container>
+          
+            <ng-container matColumnDef="valor_muebles">
+              <th mat-header-cell *matHeaderCellDef> Valor </th>
+              <td mat-cell *matCellDef="let element"> {{element.valor_muebles}} </td>
+            </ng-container>
+          
+            <ng-container matColumnDef="cantidad_muebles">
+              <th mat-header-cell *matHeaderCellDef> Cantidad </th>
+              <td mat-cell *matCellDef="let element"> {{element.cantidad_muebles}} </td>
+            </ng-container>
+                    
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+          </table> -->
+          
+          
+
+
+          <!-- <mat-grid-list cols="3" rowHeight="fit" style="height: 30px;">
+          <mat-grid-tile>
+            <div class="text-inside-grid">
+              <b>Teléfono Móvil</b>
+            </div>
+          </mat-grid-tile>
+          <mat-grid-tile>
+            <div class="text-inside-grid"><b>Teléfono Vivienda</b></div>
+          </mat-grid-tile>
+          <mat-grid-tile>
+            <div class="text-inside-grid"><b>Teléfono Laboral</b></div>
+          </mat-grid-tile>        
+          <mat-grid-tile>
+            <div class="text-inside-grid">{{data.celular}}</div>
+          </mat-grid-tile>
+          <mat-grid-tile>
+            <div class="text-inside-grid">{{data.telefono_v}}</div>
+          </mat-grid-tile>
+          <mat-grid-tile>
+            <div class="text-inside-grid">{{data.telefono_o}}</div>
+          </mat-grid-tile>                
+        </mat-grid-list>
+        <mat-grid-list cols="2" rowHeight="fit" style="height: 17px; margin-top: 10px;">
+          <mat-grid-tile>
+            <div class="text-inside-grid"><b>Dirección de Residencia</b></div>
+          </mat-grid-tile>
+          <mat-grid-tile>
+            <div class="text-inside-grid"><b>Dirección Laboral</b></div>
+          </mat-grid-tile>
+        </mat-grid-list>      
+        <mat-grid-list cols="2" rowHeight="fit" style="height: 45px;">
+          <mat-grid-tile>
+            <div class="text-inside-grid">{{data.direccion}}</div>
+          </mat-grid-tile>
+          <mat-grid-tile>
+            <div class="text-inside-grid">{{data.dirlaboral}}</div>
+          </mat-grid-tile>          
+        </mat-grid-list>            
+        <mat-grid-list cols="1" rowHeight="fit" style="height: 17px; margin-top: 10px;">
+          <mat-grid-tile>
+            <div class="text-inside-grid"><b>Correo Electrónico</b></div>
+          </mat-grid-tile>
+        </mat-grid-list>      
+        <mat-grid-list cols="1" rowHeight="fit" style="height: 17px;">
+          <mat-grid-tile>
+            <div class="text-inside-grid">{{data.correo}}</div>
+          </mat-grid-tile>
+        </mat-grid-list>   
+        <div style="text-align: right;">
+          <button mat-raised-button id="viewInfBtn" class="infAddBtn" (click)="viewInfAdd()" type="submit">Información Adicional</button>          
+        </div> -->
+      </mat-card-content>
+    </mat-card>
+    <!-- <div id="infAdd" [hidden]="!isInfAddView">
+      <div class="titleInfAdd">
+        <mat-label><b>Información Adicional</b></mat-label>
+      </div>
+      <div class="contentInfAdd">
+        <mat-grid-list cols="1" rowHeight="fit" style="height: 20px; margin-top: 10px;">
+          <mat-grid-tile>
+            <div class="text-inside-grid"><b>Producto</b></div>
+          </mat-grid-tile>
+        </mat-grid-list>            
+        <mat-grid-list cols="4" rowHeight="fit" style="height: 20px; font-size: x-small;">
+          <mat-grid-tile> 
+            <div *ngIf="data.producto === 'PRESTAMO HIPOTECARIO'">
+              <u><b>Prestamo Hipotecario</b></u>
+            </div>          
+            <div *ngIf="data.producto != 'PRESTAMO HIPOTECARIO'" style="color: darkgrey;">
+              Prestamo Hipotecario
+            </div>                    
+          </mat-grid-tile>
+          <mat-grid-tile>
+            <div *ngIf="data.producto === 'TARJETA DE CREDITO'">
+              <u><b>Tarjeta de Crédito</b></u>
+            </div>          
+            <div *ngIf="data.producto != 'TARJETA DE CREDITO'" style="color: darkgrey;">
+              Tarjeta de Crédito
+            </div>                    
+          </mat-grid-tile>
+          <mat-grid-tile>
+            <div *ngIf="data.producto === 'PRESTAMO PERSONAL'">
+              <u><b>Prestamo Personal</b></u>
+            </div>          
+            <div *ngIf="data.producto != 'PRESTAMO PERSONAL'" style="color: darkgrey;">
+              Prestamo Personal
+            </div>
+          </mat-grid-tile>
+          <mat-grid-tile>
+            <div *ngIf="data.producto === 'FINANCOMER'">
+              <u><b>FINANCOMER</b></u>
+            </div>          
+            <div *ngIf="data.producto != 'FINANCOMER'" style="color: darkgrey;">
+              FINANCOMER
+            </div>
+          </mat-grid-tile>                  
+        </mat-grid-list>
+        
+        <mat-grid-list cols="3" rowHeight="fit" style="height: 50px; margin-top: 10px;">
+          <mat-grid-tile>
+            <div class="text-inside-grid">
+              <button mat-raised-button class="infAddBtn" style="background-color: #0e335c; color: white;"><b>Saldo: {{data.saldo}}</b></button>          
+            </div>
+          </mat-grid-tile>        
+        </mat-grid-list>            
+  
+        <mat-grid-list cols="1" rowHeight="fit" style="height: 17px">
+          <mat-grid-tile>
+            <div class="text-inside-grid"><b>Dirección Hipoteca</b></div>
+          </mat-grid-tile>
+        </mat-grid-list>    
+        <mat-grid-list cols="1" rowHeight="fit" style="height: 40px;">
+          <mat-grid-tile> 
+            <div class="text-inside-grid">
+              {{data.dir_hipotecta}}
+            </div>
+          </mat-grid-tile>
+        </mat-grid-list>              
+        <mat-grid-list cols="1" rowHeight="fit" style="height: 17px; margin-top: 10px;">
+          <mat-grid-tile>
+            <div class="text-inside-grid"><b>Otros Télefonos</b></div>
+          </mat-grid-tile>
+        </mat-grid-list>            
+        <mat-grid-list cols="3" rowHeight="fit" style="height: 35px;">
+          <mat-grid-tile> 
+            <div class="text-inside-grid">
+              <b>Télefono 1:</b>
+            </div>
+          </mat-grid-tile>
+          <mat-grid-tile>
+            <div class="text-inside-grid">
+              <b>Télefono 2:</b>
+            </div>
+          </mat-grid-tile>
+          <mat-grid-tile>
+            <div class="text-inside-grid">
+              <b>Télefono 3:</b>
+            </div>
+          </mat-grid-tile>
+          <mat-grid-tile> 
+            <div class="text-inside-grid">
+              {{data.telefono_1}}
+            </div>
+          </mat-grid-tile>
+          <mat-grid-tile>
+            <div class="text-inside-grid">
+              {{data.telefono_2}}
+            </div>
+          </mat-grid-tile>
+          <mat-grid-tile>
+            <div class="text-inside-grid">
+              {{data.telefono_a}}
+            </div>
+          </mat-grid-tile>
+        </mat-grid-list>          
+      </div>
+    </div> -->
+  </div>
+  
 
 

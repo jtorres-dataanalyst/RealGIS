@@ -30,6 +30,7 @@ import { PrintComponent } from './print/print.component';
 import { MapInfoCardComponent } from './map-info-card/map-info-card.component';
 import { MatCardModule } from '@angular/material/card';
 import { MatGridListModule } from '@angular/material/grid-list';
+import { MatTableModule } from '@angular/material/table';
 
 @NgModule({
   declarations: [
@@ -65,7 +66,8 @@ import { MatGridListModule } from '@angular/material/grid-list';
     MatMenuModule,
     MatExpansionModule,
     MatCardModule,
-    MatGridListModule
+    MatGridListModule,
+    MatTableModule
   ],
   exports: [
     HomeBarComponent
