@@ -16,7 +16,6 @@ export class MapInfoCardComponent implements OnInit, OnDestroy {
     @Inject(MAT_DIALOG_DATA) public data: any
   ) { 
     console.log("Data: ", data);
-
   }
 
   ngOnInit(): void {
