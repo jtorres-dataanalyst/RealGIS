@@ -111,7 +111,8 @@ export class DemoViewComponent implements OnInit, AfterViewInit {
         }
       })
       .addTo(this.map)
-      this.map.fitBounds(dataLayer.getBounds())
+      this.map.fitBounds(dataLayer.getBounds());
+      this.demoService.setBounds(dataLayer.getBounds());
     })
   }
 

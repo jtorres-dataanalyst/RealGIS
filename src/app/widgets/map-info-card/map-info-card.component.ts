@@ -14,7 +14,8 @@ export class MapInfoCardComponent implements OnInit, OnDestroy {
   isDownload: boolean = false;
   private map = this.demoService.getMap();
   private layer = this.demoService.getLayer();
-  private initMat = this.demoService.getInit();
+  //private initMat = this.demoService.getInit();
+  private bounds = this.demoService.getBounds();
   muebles = {};
 
   @ViewChild('formTC') formTC!: ElementRef;
@@ -45,8 +46,8 @@ export class MapInfoCardComponent implements OnInit, OnDestroy {
   }    
 
   onClose() {
-    this.map.setView([this.initMat.latitude, this.initMat.longitude], this.initMat.zomeLevel);
     this.map.removeLayer(this.layer);
+    this.map.fitBounds(this.bounds);
   }
 
 }

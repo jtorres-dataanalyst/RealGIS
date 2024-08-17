@@ -7,16 +7,21 @@ import * as L from 'leaflet';
 export class DemoService {
   map: L.Map;
   layer: L.Layer;
+  bounds: L.LatLngBounds;
 
   initMap = {
     latitude: 4.124682799391505,
     longitude: -73.59794377805194,
-    zomeLevel: 12
+    zomeLevel: 13
   }
   constructor() { }
 
   setMap(map: L.Map) {
     this.map = map;
+  }
+
+  setBounds(bounds: L.LatLngBounds) {
+    this.bounds = bounds;
   }
 
   setLayer(layer: L.Layer) {
@@ -26,6 +31,10 @@ export class DemoService {
   getMap() {
     return this.map;
   }  
+
+  getBounds() {
+    return this.bounds;
+  }    
 
   getLayer() {
     return this.layer;
