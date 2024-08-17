@@ -49,7 +49,7 @@
   .formCard {
     width: 600px;
     margin-bottom: 8px;
-    color: #00335C;
+    color: #00335C !important;
   }
   
   .titleCard {
@@ -98,4 +98,19 @@
     right: 95px;
     top: 30px;
     z-index: 1;
+  }
+  
+  .mat-column-nombre_mueble,
+  .mat-column-cantidad_muebles,
+  .mat-column-valor_muebles
+   {
+    font-size: small;
+    color: #00335C;
+    text-align: left;
+  }
+
+  .mat-mdc-row,
+  .mat-mdc-header-row {
+    height: 30px !important;
+    background-color: #f1f1f1;
   }

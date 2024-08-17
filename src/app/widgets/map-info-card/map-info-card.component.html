@@ -1,4 +1,4 @@
-<app-title-bar [title] = data.nombre [icon]="'assets/img/SVG/searchIcon.svg'" (minimizeDialog)="onMinimize()"
+<app-title-bar [title] = data.nombre [icon]="'assets/img/PREDIAL.svg'" (minimizeDialog)="onMinimize()"
 (maximizeDialog)="onMaximize()" (closeDialog_)="onClose()"></app-title-bar>
 
 <div id="formTC" [hidden]="isMinimized">   
@@ -19,27 +19,27 @@
       <mat-card-content class="contentCard">
           <b>Muebles:</b> {{data.total_muebles}} Unidades<br>  
 
-          <!-- <table mat-table [dataSource] = "dataSource" class="mat-elevation-z8">
-
+          <table mat-table class="muebles-table mat-elevation-z8"
+                [dataSource] = "muebles" style="margin-top:10px">
 
             <ng-container matColumnDef="nombre_mueble">
-              <th mat-header-cell *matHeaderCellDef> Tipo </th>
-              <td mat-cell *matCellDef="let element"> {{element.nombre_mueble}} </td>
+              <th mat-header-cell *matHeaderCellDef> <b>Tipo de Mueble</b> </th>
+              <td mat-cell *matCellDef="let mueble"> {{mueble.nombre_mueble}} </td>
             </ng-container>
           
             <ng-container matColumnDef="valor_muebles">
-              <th mat-header-cell *matHeaderCellDef> Valor </th>
-              <td mat-cell *matCellDef="let element"> {{element.valor_muebles}} </td>
+              <th mat-header-cell *matHeaderCellDef> <b>Valor Muebles</b> </th>
+              <td mat-cell *matCellDef="let mueble"> {{mueble.valor_muebles}} </td>
             </ng-container>
           
             <ng-container matColumnDef="cantidad_muebles">
-              <th mat-header-cell *matHeaderCellDef> Cantidad </th>
-              <td mat-cell *matCellDef="let element"> {{element.cantidad_muebles}} </td>
+              <th mat-header-cell *matHeaderCellDef> <b>Cantidad</b> </th>
+              <td mat-cell *matCellDef="let mueble"> {{mueble.cantidad_muebles}} </td>
             </ng-container>
                     
             <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-          </table> -->
+            <tr mat-row *matRowDef="let mueble; columns: displayedColumns"></tr>
+          </table>
           
           
 

@@ -1,7 +1,5 @@
 import { Component, OnInit, AfterViewInit } from '@angular/core';
-//import { DemoService } from "../../services/demo.service";
-//import 'angular-leaflet/angular-leaflet' '../../node_modules/leaflet-routing-machine/dist/leaflet-routing-machine.js';
-//import { icon, latLng, marker, polyline, tileLayer } from 'leaflet';
+import { DemoService } from "../../services/demo.service";
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import * as L from 'leaflet';
 import { Observable, throwError } from 'rxjs';
@@ -36,16 +34,15 @@ L.Marker.prototype.options.icon = iconDefault;
 export class DemoViewComponent implements OnInit, AfterViewInit {
   tcForm: ComponentType<any> = MapInfoCardComponent;
   
-  latitude = 4.124682799391505;
-  longitude = -73.59794377805194;
-  zomeLevel = 12;
   //coordGPSSystem: any = 'EPSG:4326';
   //coordOSMSystem: any = 'EPSG:3857';
   baseurl_wms: any;
   baseurl_wfs: any;
 
 
-  private map!: L.Map
+  private map = this.demoService.getMap();
+  private initMat = this.demoService.getInit();
+
   private headers = new HttpHeaders({
     'Content-Type': 'application/json'
   })
@@ -55,7 +52,9 @@ export class DemoViewComponent implements OnInit, AfterViewInit {
   data: any[];
   arrayMuebles: any[] = [];
 
-  constructor(private http: HttpClient, private dbtablesService: DbtablesService, protected dialog: MatDialog) {
+  constructor(
+    protected demoService: DemoService,
+    private http: HttpClient, private dbtablesService: DbtablesService, protected dialog: MatDialog) {
     this.baseurl_wms = 'http://50.16.106.18:8080/geoserver/prueba_realasset/wms'; 
     //this.baseurl_wfs = 'http://50.16.106.18:8080/geoserver/prueba_realasset/wfs';
     this.baseurl_wfs = 'http://50.16.106.18:8080/geoserver/ows?service=wfs&version=1.1.0'
@@ -73,16 +72,17 @@ export class DemoViewComponent implements OnInit, AfterViewInit {
 
   private initializeMap() {
     const baseMapURl = "http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}" + (L.Browser.retina ? '@2x.png' : '.png') 
-    this.map = L.map('map').setView([this.latitude, this.longitude], this.zomeLevel);
+    this.map = L.map('map').setView([this.initMat.latitude, this.initMat.longitude], this.initMat.zomeLevel);
     L.tileLayer(baseMapURl).addTo(this.map);
+    this.demoService.setMap(this.map);
   }
 
   private addLayers() {
     this.getDataLayer().subscribe(data =>{  
       var dataLayer = L.geoJSON(data, {
-        onEachFeature: function (f, l) {
-          l.bindPopup('<pre>'+JSON.stringify(f.properties,null,' ').replace(/[\{\}"]/g,'')+'</pre>')
-        }
+        // onEachFeature: function (f, l) {
+        //   l.bindPopup('<pre>'+JSON.stringify(f.properties,null,' ').replace(/[\{\}"]/g,'')+'</pre>')
+        // }
       })
       .on({
         click: (e) => {
