@@ -6,6 +6,7 @@ import * as L from 'leaflet';
 })
 export class DemoService {
   map: L.Map;
+  layer: L.Layer;
 
   initMap = {
     latitude: 4.124682799391505,
@@ -18,8 +19,16 @@ export class DemoService {
     this.map = map;
   }
 
+  setLayer(layer: L.Layer) {
+    this.layer = layer;
+  }
+
   getMap() {
     return this.map;
+  }  
+
+  getLayer() {
+    return this.layer;
   }  
 
   getInit() {

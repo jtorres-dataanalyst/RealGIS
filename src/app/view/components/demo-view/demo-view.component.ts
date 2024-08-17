@@ -19,9 +19,9 @@ const iconDefault = L.icon({
   iconUrl,
   shadowUrl,
   iconSize: [16, 26],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
-  tooltipAnchor: [16, -28],
+  iconAnchor: [10, 28],
+  //popupAnchor: [1, -34],
+  //tooltipAnchor: [16, -28],
   shadowSize: [30, 30]
 });
 L.Marker.prototype.options.icon = iconDefault;
@@ -38,7 +38,8 @@ export class DemoViewComponent implements OnInit, AfterViewInit {
   //coordOSMSystem: any = 'EPSG:3857';
   baseurl_wms: any;
   baseurl_wfs: any;
-
+  marker: L.Layer;
+  is_marker: boolean = false;
 
   private map = this.demoService.getMap();
   private initMat = this.demoService.getInit();
@@ -49,13 +50,14 @@ export class DemoViewComponent implements OnInit, AfterViewInit {
   //.set('username', 'admin').set('password', 'geoserver');
 
   id: any;
+  location: any;
   data: any[];
   arrayMuebles: any[] = [];
 
   constructor(
     protected demoService: DemoService,
     private http: HttpClient, private dbtablesService: DbtablesService, protected dialog: MatDialog) {
-    this.baseurl_wms = 'http://50.16.106.18:8080/geoserver/prueba_realasset/wms'; 
+    //this.baseurl_wms = 'http://50.16.106.18:8080/geoserver/prueba_realasset/wms'; 
     //this.baseurl_wfs = 'http://50.16.106.18:8080/geoserver/prueba_realasset/wfs';
     this.baseurl_wfs = 'http://50.16.106.18:8080/geoserver/ows?service=wfs&version=1.1.0'
   }
@@ -86,11 +88,21 @@ export class DemoViewComponent implements OnInit, AfterViewInit {
       })
       .on({
         click: (e) => {
-          this.id = e.layer.feature.properties.predio_id;  
+          this.id = e.layer.feature.properties.predio_id;
+          this.location = e.latlng;  
           this.loadData(this.id);
           this.map.setView(e.latlng, 16, {
               'animate': true
-          });
+          })
+          //console.log(e);
+          if (this.is_marker){
+            this.map.removeLayer(this.marker);
+          } else{
+            this.is_marker = true;
+          }
+          this.marker = L.circle(this.location, 30).addTo(this.map).setStyle({fillColor: 'red', color: 'red'});
+          this.demoService.setLayer(this.marker);
+          this.is_marker = true;
         }
       })
       .on({

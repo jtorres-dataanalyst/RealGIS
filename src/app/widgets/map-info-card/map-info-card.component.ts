@@ -13,6 +13,7 @@ export class MapInfoCardComponent implements OnInit, OnDestroy {
   isMinimized: boolean = false;
   isDownload: boolean = false;
   private map = this.demoService.getMap();
+  private layer = this.demoService.getLayer();
   private initMat = this.demoService.getInit();
   muebles = {};
 
@@ -45,7 +46,7 @@ export class MapInfoCardComponent implements OnInit, OnDestroy {
 
   onClose() {
     this.map.setView([this.initMat.latitude, this.initMat.longitude], this.initMat.zomeLevel);
-
+    this.map.removeLayer(this.layer);
   }
 
 }
