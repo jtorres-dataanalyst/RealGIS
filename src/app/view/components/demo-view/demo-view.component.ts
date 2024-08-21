@@ -59,7 +59,8 @@ export class DemoViewComponent implements OnInit, AfterViewInit {
     private http: HttpClient, private dbtablesService: DbtablesService, protected dialog: MatDialog) {
     //this.baseurl_wms = 'http://50.16.106.18:8080/geoserver/prueba_realasset/wms'; 
     //this.baseurl_wfs = 'http://50.16.106.18:8080/geoserver/prueba_realasset/wfs';
-    this.baseurl_wfs = 'http://50.16.106.18:8080/geoserver/ows?service=wfs&version=1.1.0'
+    //this.baseurl_wfs = 'http://50.16.106.18:8080/geoserver/ows?service=wfs&version=1.1.0'
+    this.baseurl_wfs = 'https://www.realidad5.com/geoserver/ows?service=wfs&version=1.1.0'
   }
 
     // Loading base map and demo layer
