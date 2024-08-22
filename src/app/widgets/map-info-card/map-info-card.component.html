@@ -8,12 +8,13 @@
           <mat-card-title class="titleCard">Propietario: {{data.propietario}}</mat-card-title>
           <mat-card-subtitle class="subtitleCard">
             <b>Folio de Matricula:</b> {{data.matricula}}<br>
-            <b>Avaluó:</b> ${{data.avaluo}}<br>
+            <b>Avaluó:</b> ${{ data.avaluo | number:'':'es' }}<br>
             <b>Año de Avaluó:</b> {{data.ano_avaluo}}<br>
             <b>Dirección:</b> {{data.direccion}}<br>
             <b>Tipo de Inmueble:</b> {{data.tipo_inmueble}}<br>
           </mat-card-subtitle>
-          <img mat-card-md-image src="assets/img/SVG/usuario_icono.svg">
+          <!-- <img mat-card-md-image src="assets/img/SVG/usuario_icono.svg"> -->
+          <img mat-card-md-image [src]='image'>
         </mat-card-title-group>
       </mat-card-header>
       <mat-card-content class="contentCard">
@@ -29,7 +30,7 @@
           
             <ng-container matColumnDef="valor_muebles">
               <th mat-header-cell *matHeaderCellDef> <b>Valor Muebles</b> </th>
-              <td mat-cell *matCellDef="let mueble"> {{mueble.valor_muebles}} </td>
+              <td mat-cell *matCellDef="let mueble"> ${{ mueble.valor_muebles | number:'':'es' }} </td>
             </ng-container>
           
             <ng-container matColumnDef="cantidad_muebles">
