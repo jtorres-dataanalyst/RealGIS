@@ -128,45 +128,34 @@ export class DemoViewComponent implements OnInit, AfterViewInit {
   }
 
   loadData(id: any){
-    this.data = [];
-    this.dbtablesService.selectPredios('predio_id', id).subscribe(data => {
-      this.data.push(data[0]);
-      this.dbtablesService.getPropietario(id).subscribe(data => {
-        this.data.push(data);
-        this.dbtablesService.getTipoInmueble(id).subscribe(data => {
-          this.data.push(data);
-          this.dbtablesService.getMueblesInmueble(id).subscribe(data => {
-            this.data.push(data);
-            this.viewTCForm(this.data);
-          });
-        });
-      });
-    })
-  }  
-
-  getPredio(id: any){
-    this.dbtablesService.selectPredios('predio_id', id).subscribe( data =>{ 
-      return data[0];
-    })
-  }
-
-  getPropietario(id: any){
-    this.dbtablesService.getPropietario(id).subscribe( data =>{
-      return data;
-    })
-  }  
-
-  getTipoInmueble(id: any){
-    this.dbtablesService.getTipoInmueble(id).subscribe( data =>{
-      return data;
-    })
+    this.dbtablesService.getDataTarget('predio_id', id, id).subscribe(data => {
+      this.viewTCForm(data);
+    });
   }    
 
-  getMueblesInmueble(id: any){
-    this.dbtablesService.getMueblesInmueble(id).subscribe(data =>{
-      return data;
-    })
-  }      
+  // getPredio(id: any){
+  //   this.dbtablesService.selectPredios('predio_id', id).subscribe( data =>{ 
+  //     return data[0];
+  //   })
+  // }
+
+  // getPropietario(id: any){
+  //   this.dbtablesService.getPropietario(id).subscribe( data =>{
+  //     return data;
+  //   })
+  // }  
+
+  // getTipoInmueble(id: any){
+  //   this.dbtablesService.getTipoInmueble(id).subscribe( data =>{
+  //     return data;
+  //   })
+  // }    
+
+  // getMueblesInmueble(id: any){
+  //   this.dbtablesService.getMueblesInmueble(id).subscribe(data =>{
+  //     return data;
+  //   })
+  // }      
 
   // Error handling
   handleError(error: { error: { message: string; }; status: any; message: any; }) {
@@ -183,19 +172,20 @@ export class DemoViewComponent implements OnInit, AfterViewInit {
   }  
   
   viewTCForm(data: any[]){
+    const predio = data[0]
     const mueblesPredio = data[3];
     const totalMuebles = mueblesPredio.reduce((accumulator: any, current: { cantidad_muebles: any; }) => accumulator + Number(current.cantidad_muebles), 0);
     //console.log(totalMuebles);
 
     const arrayPredio = {
-      nombre: data[0].predio_nombre,
+      nombre: predio[0].predio_nombre,
       propietario: data[1].propietario, 
-      matricula: data[0].predio_matricula,
-      avaluo: data[0].predio_valortotal,
+      matricula: predio[0].predio_matricula,
+      avaluo: predio[0].predio_valortotal,
       ano_avaluo: '2024',
-      direccion: data[0].predio_direppal,
+      direccion: predio[0].predio_direppal,
       tipo_inmueble: data[2].tipo_inmueble, 
-      imagen: data[0].predio_imagen,
+      imagen: predio[0].predio_imagen,
       total_muebles: totalMuebles,
       muebles: mueblesPredio      
     }

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { Observable, throwError } from 'rxjs';
+import { Observable, throwError, forkJoin } from 'rxjs';
 import { retry, catchError } from 'rxjs/operators';
 
 @Injectable({
@@ -17,15 +17,6 @@ export class DbtablesService {
   /*========================================
   CRUD Methods for consuming RESTful API
   =========================================*/
-  // Http Options
-  // httpOptions = {
-  //   headers: new HttpHeaders({
-  //     'Content-Type': 'application/json',
-  //     'Authorization': 'Bearer ' + this.token
-  //   })
-  // }
-
-
   private headers = new HttpHeaders({
     'Content-Type': 'application/json',
     'Authorization': 'Bearer ' + this.token
@@ -93,7 +84,25 @@ export class DbtablesService {
       retry(1),
       catchError(this.handleError)
     );
-  }      
+  }
+  
+  // HttpClient API get() method => Fetch data target by field, value and predio_id
+  getDataTarget(field: string, value: string, id: any): Observable<any>{
+    let headers = this.headers;
+    let params = new HttpParams().set("field",field).set("value", value); 
+    
+
+    const predio = this.http.get(this.apiURL + '/selectPredios', {headers, params});
+    const propietario = this.http.get(this.apiURL + '/propietario/' + id, {headers});
+    const tipo = this.http.get(this.apiURL + '/tipoInmueble/' + id, {headers});
+    const muebles = this.http.get(this.apiURL + '/mInmueble/' + id, {headers});
+  
+    return forkJoin([predio, propietario, tipo, muebles])
+    .pipe(
+      retry(1),
+      catchError(this.handleError)
+    );
+  }  
 
   // Error handling
   handleError(error: { error: { message: string; }; status: any; message: any; }) {
