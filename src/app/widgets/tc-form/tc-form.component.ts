@@ -8,6 +8,8 @@ import  jsPDF from 'jspdf';
 import  html2canvas  from 'html2canvas';
 import * as htmlToImage from 'html-to-image';
 import { toPng, toJpeg, toBlob, toPixelData, toSvg } from 'html-to-image';
+import { registerLocaleData } from '@angular/common';
+import es from '@angular/common/locales/es';
 
 @Component({
   selector: 'app-tc-form',
@@ -34,7 +36,7 @@ export class TcFormComponent implements OnInit, OnDestroy {
     protected dialog: MatDialog,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) { 
-    //console.log(data);
+    console.log(data);
     //console.log(data.folios);
   }
 
@@ -46,6 +48,7 @@ export class TcFormComponent implements OnInit, OnDestroy {
     this.layers = this.filterLayers(allLayers['items']);
     //this.verify = this.verifyData(this.data);
     //console.log(this.verify);
+    registerLocaleData( es );
   }
 
   ngOnDestroy() {
@@ -64,9 +67,7 @@ export class TcFormComponent implements OnInit, OnDestroy {
     var form = document.getElementById('formTC');
     htmlToImage.toPng(form)
     .then(function (dataUrl) {
-      
-
-    
+          
       let PDF = new jsPDF('p', 'mm', [168, 196]);
       let position = 0;
       PDF.addImage(dataUrl, 'PNG', 0, position, 168, 196);

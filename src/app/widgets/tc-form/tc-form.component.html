@@ -132,12 +132,19 @@
         </mat-grid-tile>                  
       </mat-grid-list>
       
-      <mat-grid-list cols="3" rowHeight="fit" style="height: 50px; margin-top: 10px;">
+      <mat-grid-list cols="1" rowHeight="fit" style="height: 50px; margin-top: 10px;">
         <mat-grid-tile>
           <div class="text-inside-grid">
-            <button mat-raised-button class="infAddBtn" style="background-color: #0e335c; color: white;"><b>Saldo: {{data.saldo}}</b></button>          
+            <button mat-raised-button class="infAddBtn" style="background-color: #0e335c; color: white;"><b>Saldo: ${{ data.saldo | number:'':'es' }}</b></button>          
           </div>
-        </mat-grid-tile>        
+          <b style="margin-left: 150px; margin-top: 10px;">Estado de Mora</b>
+          <img *ngIf="data.dias_mora === '1-30'" class="imgGaveta" src="assets/img/SVG/gaveta_amarilla.svg">
+          <img *ngIf="data.dias_mora != '1-30'" class="imgGaveta" src="assets/img/SVG/gaveta_1.svg">
+          <img *ngIf="data.dias_mora === '31-60'" class="imgGaveta" src="assets/img/SVG/gaveta_naranja.svg">
+          <img *ngIf="data.dias_mora != '31-60'" class="imgGaveta" src="assets/img/SVG/gaveta_2.svg">
+          <img *ngIf="data.dias_mora === '61-90'" class="imgGaveta" src="assets/img/SVG/gaveta_roja.svg">
+          <img *ngIf="data.dias_mora != '61-90'" class="imgGaveta" src="assets/img/SVG/gaveta_3.svg">                                  
+        </mat-grid-tile>  
       </mat-grid-list>            
 
       <mat-grid-list cols="1" rowHeight="fit" style="height: 17px">
@@ -147,9 +154,7 @@
       </mat-grid-list>    
       <mat-grid-list cols="1" rowHeight="fit" style="height: 40px;">
         <mat-grid-tile> 
-          <div class="text-inside-grid">
-            {{data.dir_hipotecta}}
-          </div>
+          <div class="text-inside-grid">{{data.dir_hipotecta}}</div>
         </mat-grid-tile>
       </mat-grid-list>              
       <!-- <mat-grid-list cols="2" rowHeight="fit" style="height: 30px;">

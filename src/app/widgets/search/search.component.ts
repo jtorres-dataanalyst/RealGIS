@@ -210,6 +210,7 @@ export class SearchComponent implements OnInit, OnDestroy, AfterViewInit {
       verifica_1: featureAttributes.verifica_1,
       verifica_2: featureAttributes.verifica_2,
       folios: arrayFolios,
+      dias_mora: featureAttributes.gaveta
     };
 
     // const arrayData = {
