@@ -27,15 +27,29 @@ export class DownloadBdComponent {
   descargarArchivo(tipo: string) {
     const view = this.mapService.getViewMap();
     const verificadosLayer = view.map.allLayers.find(layer => layer.title === 'Georreferenciados') as FeatureLayer;
-
+  
     if (verificadosLayer) {
-      verificadosLayer.queryFeatures({
-        returnGeometry: false,
-        outFields: ["*"],
-        where: "1=1"
-      }).then((response) => {
-        const features = response.features.map(feature => feature.attributes);
-        
+      const allFeatures = [];
+      const query = verificadosLayer.createQuery();
+      query.returnGeometry = false;
+      query.outFields = ["*"];
+      query.where = "latitud <> 0";
+      
+      const fetchRecords = (start) => {
+        query.start = start;
+        query.num = 200; // 
+  
+        return verificadosLayer.queryFeatures(query).then((response) => {
+          allFeatures.push(...response.features.map(feature => feature.attributes));
+          if (response.features.length === query.num) {
+            return fetchRecords(start + query.num);
+          } else {
+            return allFeatures;
+          }
+        });
+      };
+  
+      fetchRecords(0).then((features) => {
         if (tipo === 'csv') {
           this.downloadCSV(features);
         } else if (tipo === 'xlsx') {

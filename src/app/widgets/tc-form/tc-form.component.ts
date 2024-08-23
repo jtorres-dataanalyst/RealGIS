@@ -36,7 +36,7 @@ export class TcFormComponent implements OnInit, OnDestroy {
     protected dialog: MatDialog,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) { 
-    console.log(data);
+    //console.log(data);
     //console.log(data.folios);
   }
 
@@ -161,6 +161,7 @@ export class TcFormComponent implements OnInit, OnDestroy {
       //console.log('Form folio is open')
     });
   } 
+
   
   // verifyData(features) {  
   //   let verify = 0;
