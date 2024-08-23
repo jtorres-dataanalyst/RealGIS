@@ -48,6 +48,15 @@ export class LoginComponent implements OnInit {
       rol: "Usuario",
       funciones: "Search*Zoom*Measure Line",
     },
+    {
+      usuario: "gduarte",
+      clave: "1A`A#'9xf92y",
+      nombre: "García",
+      apellido: "Duarte",
+      estado: "Activo",
+      rol: "Usuario",
+      funciones: "Search*Zoom*Measure Line",
+    },
   ];
 
   constructor(

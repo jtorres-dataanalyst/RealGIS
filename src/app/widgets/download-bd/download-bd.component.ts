@@ -26,7 +26,7 @@ export class DownloadBdComponent {
 
   descargarArchivo(tipo: string) {
     const view = this.mapService.getViewMap();
-    const verificadosLayer = view.map.allLayers.find(layer => layer.title === 'Verificados') as FeatureLayer;
+    const verificadosLayer = view.map.allLayers.find(layer => layer.title === 'Georreferenciados') as FeatureLayer;
 
     if (verificadosLayer) {
       verificadosLayer.queryFeatures({
