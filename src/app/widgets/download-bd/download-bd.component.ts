@@ -33,7 +33,7 @@ export class DownloadBdComponent {
       const query = verificadosLayer.createQuery();
       query.returnGeometry = false;
       query.outFields = ["*"];
-      query.where = "latitud <> 0";
+      query.where = "1 = 1";
       
       const fetchRecords = (start) => {
         query.start = start;
