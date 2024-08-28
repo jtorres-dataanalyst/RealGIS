@@ -5,6 +5,11 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { registerLocaleData } from '@angular/common';
 import es from '@angular/common/locales/es';
 
+import { DbtablesService } from '../../home/services/dbtables/dbtables.service';
+import { ComponentType } from '@angular/cdk/portal';
+import { MatDialog } from '@angular/material/dialog';
+import { MuebleFormComponent } from "./mueble-form/mueble-form.component";
+
 
 @Component({
   selector: 'app-map-info-card',
@@ -13,6 +18,7 @@ import es from '@angular/common/locales/es';
 })
 
 export class MapInfoCardComponent implements OnInit, OnDestroy {
+  muebleForm: ComponentType<any> = MuebleFormComponent;
   isMinimized: boolean = false;
   isDownload: boolean = false;
   private map = this.demoService.getMap();
@@ -26,10 +32,12 @@ export class MapInfoCardComponent implements OnInit, OnDestroy {
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: any,
     protected demoService: DemoService,
-    private sanitizer: DomSanitizer
+    private sanitizer: DomSanitizer,
+    protected dialog: MatDialog,
+    private dbtablesService: DbtablesService,
   ) { }
 
-  displayedColumns = ['nombre_mueble', 'valor_muebles', 'cantidad_muebles'];
+  displayedColumns = ['nombre_mueble', 'valor_muebles', 'cantidad_muebles', 'id_muebles'];
 
   ngOnInit(): void {
     this.muebles = this.data.muebles;
@@ -59,5 +67,26 @@ export class MapInfoCardComponent implements OnInit, OnDestroy {
     this.map.removeLayer(this.layer);
     this.map.fitBounds(this.bounds);
   }
+
+  openMuebleForm(idMuebles: any){
+    const strArray = '('+ idMuebles +')';
+    this.dbtablesService.detalleMuebles(strArray).subscribe(data => {
+      console.log(data);
+      this.viewTCForm(data);
+    });
+  }
+
+  viewTCForm(data: any[]){
+    this.openDialog('DialogDetalleMueble', this.muebleForm, { top: '200px', left: '150px' }, data)
+  }    
+
+  openDialog(id: string, component: ComponentType<unknown>, position?: {}, data?, afterClosed?) {    
+    if (document.getElementById(id)) {
+      this.dialog.getDialogById(id).close();
+    }
+    this.dialog.open(component, { id: id, autoFocus: false, hasBackdrop: false, position: position, data: data }).afterClosed().subscribe(() => {
+      //console.log('Form is open')
+    });
+  }  
 
 }

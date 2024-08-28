@@ -1,0 +1,26 @@
+.bar {
+    background-color: #ececec;
+    color: #00335C;
+    padding: 10px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.drag {
+    cursor: move;
+    flex-grow: 1;
+    align-items: center;
+}
+
+.formMueble {
+    width: 200px;
+    display: flex;
+}
+
+.contentMueble {
+    background-color: white;
+    font-size: small;
+    color: #00335C;
+    padding: 10px;
+    text-align: center;
+}
