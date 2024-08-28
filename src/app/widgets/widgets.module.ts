@@ -28,6 +28,7 @@ import { AddLayerComponent } from './add-layer/add-layer.component';
 import { OverviewMapComponent } from './overview-map/overview-map.component';
 import { PrintComponent } from './print/print.component';
 import { MapInfoCardComponent } from './map-info-card/map-info-card.component';
+import { MuebleFormComponent } from './map-info-card/mueble-form/mueble-form.component'
 import { MatCardModule } from '@angular/material/card';
 import { MatGridListModule } from '@angular/material/grid-list';
 import { MatTableModule } from '@angular/material/table';
@@ -45,7 +46,8 @@ import { MatTableModule } from '@angular/material/table';
     AddLayerComponent,
     OverviewMapComponent,
     PrintComponent,
-    MapInfoCardComponent
+    MapInfoCardComponent,
+    MuebleFormComponent
   ],
   imports: [
     CommonModule,

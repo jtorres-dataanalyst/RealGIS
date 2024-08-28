@@ -74,7 +74,8 @@ export class DemoViewComponent implements OnInit, AfterViewInit {
   }
 
   private initializeMap() {
-    const baseMapURl = "http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}" + (L.Browser.retina ? '@2x.png' : '.png') 
+    const baseMapURl = "http://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}" + (L.Browser.retina ? '@2x.png' : '.png')     
+    //const baseMapURl = "http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}" + (L.Browser.retina ? '@2x.png' : '.png') 
     this.map = L.map('map').setView([this.initMat.latitude, this.initMat.longitude], this.initMat.zomeLevel);
     L.tileLayer(baseMapURl).addTo(this.map);
     this.demoService.setMap(this.map);
@@ -174,8 +175,10 @@ export class DemoViewComponent implements OnInit, AfterViewInit {
   viewTCForm(data: any[]){
     const predio = data[0]
     const mueblesPredio = data[3];
+    //const newmueblesPredio_ = mueblesPredio.map((v: any) => ({...v, detalle_mueble: true}));
+    //console.log(newmueblesPredio_);
     const totalMuebles = mueblesPredio.reduce((accumulator: any, current: { cantidad_muebles: any; }) => accumulator + Number(current.cantidad_muebles), 0);
-    //console.log(totalMuebles);
+    //console.log(data);
 
     const arrayPredio = {
       nombre: predio[0].predio_nombre,
