@@ -8,8 +8,8 @@ import { retry, catchError } from 'rxjs/operators';
 })
 export class DbtablesService {
   // Define API and token
-  private apiURL = 'http://localhost:4000';
-  //private apiURL = 'https://www.realidad5.com';
+  //private apiURL = 'http://localhost:4000';
+  private apiURL = 'https://www.realidad5.com';
   private token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoiQ2VzYXJSZXZlbG8iLCJpZCI6IjU0IiwiaWF0IjoxNzIzNDA2MTk2fQ.hLDzoR-o0-IC4EJVBrV93JRotaI1HW8Th06Aj-aIzgs';
 
   constructor(private http: HttpClient) { }

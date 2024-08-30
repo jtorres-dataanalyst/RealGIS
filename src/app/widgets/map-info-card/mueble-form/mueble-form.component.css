@@ -3,13 +3,13 @@
 .mat-column-valor_mueble,
 .mat-column-foto_mueble
  {
-  font-size: small;
+  font-size: 0.7vw;
   color: #00335C;
   text-align: left;
 }
 
 .mat-mdc-row,
 .mat-mdc-header-row {
-  height: 30px !important;
+  height: 2vw !important;
   background-color: #f1f1f1;
 }

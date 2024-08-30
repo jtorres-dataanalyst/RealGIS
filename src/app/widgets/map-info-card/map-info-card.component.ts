@@ -79,7 +79,7 @@ export class MapInfoCardComponent implements OnInit, OnDestroy {
   }
 
   viewTCForm(data: any[]){
-    this.openDialog('DialogDetalleMueble', this.muebleForm, { bottom: '420px', left: '570px' }, data)
+    this.openDialog('DialogDetalleMueble', this.muebleForm, { bottom: '15vw', left: '30vw' }, data)
   }    
 
   openDialog(id: string, component: ComponentType<unknown>, position?: {}, data?, afterClosed?) {    

@@ -165,7 +165,7 @@ export class DemoViewComponent implements OnInit, AfterViewInit {
       total_muebles: totalMuebles,
       muebles: mueblesPredio      
     }
-    this.openDialog('DialogTC', this.tcForm, { top: '200px', left: '150px' }, arrayPredio)
+    this.openDialog('DialogTC', this.tcForm, { top: '20vw', left: '15vw' }, arrayPredio)
   }  
 
   openDialog(id: string, component: ComponentType<unknown>, position?: {}, data?, afterClosed?) {    

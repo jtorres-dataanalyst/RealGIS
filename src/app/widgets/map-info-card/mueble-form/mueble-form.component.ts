@@ -43,17 +43,13 @@ export class MuebleFormComponent implements OnInit {
   }  
   
   displayImage(imgData: any){
-    // if (imgData){
-      let TYPED_ARRAY = new Uint8Array(imgData.data);
-      const STRING_CHAR = String.fromCharCode.apply(null, TYPED_ARRAY);
-      //const STRING_CHAR = TYPED_ARRAY.reduce((data, byte)=> {
-      //  return data + String.fromCharCode(byte);
-      //  }, '');    
-      let base64String = btoa(STRING_CHAR);
-      return this.sanitizer.bypassSecurityTrustUrl('data:image/jpg;base64,' + base64String);
-    // } else {
-    //   return "Soy Imagen"
-    // }
+    let TYPED_ARRAY = new Uint8Array(imgData.data);
+    const STRING_CHAR = String.fromCharCode.apply(null, TYPED_ARRAY);
+    //const STRING_CHAR = TYPED_ARRAY.reduce((data, byte)=> {
+    //  return data + String.fromCharCode(byte);
+    //  }, '');    
+    let base64String = btoa(STRING_CHAR);
+    return this.sanitizer.bypassSecurityTrustUrl('data:image/jpg;base64,' + base64String);
   }  
 
 }

@@ -1,70 +1,29 @@
-.actionsButtons {
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    padding: 0px 0px 0px 0px;
-  }
-  
-  .infAddBtn {
-    background-color: white ;
-    color: #00335C;
-    font-size: 12px;
-    text-align: center;
-    border-radius: 100px;
-    font-weight: bold;
-    border-color: #00335C;
-  }
-  
-  .titleResult {
-    background-color:white ;
-    color: #00335C;
-    text-align: left;
-    height: 35px;
-    display: flex;
-    flex-direction: column-reverse;
-    margin-left: 30px;
-    margin-top: 15px;
-    font-size: 20px;
-  }
-  
-  .listResults {
-    text-align: left;
-    height: auto;
-    background-color: white;
-    overflow-y: auto;
-  }
-  
-  .formContainer {
+    .formContainer {
     text-align: left;
     padding: 20px;
     display: flex;
     flex-direction: column;
   }
-  
-  .itemResult {
-    display: flex;
-    justify-content: space-evenly;
-  }
-  
+    
   .formCard {
-    width: 600px;
+    width: fit-content;
     margin-bottom: 8px;
     color: #00335C !important;
   }
   
   .titleCard {
-    font-size: medium;
+    font-size: 0.7vw;
     font-weight: bold;
   }
   
   .subtitleCard {
     color: #00335C;
-    font-size: small;
+    font-size: 0.7vw;
     line-height: 18px;
   }
   
   .contentCard {
-    font-size: small;
+    font-size: 0.7vw;
     line-height: normal;
     margin-top: 10px;
   }
@@ -76,42 +35,29 @@
   
   .titleInfAdd {
     background-color: #ececec;
-    font-size: medium;
+    font-size: 0.7vw;
     color: #00335C;
     padding: 10px;
   }
   
   .contentInfAdd{
     color: #00335C;
-    font-size:small;
+    font-size:0.7vw;
     margin-left: 16px;
   }
-  
-  .iconProduct{
-    font-size: medium;
-    display: contents;
-  }
-  
-  .iconVerify{
-    width: 25px;
-    position: absolute;
-    right: 95px;
-    top: 30px;
-    z-index: 1;
-  }
-  
+    
   .mat-column-nombre_mueble,
   .mat-column-cantidad_muebles,
   .mat-column-valor_muebles,
   .mat-column-id_muebles
    {
-    font-size: small;
+    font-size: 0.7vw;
     color: #00335C;
     text-align: left;
   }
 
   .mat-mdc-row,
   .mat-mdc-header-row {
-    height: 30px !important;
+    height: 1vw !important;
     background-color: #f1f1f1;
   }
