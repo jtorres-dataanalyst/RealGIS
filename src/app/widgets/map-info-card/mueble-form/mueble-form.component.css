@@ -1,26 +1,15 @@
-.bar {
-    background-color: #ececec;
-    color: #00335C;
-    padding: 10px;
-    font-weight: bold;
-    text-align: center;
+.mat-column-nombre_mueble,
+.mat-column-estado_mueble,
+.mat-column-valor_mueble,
+.mat-column-foto_mueble
+ {
+  font-size: small;
+  color: #00335C;
+  text-align: left;
 }
 
-.drag {
-    cursor: move;
-    flex-grow: 1;
-    align-items: center;
-}
-
-.formMueble {
-    width: 200px;
-    display: flex;
-}
-
-.contentMueble {
-    background-color: white;
-    font-size: small;
-    color: #00335C;
-    padding: 10px;
-    text-align: center;
+.mat-mdc-row,
+.mat-mdc-header-row {
+  height: 30px !important;
+  background-color: #f1f1f1;
 }

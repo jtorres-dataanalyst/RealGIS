@@ -134,30 +134,6 @@ export class DemoViewComponent implements OnInit, AfterViewInit {
     });
   }    
 
-  // getPredio(id: any){
-  //   this.dbtablesService.selectPredios('predio_id', id).subscribe( data =>{ 
-  //     return data[0];
-  //   })
-  // }
-
-  // getPropietario(id: any){
-  //   this.dbtablesService.getPropietario(id).subscribe( data =>{
-  //     return data;
-  //   })
-  // }  
-
-  // getTipoInmueble(id: any){
-  //   this.dbtablesService.getTipoInmueble(id).subscribe( data =>{
-  //     return data;
-  //   })
-  // }    
-
-  // getMueblesInmueble(id: any){
-  //   this.dbtablesService.getMueblesInmueble(id).subscribe(data =>{
-  //     return data;
-  //   })
-  // }      
-
   // Error handling
   handleError(error: { error: { message: string; }; status: any; message: any; }) {
     let errorMessage = '';
@@ -176,10 +152,7 @@ export class DemoViewComponent implements OnInit, AfterViewInit {
     const predio = data[0]
     const mueblesPredio = data[3];
     //const newmueblesPredio_ = mueblesPredio.map((v: any) => ({...v, detalle_mueble: true}));
-    //console.log(newmueblesPredio_);
     const totalMuebles = mueblesPredio.reduce((accumulator: any, current: { cantidad_muebles: any; }) => accumulator + Number(current.cantidad_muebles), 0);
-    //console.log(data);
-
     const arrayPredio = {
       nombre: predio[0].predio_nombre,
       propietario: data[1].propietario, 
@@ -192,7 +165,6 @@ export class DemoViewComponent implements OnInit, AfterViewInit {
       total_muebles: totalMuebles,
       muebles: mueblesPredio      
     }
-    //console.log(arrayPredio);
     this.openDialog('DialogTC', this.tcForm, { top: '200px', left: '150px' }, arrayPredio)
   }  
 
@@ -200,6 +172,10 @@ export class DemoViewComponent implements OnInit, AfterViewInit {
     if (document.getElementById(id)) {
       this.dialog.getDialogById(id).close();
     }
+    if (document.getElementById('DialogDetalleMueble')) {
+      this.dialog.getDialogById('DialogDetalleMueble').close();
+    }    
+
     this.dialog.open(component, { id: id, autoFocus: false, hasBackdrop: false, position: position, data: data }).afterClosed().subscribe(() => {
       //console.log('Form is open')
     });

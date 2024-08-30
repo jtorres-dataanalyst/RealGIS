@@ -64,6 +64,9 @@ export class MapInfoCardComponent implements OnInit, OnDestroy {
   }    
 
   onClose() {
+    if (document.getElementById('DialogDetalleMueble')) {
+      this.dialog.getDialogById('DialogDetalleMueble').close();
+    }
     this.map.removeLayer(this.layer);
     this.map.fitBounds(this.bounds);
   }
@@ -71,13 +74,12 @@ export class MapInfoCardComponent implements OnInit, OnDestroy {
   openMuebleForm(idMuebles: any){
     const strArray = '('+ idMuebles +')';
     this.dbtablesService.detalleMuebles(strArray).subscribe(data => {
-      console.log(data);
       this.viewTCForm(data);
     });
   }
 
   viewTCForm(data: any[]){
-    this.openDialog('DialogDetalleMueble', this.muebleForm, { top: '200px', left: '150px' }, data)
+    this.openDialog('DialogDetalleMueble', this.muebleForm, { bottom: '420px', left: '570px' }, data)
   }    
 
   openDialog(id: string, component: ComponentType<unknown>, position?: {}, data?, afterClosed?) {    
@@ -85,7 +87,6 @@ export class MapInfoCardComponent implements OnInit, OnDestroy {
       this.dialog.getDialogById(id).close();
     }
     this.dialog.open(component, { id: id, autoFocus: false, hasBackdrop: false, position: position, data: data }).afterClosed().subscribe(() => {
-      //console.log('Form is open')
     });
   }  
 
