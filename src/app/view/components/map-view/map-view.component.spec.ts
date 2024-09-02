@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ViewMapComponent } from './map-view.component';
 
@@ -6,7 +6,7 @@ describe('ViewMapComponent', () => {
   let component: ViewMapComponent;
   let fixture: ComponentFixture<ViewMapComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ ViewMapComponent ]
     })

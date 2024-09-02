@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ModalRemoveComponent } from './modal-remove.component';
 
@@ -6,7 +6,7 @@ describe('ModalRemoveComponent', () => {
   let component: ModalRemoveComponent;
   let fixture: ComponentFixture<ModalRemoveComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ ModalRemoveComponent ]
     })

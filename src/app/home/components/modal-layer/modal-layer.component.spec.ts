@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ModalLayerComponent } from './modal-layer.component';
 
@@ -6,7 +6,7 @@ describe('ModalLayerComponent', () => {
   let component: ModalLayerComponent;
   let fixture: ComponentFixture<ModalLayerComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ ModalLayerComponent ]
     })

@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { AdmonActiveComponent } from './admon-active.component';
 
@@ -6,7 +6,7 @@ describe('AdmonActiveComponent', () => {
   let component: AdmonActiveComponent;
   let fixture: ComponentFixture<AdmonActiveComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ AdmonActiveComponent ]
     })
