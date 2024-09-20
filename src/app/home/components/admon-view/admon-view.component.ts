@@ -38,8 +38,7 @@ export class AdmonViewComponent {
   //this specifies the colums to display in tables
   columnsToDisplay = [ 'formulario_campo_nombre', 'formulario_captura_campo_valor', 'formulario_captura_campo_capturaencampo'];
   columnsToDisplayUnits = ['formulario_campo_nombre', 'formulario_captura_campo_valor'];
-  // digitalSelection = new SelectionModel(true, []);
-  // onSiteSelection = new SelectionModel(true, []);
+
 
   formDigitalData = new MatTableDataSource([]);
   formOnSiteData = new MatTableDataSource([]);
@@ -58,12 +57,7 @@ export class AdmonViewComponent {
   onSiteFields = ['29', '33', '42', '43', '44', '45', '46', '47', '48', '49', '56', '57', '58', '59', '60', '63']; //hardCoded
   observation = new FormGroup({});
 
-  // estado_calidad: string = 'Inconcluso'
-  // accesToken: any
-
   showFinalButton: boolean = false;
-  // digitalFinished: boolean = false;
-  // onSiteFinished: boolean = false;
 
   isFormReseted: boolean = false;
   constructor(
@@ -227,21 +221,7 @@ export class AdmonViewComponent {
     }
   }
 
-  // setSelectionApproval() {
-  //   this.formDigitalData.data.forEach(row => {
-  //     if (row.formulario_captura_campo_aprobado === true) {
-  //       this.digitalSelection.select(row)
-  //       this.observation.get(row.formulario_campo_nombre).disable()
-  //     }
-  //   });
 
-  //   this.formOnSiteData.data.forEach(row => {
-  //     if (row.formulario_captura_campo_aprobado === true) {
-  //       this.onSiteSelection.select(row)
-  //       this.observation.get(row.formulario_campo_nombre).disable()
-  //     }
-  //   })
-  // }
 
   toggleDigitalDataDisplay() {
     this.showDigitalData = !this.showDigitalData;
@@ -292,64 +272,6 @@ export class AdmonViewComponent {
     return selection.selected.some(obj => Object.values(obj).includes(formulario_campo_nombre));
   }
 
-  // async approveForm(formulario_captura_id, selection, data, buttonId) {
-  //   try {
-  //     data.data.forEach(async row => {
-  //       const hashRequest = await this.assetDataService.getFormularioCapturaCampo(row.formulario_captura_campo_id).toPromise();
-  //       const isFieldApproved = this.isFieldApproved(row.formulario_campo_nombre, selection);
-
-  //       hashRequest.formulario_captura_campo_aprobado = isFieldApproved
-  //       hashRequest.formulario_captura_campo_observacion = isFieldApproved ? '' : this.observation.get(row.formulario_campo_nombre).value;
-
-  //       this.assetDataService.updateFormularioCapturaCampo(row.formulario_captura_campo_id, hashRequest).subscribe();
-  //     })
-
-  //     const hashRequestFormularioCaptura = await this.assetService.getActive(formulario_captura_id).toPromise();
-
-  //     hashRequestFormularioCaptura.formulario_captura_usuario_cc = this.loginService.getuserId();
-  //     hashRequestFormularioCaptura.formulario_captura_fecha_calidad = new Date();
-
-  //     let campo: string;
-
-  //     if (selection === this.digitalSelection) {
-  //       campo = 'formulario_captura_apro_digital';
-  //       this.digitalFinished = true;
-  //     } else if (selection === this.onSiteSelection) {
-  //       campo = 'formulario_captura_apro_campo';
-  //       this.onSiteFinished = true;
-  //     }
-
-  //     const status = this.isAllSelected(selection, data) ? 'Aprobado' : 'Rechazado';
-  //     hashRequestFormularioCaptura[campo] = status;
-
-  //     if (status === 'Aprobado') {
-  //       if (campo === 'formulario_captura_apro_digital') {
-  //         if (hashRequestFormularioCaptura.formulario_captura_apro_campo === 'Aprobado') {
-  //           hashRequestFormularioCaptura.formulario_captura_estado_captura = 'Aprobado'
-  //         }
-  //       } else if (campo === 'formulario_captura_apro_campo') {
-  //         if (hashRequestFormularioCaptura.formulario_captura_apro_digital === 'Aprobado') {
-  //           hashRequestFormularioCaptura.formulario_captura_estado_captura = 'Aprobado'
-  //         }
-  //       }
-  //     } else {
-  //       hashRequestFormularioCaptura.formulario_captura_estado_captura = 'Rechazado'
-  //     }
-
-  //     this.assetService.updateActive(formulario_captura_id, hashRequestFormularioCaptura).subscribe(response => { console.log(response) })
-  //     this.estado_calidad = 'Exitoso'
-  //     this.showDigitalData = false;
-  //     this.showOnSiteData = false;
-  //     const button = document.getElementById(buttonId)
-  //     button.className = 'disabled'
-  //     this.showFinalButton = true
-
-  //   } catch (error) {
-  //     this.estado_calidad = 'Fallido'
-  //   }
-  //   this.highlightItem?.remove();
-
-  // }
 
   onPageChangeUnitsTable(event) {
     this.formUnitsData.data = this.unitsArray[event.pageIndex]
@@ -372,11 +294,6 @@ export class AdmonViewComponent {
     this.observation.reset();
     this.observation.enable();
     this.highlightItem?.remove();
-    // this.digitalSelection.clear();
-    // this.onSiteSelection.clear();
-    // this.digitalFinished = false;
-    // this.onSiteFinished = false;
-    // this.showFinalButton = false;
     this.paginator.toArray().map(x => x.pageIndex = 0);
     this.isFormReseted = true;
   }

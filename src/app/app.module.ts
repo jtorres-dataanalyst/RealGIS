@@ -12,29 +12,28 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { getSpanishPaginatorIntl } from './spanish_paginator';
 import { MatPaginatorIntl } from '@angular/material/paginator';
 
-
 const routes: Routes = [
-    {
-        path: '',
-        component: HomeComponent
-    }
+  {
+    path: '',
+    component: HomeComponent
+  }
 ];
 
 @NgModule({
-    declarations: [
-        AppComponent
-    ],
-    imports: [
-        BrowserModule,
-        HomeModule,
-        RouterModule.forRoot(routes),
-        ReactiveFormsModule,
-        BrowserAnimationsModule,
-    ],
-    exports: [
-        MatSnackBarModule
-    ],
-    providers: [MatSnackBarModule, { provide: MatPaginatorIntl, useValue: getSpanishPaginatorIntl() }],
-    bootstrap: [AppComponent]
+  declarations: [
+    AppComponent
+  ],
+  imports: [
+    BrowserModule,
+    HomeModule,
+    RouterModule.forRoot(routes),
+    ReactiveFormsModule,
+    BrowserAnimationsModule,
+    MatSnackBarModule  
+  ],
+  providers: [
+    { provide: MatPaginatorIntl, useFactory: getSpanishPaginatorIntl } 
+  ],
+  bootstrap: [AppComponent]
 })
 export class AppModule { }
