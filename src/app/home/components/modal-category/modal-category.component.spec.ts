@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ModalCategoryComponent } from './modal-category.component';
 
@@ -6,7 +6,7 @@ describe('ModalCategoryComponent', () => {
   let component: ModalCategoryComponent;
   let fixture: ComponentFixture<ModalCategoryComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ ModalCategoryComponent ]
     })
