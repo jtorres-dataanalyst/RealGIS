@@ -29,7 +29,7 @@ import { DownloadBdComponent } from 'src/app/widgets/download-bd/download-bd.com
 })
 
 export class HeaderComponent {
-  @Output() sidenavOpen = new EventEmitter();;
+  @Output() sidenavOpen = new EventEmitter();
 
   legendView: boolean = false;
   projectEnvironment = environment;
