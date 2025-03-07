@@ -142,8 +142,10 @@
           <img *ngIf="data.dias_mora != '1-30'" class="imgGaveta" src="assets/img/SVG/gaveta_1.svg">
           <img *ngIf="data.dias_mora === '31-60'" class="imgGaveta" src="assets/img/SVG/gaveta_naranja.svg">
           <img *ngIf="data.dias_mora != '31-60'" class="imgGaveta" src="assets/img/SVG/gaveta_2.svg">
-          <img *ngIf="data.dias_mora === '61-90'" class="imgGaveta" src="assets/img/SVG/gaveta_roja.svg">
-          <img *ngIf="data.dias_mora != '61-90'" class="imgGaveta" src="assets/img/SVG/gaveta_3.svg">                                  
+          <img *ngIf="data.dias_mora === '61-90' 
+            || data.dias_mora === '91-120' || data.dias_mora === '121-150' || data.dias_mora === '151-180'"  class="imgGaveta" src="assets/img/SVG/gaveta_roja.svg">
+          <img *ngIf="data.dias_mora != '61-90' 
+            && data.dias_mora != '91-120' && data.dias_mora != '121-150' && data.dias_mora != '151-180'" class="imgGaveta" src="assets/img/SVG/gaveta_3.svg">                                  
         </mat-grid-tile>  
       </mat-grid-list>            
 
