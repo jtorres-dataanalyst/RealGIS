@@ -2,7 +2,7 @@ export const environment = {
   production: true,
   apiUrl: "https://www.realidad5.com/realgisriohachamain/rest", // Riohacha prod: https://www.realidad5.com/realgisriohachamain/rest des: http://10.0.12.10:8080/REAL_GIS_DESJava/rest
   project: "Banistmo",
-  login: true,
+  login: false,
   version: "4.0.1", //Migrated to angular v15
   portalUrl: "https://gisrealidad5.com/portal/",
   mapId: "1919eb9d42b449a393250522d92436e5", //Riohacha des : 87272f6174924f84bfb3055f91edf353 prod: e63bf18a40c948dc8a49ab7cd6d4641e  
