@@ -57,9 +57,9 @@ export class DemoViewComponent implements OnInit, AfterViewInit {
   constructor(
     protected demoService: DemoService,
     private http: HttpClient, private dbtablesService: DbtablesService, protected dialog: MatDialog) {
-    //this.baseurl_wms = 'http://50.16.106.18:8080/geoserver/prueba_realasset/wms'; 
-    //this.baseurl_wfs = 'http://50.16.106.18:8080/geoserver/prueba_realasset/wfs';
     //this.baseurl_wfs = 'http://50.16.106.18:8080/geoserver/ows?service=wfs&version=1.1.0'
+    //this.baseurl_wfs = 'http://44.216.10.198:8080/geoserver/ows?service=wfs&version=1.1.0'
+    //this.baseurl_wfs = 'http://54.165.183.118:8080/geoserver/ows?service=wfs&version=1.1.0'
     this.baseurl_wfs = 'https://www.realidad5.com/geoserver/ows?service=wfs&version=1.1.0'
   }
 
@@ -82,7 +82,8 @@ export class DemoViewComponent implements OnInit, AfterViewInit {
   }
 
   private addLayers() {
-    this.getDataLayer().subscribe(data =>{  
+    this.getDataLayer()
+    .subscribe(data =>{  
       var dataLayer = L.geoJSON(data, {
         // onEachFeature: function (f, l) {
         //   l.bindPopup('<pre>'+JSON.stringify(f.properties,null,' ').replace(/[\{\}"]/g,'')+'</pre>')
@@ -90,10 +91,11 @@ export class DemoViewComponent implements OnInit, AfterViewInit {
       })
       .on({
         click: (e) => {
+          console.log(e);
           this.id = e.layer.feature.properties.predio_id;
           this.location = e.latlng;  
           this.loadData(this.id);
-          this.map.setView(e.latlng, 16, {
+          this.map.setView(this.location, 16, {
               'animate': true
           })
           //console.log(e);
@@ -121,7 +123,7 @@ export class DemoViewComponent implements OnInit, AfterViewInit {
   // HttpClient API get() method => Fetch data layer
   getDataLayer(): Observable<any> {
     let headers = this.headers;
-    return this.http.get<any>(this.baseurl_wfs + '&request=GetFeature&typeName=ubicacion_predio&outputFormat=application/json', {headers})
+    return this.http.get<any>(this.baseurl_wfs + '&request=GetFeature&typeName=ubicacionpredio&outputFormat=application/json', {headers})
     .pipe(
       retry(1),
       catchError(this.handleError)

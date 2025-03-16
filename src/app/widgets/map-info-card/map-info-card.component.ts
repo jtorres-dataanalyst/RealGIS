@@ -21,11 +21,12 @@ export class MapInfoCardComponent implements OnInit, OnDestroy {
   muebleForm: ComponentType<any> = MuebleFormComponent;
   isMinimized: boolean = false;
   isDownload: boolean = false;
+  muebles = {};
+  image: any;
+
   private map = this.demoService.getMap();
   private layer = this.demoService.getLayer();
   private bounds = this.demoService.getBounds();
-  muebles = {};
-  image: any;
 
   @ViewChild('formTC') formTC!: ElementRef;
 
