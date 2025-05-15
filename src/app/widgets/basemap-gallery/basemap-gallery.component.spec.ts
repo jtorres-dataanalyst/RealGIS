@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { BasemapGalleryComponent } from './basemap-gallery.component';
 
 describe('BasemapGalleryComponent', () => {

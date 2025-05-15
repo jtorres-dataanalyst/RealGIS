@@ -22,7 +22,7 @@
             "outputPath": "dist/realgis",
             "index": "src/index.html",
             "main": "src/main.ts",
-            "polyfills": "src/polyfills.ts",
+            "polyfills": [ "zone.js" ],
             "tsConfig": "tsconfig.app.json",
             "assets": [
               "src/favicon.ico",
@@ -44,12 +44,6 @@
           },
           "configurations": {
             "production": {
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.prod.ts"
-                }
-              ],
               "optimization": true,
               "outputHashing": "all",
               "sourceMap": false,
@@ -313,48 +307,51 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "realgis:build"
+            "buildTarget": "realgis:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "realgis:build:production"
+              "buildTarget": "realgis:build:production"
             },
             "cali": {
-              "browserTarget": "realgis:build:cali"
+              "buildTarget": "realgis:build:cali"
             },
             "jamundi": {
-              "browserTarget": "realgis:build:jamundi"
+              "buildTarget": "realgis:build:jamundi"
             },
             "ibague": {
-              "browserTarget": "realgis:build:ibague"
+              "buildTarget": "realgis:build:ibague"
             },
             "sabaneta": {
-              "browserTarget": "realgis:build:sabaneta"
+              "buildTarget": "realgis:build:sabaneta"
             },
             "barrancabermeja": {
-              "browserTarget": "realgis:build:barrancabermeja"
+              "buildTarget": "realgis:build:barrancabermeja"
             },
             "calima": {
-              "browserTarget": "realgis:build:calima"
+              "buildTarget": "realgis:build:calima"
             },
             "sanluis": {
-              "browserTarget": "realgis:build:sanluis"
+              "buildTarget": "realgis:build:sanluis"
             },
             "arboletes": {
-              "browserTarget": "realgis:build:arboletes"
-            },"cch": {
-              "browserTarget": "realgis:build:cch"
-            },"riohacha": {
-              "browserTarget": "realgis:build:riohacha"
-            },"villavicencio": {
-              "browserTarget": "realgis:build:villavicencio"
+              "buildTarget": "realgis:build:arboletes"
+            },
+            "cch": {
+              "buildTarget": "realgis:build:cch"
+            },
+            "riohacha": {
+              "buildTarget": "realgis:build:riohacha"
+            },
+            "villavicencio": {
+              "buildTarget": "realgis:build:villavicencio"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "realgis:build"
+            "buildTarget": "realgis:build"
           }
         },
         "test": {
@@ -388,6 +385,6 @@
           }
         }
       }
-    }},
-  "defaultProject": "realgis"
+    }
+  }
 }

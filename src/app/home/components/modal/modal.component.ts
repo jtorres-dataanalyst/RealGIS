@@ -2,7 +2,6 @@ import { Component, OnInit, Inject, Injectable } from "@angular/core";
 import {
   MatDialogRef,
   MAT_DIALOG_DATA,
-  MatDialog,
 } from "@angular/material/dialog";
 import { ActiveService } from "../../../view/services/active.service";
 import { FormService } from "../../services/forms/form.service";
@@ -63,20 +62,29 @@ export class ModalComponent implements OnInit {
     }
   }
 
-  ngOnInit() {}
+  ngOnInit() { }
 
   public closeMe() {
     this.dialogRef.close();
   }
+  //this is used to retrieve the current date in YYYY-MM-DD format
+  getCurrentDate() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = ('0' + (now.getMonth() + 1)).slice(-2);
+    const day = ('0' + now.getDate()).slice(-2);
+    const currentDate = year + '-' + month + '-' + day;
+    return currentDate;
+  }
 
   getFields() {
     this.fieldFormService.getFieldForm({ formulario_id: this.formId }).subscribe((dataField: {}) => {
-        this.fields = dataField["SDTFormularioid"];
-        dataField["SDTFormularioid"].forEach((element) => {
-          this.formcapId.push(element["formulario_campo_id"]);
-        });
-        this.getTypes();
+      this.fields = dataField["SDTFormularioid"];
+      dataField["SDTFormularioid"].forEach((element) => {
+        this.formcapId.push(element["formulario_campo_id"]);
       });
+      this.getTypes();
+    });
   }
 
   getTypes() {
@@ -112,20 +120,20 @@ export class ModalComponent implements OnInit {
           }
           this.fields[index].type = typeconvert;
         }
-      } 
+      }
     });
   }
 
-getOptionsField(id): string[]{
-  var options = [];
-this.fieldFormService.getOptions(id).subscribe((data: []) => {
-  data.forEach(element => {
-    options[element["formulario_campo_opcion_orden"]] = element["formulario_campo_opcion_valor"];
-  });
-  
-});
-return options;
-}
+  getOptionsField(id): string[] {
+    var options = [];
+    this.fieldFormService.getOptions(id).subscribe((data: []) => {
+      data.forEach(element => {
+        options[element["formulario_campo_opcion_orden"]] = element["formulario_campo_opcion_valor"];
+      });
+
+    });
+    return options;
+  }
 
   public createActive() {
     const activeDetails = {
@@ -136,7 +144,7 @@ return options;
       formulario_captura_y: this.posY,
       formulario_captura_altitud: "2600", //De donde obtener la altitud?
       formulario_captura_estado: 1, //Estado?
-      formulario_captura_fecha: this.getDate(),
+      formulario_captura_fecha: this.getCurrentDate(),
       formulario_id: this.formId,
       usuario_realgisId: this.usuarioId, //Usuario login   
     };
@@ -160,22 +168,4 @@ return options;
     }
   }
 
-  public getDate() {
-    var today = new Date();
-    var dd = today.getDate();
-    var mm = today.getMonth() + 1;
-    var yyyy = today.getFullYear();
-
-    dd = this.addZero(dd);
-    mm = this.addZero(mm);
-
-    return yyyy + "-" + mm + "-" + dd;
-  }
-
-  addZero(i) {
-    if (i < 10) {
-      i = "0" + i;
-    }
-    return i;
-  }
 }

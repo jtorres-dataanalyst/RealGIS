@@ -1,16 +1,30 @@
-.bar{
+.bar {
     color: white;
     font-size: medium;
     display: flex;
-    height: 30px;
+    height: 35px;
     align-items: center;
     cursor: move;
+    background-color: #264b84;
 }
 
-.closeButton{
-    position: relative;
+.closeButton {
     margin-left: auto;
-    bottom: 23%;
-    width: 25px;
-    height: 25px;
+    padding-right: 0%;
+}
+
+/* bigger icon exceeds mat-icon container */
+.icon { 
+    height: 24px;
+    width: 24px;
+}
+
+.mat-mdc-icon-button {
+    --mat-mdc-button-persistent-ripple-color: transparent;
+    --mat-mdc-button-ripple-color: transparent;
+}
+
+.barIcon {
+    margin-left: 5px;
+    margin-right: 10px;
 }

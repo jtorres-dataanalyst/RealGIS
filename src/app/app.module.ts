@@ -7,15 +7,15 @@ import { HomeModule } from './home/home.module';
 import { AppComponent } from './app.component';
 import { HomeComponent } from './home/components/home/home.component';
 import { ReactiveFormsModule } from '@angular/forms';
-import {MatSnackBarModule} from '@angular/material/snack-bar';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 
 const routes: Routes = [
-  {
-      path: '',
-      component: HomeComponent
-  }
+    {
+        path: '',
+        component: HomeComponent
+    }
 ];
 
 @NgModule({

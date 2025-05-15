@@ -16,15 +16,10 @@ export class AddLayerComponent implements OnInit {
   uploadStatus: string;
   portalUrl = environment.portalUrl;
 
-  constructor(protected mapService: MapService) {}
+  constructor(protected mapService: MapService) { }
 
-  ngOnInit(): void {
-    document
-      .getElementById('DialogAddLayer')
-      .setAttribute(
-        'style',
-        'transform: none;padding: 0px;height: auto;width: auto;position: absolute;left: 1%;top: 50%;'
-      );
+  ngOnInit(){
+    console.log(this.portalUrl + 'sharing/rest/content/features/generate')
   }
 
   uploadFile(e) {
@@ -69,7 +64,7 @@ export class AddLayerComponent implements OnInit {
     var formData = new FormData();
     var file = e.target.files[0];
     formData.append('file', file);
-    esriRequest(this.portalUrl + 'sharing/rest/content/features/generate', {
+    esriRequest('https://www.arcgis.com/sharing/rest/content/features/generate', {
       query: myContent,
       body: formData,
       responseType: 'json',

@@ -1,7 +1,7 @@
 ﻿<krpano>
 
 	<!-- Version 1.17 Round Design -->
-
+	<!-- propety bgcolor changes the color of the bar, instead of # use 0x DS -->
 	<skin_settings layout_width="100%"
 	               layout_maxwidth.normal="900"
 	               layout_maxwidth.mobile=""
@@ -14,8 +14,8 @@
 	               controlbar_offset_closed="-40"
 	               controlbar_overlap.normal="7"
 	               controlbar_overlap.mobile="2"
-	               design_skin_images="vtourskin.png"
-	               design_bgcolor="0x000000"
+	               design_skin_images="vtourskin_light.png"
+	               design_bgcolor="0x686868"
 	               design_bgalpha="0.5"
 	               design_bgborder="0 0xFFFFFF 1.0"
 	               design_bgroundedge.normal="9"

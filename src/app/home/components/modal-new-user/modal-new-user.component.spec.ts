@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { ModalNewUserComponent } from './modal-new-user.component';
 
 describe('ModalNewUserComponent', () => {

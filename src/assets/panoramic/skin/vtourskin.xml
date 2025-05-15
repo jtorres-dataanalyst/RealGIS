@@ -2,7 +2,7 @@
 
 	<!-- krpano 1.19.pr14 - Virtual Tour Skin -->
 
-
+	
 	<!-- skin settings (can be overridden in the tour.xml) -->
 	<skin_settings maps="false"
 	               maps_type="google"
@@ -308,9 +308,9 @@
 
 
 <!-- style Buttons tools Image -->
-<style name="download-style" url="download.png" />
-<style name="measurePol-style" url="mpoly.png" />
-<style name="measureLin-style" url="mline.png" />
+<style name="download-style" url="download.svg" />
+<style name="measurePol-style" url="mpoly.svg" />
+<style name="measureLin-style" url="mline.svg" />
 
 	<!-- skin layout -->
 	<layer name="skin_layer" keep="true" type="container" align="top" width="get:skin_settings.layout_width" maxwidth="get:skin_settings.layout_maxwidth" height="100%" maskchildren="true" visible="false" bgcapture="false" zorder="1">
@@ -363,9 +363,9 @@
 					<!-- <layer name="skin_btn_in"    style="skin_base|skin_glow" crop="0|320|64|64"  align="center"      x="+0"  y="0"  scale="0.5" ondown2="set(fov_moveforce,-1);"     onup2="set(fov_moveforce,0);" /> 
 					<layer name="skin_btn_out"   style="skin_base|skin_glow" crop="64|320|64|64" align="center"      x="+30" y="0"  scale="0.5" ondown2="set(fov_moveforce,+1);"     onup2="set(fov_moveforce,0);" /> -->
 				</layer>
-				<layer name="skin_btn_download"  style="download-style|skin_glow"  align="center"       x="-60"   y="0"  scale="0.7" onclick="makescreenshot();" />
-				<layer name="skin_btn_measurePol"  style="measurePol-style|skin_glow"  align="center"       x="-20"   y="0"  scale="0.7" onclick="js(measurePolygon());" />
-				<layer name="skin_btn_measureLin"  style="measureLin-style|skin_glow"  align="center"       x="20"   y="0"  scale="0.7" onclick="js(measureLine());" />
+				<layer name="skin_btn_download"  style="download-style|skin_glow"  align="center"       x="-80"   y="0"  scale="0.15" onclick="makescreenshot();" />
+				<layer name="skin_btn_measurePol"  style="measurePol-style|skin_glow"  align="center"       x="-30"   y="0"  scale="0.17" onclick="js(measurePolygon());" />
+				<layer name="skin_btn_measureLin"  style="measureLin-style|skin_glow"  align="center"       x="20"   y="0"  scale="0.12" onclick="js(measureLine());" />
 				<!-- <layer name="skin_btn_vr"        style="skin_base|skin_glow" crop="0|0|80|64"    align="center"      x="+146" y="0"  scale="0.5" onclick="webvr.enterVR();" visible="false" /> -->
 				<layer name="skin_btn_fs"        style="skin_base|skin_glow" crop="0|576|64|64"  align="right"       x="90"   y="0"  scale="0.5" onclick="switch(fullscreen);" devices="fullscreensupport" />
 				<layer name="skin_btn_hide"      style="skin_base|skin_glow" crop="0|448|64|64"  align="right"       x="50"   y="0"  scale="0.5" onclick="skin_hideskin()" />
@@ -530,7 +530,7 @@
 		set(layer[skin_layer].visible, true);
 	</action>
 
-
+	
 	<action name="skin_addthumbs" scope="local">
 		if(skin_settings.thumbs == false,
 			set(layer[skin_btn_thumbs].visible,false);
@@ -772,12 +772,12 @@
 		);
 	</action>
 
-
+	<!-- here we acces the images date variable passed from angular panoramic-view.component, the variable is shown above the krpanobar DS -->
 	<action name="skin_update_scene_infos" scope="local">
 		if(xml.scene !== null AND scene[get(xml.scene)].index GE 0,
 
 			if(skin_settings.title,
-				if(global.title, calc(layer[skin_title].html, global.title + ' - ' + scene[get(xml.scene)].title); , copy(layer[skin_title].html, scene[get(xml.scene)].title ); );
+				if(global.title, calc(layer[skin_title].html, global.title +scene[get(xml.scene)].title + ' - ' + $myKrpVar); , copy(layer[skin_title].html, scene[get(xml.scene)].title ); );
 				delayedcall(0.1, set(layer[skin_title].visible,true) );
 			);
 

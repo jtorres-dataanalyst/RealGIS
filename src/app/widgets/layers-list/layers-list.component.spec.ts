@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { LayersListComponent } from './layers-list.component';
 
 describe('LayersListComponent', () => {

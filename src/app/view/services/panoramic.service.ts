@@ -156,61 +156,61 @@ export class PanoramicService {
 
   //Crea los hotspots en el tour de los activos creados
   addPoints(dialog, ModalRemoveComponent) {
-    // var filter = {
-    //   "formulario_id": this.mapService.getCurrentFormId()
-    // }
-    // this.activeService.getActivesFilter(filter).subscribe((data: {}) => {
-    //   var panoramic = this.panoramic;
-    //   Object.entries(data["SDTFormularioCapturaFiltro"]).forEach(function ([key, val]) {
-    //     var scene = panoramic.get("scene[get(xml.scene)]");
-    //     if (scene) {
-    //       if (scene.name == val["formulario_captura_scene"]) {
-    //         panoramic.call(
-    //           "addhotspot( hs_" + val["formulario_captura_id"] + ");"
-    //         );
-    //         panoramic.set(
-    //           "hotspot[ hs_" + val["formulario_captura_id"] + "].url",
-    //           "./assets/img/property.png"
-    //         );
-    //         panoramic.call(
-    //           "set(hotspot[ hs_" +
-    //           val["formulario_captura_id"] +
-    //           "].atv," +
-    //           val["formulario_captura_y"] +
-    //           ");"
-    //         );
-    //         panoramic.call(
-    //           "set(hotspot[ hs_" +
-    //           val["formulario_captura_id"] +
-    //           "].ath, " +
-    //           val["formulario_captura_x"] +
-    //           ");"
-    //         );
-    //         panoramic.call(
-    //           "hotspot[ hs_" +
-    //           val["formulario_captura_id"] +
-    //           "].loadstyle('hotspot_ani_white');"
-    //         );
-    //         panoramic.set(
-    //           "hotspot[ hs_" + val["formulario_captura_id"] + "].onclick",
-    //           function () {
-    //             dialog.open(ModalRemoveComponent, {
-    //               autoFocus: false,
-    //               data: {
-    //                 id: val["formulario_captura_id"],
-    //                 name: val["formulario_captura_nombre"],
-    //                 lat: val["formulario_captura_latitud"],
-    //                 lng: val["formulario_captura_longitud"],
-    //                 hash: val["gx_md5_hash"],
-    //               },
-    //             });
-    //           }.bind(this)
-    //         );
-    //       }
-    //     }
+    var filter = {
+      "formulario_id": this.mapService.getCurrentFormId()
+    }
+    this.activeService.getActivesFilter(filter).subscribe((data: {}) => {
+      var panoramic = this.panoramic;
+      Object.entries(data["SDTFormularioCapturaFiltro"]).forEach(function ([key, val]) {
+        var scene = panoramic.get("scene[get(xml.scene)]");
+        if (scene) {
+          if (scene.name == val["formulario_captura_scene"]) {
+            panoramic.call(
+              "addhotspot( hs_" + val["formulario_captura_id"] + ");"
+            );
+            panoramic.set(
+              "hotspot[ hs_" + val["formulario_captura_id"] + "].url",
+              "./assets/img/property.png"
+            );
+            panoramic.call(
+              "set(hotspot[ hs_" +
+              val["formulario_captura_id"] +
+              "].atv," +
+              val["formulario_captura_y"] +
+              ");"
+            );
+            panoramic.call(
+              "set(hotspot[ hs_" +
+              val["formulario_captura_id"] +
+              "].ath, " +
+              val["formulario_captura_x"] +
+              ");"
+            );
+            panoramic.call(
+              "hotspot[ hs_" +
+              val["formulario_captura_id"] +
+              "].loadstyle('hotspot_ani_white');"
+            );
+            panoramic.set(
+              "hotspot[ hs_" + val["formulario_captura_id"] + "].onclick",
+              function () {
+                dialog.open(ModalRemoveComponent, {
+                  autoFocus: false,
+                  data: {
+                    id: val["formulario_captura_id"],
+                    name: val["formulario_captura_nombre"],
+                    lat: val["formulario_captura_latitud"],
+                    lng: val["formulario_captura_longitud"],
+                    hash: val["gx_md5_hash"],
+                  },
+                });
+              }.bind(this)
+            );
+          }
+        }
 
-    //   });
-    // });
+      });
+    });
   }
 
   deleteHotspot(id) {

@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { AddLayerComponent } from './add-layer.component';
 
 describe('AddCapaComponent', () => {

@@ -1,16 +1,13 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
-import { FlexLayoutModule } from "@angular/flex-layout";
-import {MatIconModule} from '@angular/material/icon';
-import {MatButtonModule} from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
 import { HomeComponent } from "./components/home/home.component";
 import { HeaderComponent } from "./components/header/header.component";
 import { SidebarComponent } from "./components/sidebar/sidebar.component";
 import { FooterComponent } from "./components/footer/footer.component";
-import { AssetsComponent } from "./components/assets/assets.component";
 import { ModalComponent } from "./components/modal/modal.component";
 import { MaterialModule } from "../material/material.module";
 import { ViewModule } from "../view/view.module";
@@ -26,18 +23,20 @@ import { LoginComponent } from './components/login/login.component';
 import { FilterComponent } from './components/filter/filter.component';
 import { MatTableModule } from "@angular/material/table";
 import { MatPaginatorModule } from "@angular/material/paginator";
-import {MatDatepickerModule} from '@angular/material/datepicker';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatSlideToggleModule } from "@angular/material/slide-toggle";
-import {MatProgressBarModule} from '@angular/material/progress-bar';
-import {MatTreeModule} from '@angular/material/tree';
-import {MatTooltipModule} from '@angular/material/tooltip';
-import {MatCheckboxModule} from '@angular/material/checkbox';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatTreeModule } from '@angular/material/tree';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { ModalFormUserComponent } from './components/modal-form-user/modal-form-user.component';
-import {MatTabsModule} from '@angular/material/tabs';
+import { MatTabsModule } from '@angular/material/tabs';
 import { ModalNewUserComponent } from './components/modal-new-user/modal-new-user.component';
 import { ConfirmDialogComponent } from "./components/confirm-dialog/confirm-dialog.component";
-import { CloseButtonComponent } from './components/close-button/close-button.component';
+import { AngularSplitModule } from 'angular-split';
+import { ScrollingModule } from '@angular/cdk/scrolling';
+
 
 
 @NgModule({
@@ -46,7 +45,6 @@ import { CloseButtonComponent } from './components/close-button/close-button.com
         HeaderComponent,
         SidebarComponent,
         FooterComponent,
-        AssetsComponent,
         ModalComponent,
         ModalRemoveComponent,
         ModalLayerComponent,
@@ -61,12 +59,10 @@ import { CloseButtonComponent } from './components/close-button/close-button.com
         ModalFormUserComponent,
         ModalNewUserComponent,
         ConfirmDialogComponent,
-        CloseButtonComponent
     ],
     imports: [
         CommonModule,
         BrowserAnimationsModule,
-        FlexLayoutModule,
         MaterialModule,
         FormsModule,
         MatIconModule,
@@ -77,11 +73,13 @@ import { CloseButtonComponent } from './components/close-button/close-button.com
         MatDatepickerModule,
         MatNativeDateModule,
         MatSlideToggleModule,
-       MatProgressBarModule,
+        MatProgressBarModule,
         MatTreeModule,
         MatTooltipModule,
         MatTabsModule,
-        MatCheckboxModule
+        MatCheckboxModule,
+        AngularSplitModule,
+        ScrollingModule
     ]
 })
-export class HomeModule {}
+export class HomeModule { }
