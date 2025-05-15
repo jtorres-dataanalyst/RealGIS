@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { HomeComponent } from '../home/home.component';
-import { environment } from 'src/environments/environment';
 
 
 @Component({
@@ -10,11 +9,9 @@ import { environment } from 'src/environments/environment';
 })
 export class FooterComponent implements OnInit {
 
-  date: string
-
   constructor(
     public homeComponent: HomeComponent,
-  ) {this.date = environment.imagesDate}
+  ) { }
 
   ngOnInit() {
   }

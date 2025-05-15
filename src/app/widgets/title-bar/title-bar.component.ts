@@ -1,5 +1,5 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { MatDialog, MatDialogConfig } from "@angular/material/dialog";
+import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
   selector: 'app-title-bar',
@@ -9,17 +9,16 @@ import { MatDialog, MatDialogConfig } from "@angular/material/dialog";
 export class TitleBarComponent implements OnInit {
   @Input() title: string;
   @Input() icon: string;
-  @Input() styleBar: string;
 
-  constructor(protected dialog: MatDialog) {
-    
-   }
+  constructor(
+    public dialogRef: MatDialogRef<any>,) {
+  }
 
   ngOnInit(): void {
   }
 
-  closeDialog(){
-    this.dialog.closeAll();    
+  closeDialog() {
+    this.dialogRef.close();
   }
 
 }

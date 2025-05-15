@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { HomeBarComponent } from './home-bar.component';
 
 describe('HomeBarComponent', () => {

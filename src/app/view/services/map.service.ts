@@ -25,8 +25,12 @@ export class MapService {
   mapView: MapView;
   highlight: any;
   sceneActiveStart: any;
-  view: any;
   layer: any;
+  lastHlookAt: number;
+  newScene: boolean = false;
+  showPano: boolean = false;
+  currentScene: any;
+  view: any
 
   constructor(
     private activeService: ActiveService,
@@ -40,53 +44,90 @@ export class MapService {
     return this.mapView;
   }
 
-  addMarkers(krpano) {
-    this.createLayerMarkers(krpano);
-  }
-
-  sceneActive(krpano) {
-    let setMarkerActive = () => {
-      let active = krpano.get('scene[get(xml.scene)].name');
+  activeScene(krpano) {
+    let setActiveMarker = () => {
+      this.currentScene = krpano.get('scene[get(xml.scene)].name');
       let query = this.layer.createQuery();
-      query.where = `scene ='${active}'`;
+      query.where = `LOWER(scene) ='${this.currentScene}'`;
       this.layer.queryFeatures(query)
         .then(function (response) {
           if (response) {
-            // este if remueve el highlight inmediatamente anterior
-            if (this.highlight) {
-              this.highlight.remove();
-            }
-            let featureSceneActive = response.features[0].geometry;
-            this.mapView.goTo(featureSceneActive); // aca se pasa la geometria del punto
-            this.mapView.zoom = 20;
-            this.highlight = this.view.highlight(response.features[0].attributes.fid); // aca se pasa el fid del punto
+            this.newScene = true;
+            let activeMarker = response.features[0].geometry;
+
+            this.getHorizontalDirection(krpano, activeMarker);
+
+            this.mapView.goTo(activeMarker); // aca se pasa la geometria del punto --DS
+            this.mapView.zoom = 19;
           }
         }.bind(this)
         );
     };
-    krpano.set('events.onnewscene', setMarkerActive);
+    krpano.set('events.onnewscene', setActiveMarker);
   }
 
+  drawMarker(feature, hlookat) {
+    this.mapView.graphics.removeAll()
+    const symbol = {
+      type: "picture-marker",
+      url: "assets/img/SVG/RealGISicon_compass.svg",
+      width: 32,
+      height: 32,
+      angle: hlookat
+    };
 
-  createLayerMarkers(krpano) {
-    const groups = this.mapView.layerViews as any; //retorna los grupos dentro del mapa
-    let group
+    let directionGraphic = new Graphic({
+      geometry: feature,
+      //@ts-ignore
+      symbol: symbol,
+    });
 
-    //busca el grupo del HotSpot
-    groups.items.map(item =>{
-      if (item.layer.title.includes("HotSpot")) {
-        group = item
+    this.mapView.graphics.add(directionGraphic);
+    this.newScene = false;
+    this.lastHlookAt = hlookat;
+  }
+
+  getHorizontalDirection(krpano, feature) {
+
+    let viewChange = () => {
+
+      // this line is mandatory to get values between 0 and 360 --DS
+      krpano.call("adjusthlookat(180)");
+
+      let hlookat: number = krpano.get('view.hlookat');
+      if (hlookat !== this.lastHlookAt || this.newScene) {
+        this.drawMarker(feature, hlookat);
+
       }
-    })
+    };
 
-    this.mapView.layerViews
-    this.view = group.layerViews.items[0]
-    this.layer = this.view.layer;
+    krpano.set('events.onviewchange', viewChange)
+  }
+
+  addMarkersLayer(krpano) {
+
+    this.layer = this.mapView.map.allLayers.find(function (layer) {
+      return layer.title.toLowerCase().includes('hotspot') && layer.type === 'feature';
+    });
+
+    this.layer.visible = true
     this.layer.outFields = ["*"];
-    this.view.visible = true;
 
-    this.sceneActive(krpano);
+    this.mapView.whenLayerView(this.layer).then(layerView => {
+      this.view = layerView
 
+    });
+    
+    this.layer
+      .when(() => {
+        return this.layer.queryExtent();
+      })
+      .then((response) => {
+        this.mapView.goTo(response.extent);
+      });
+    this.activeScene(krpano);
+
+    //this is simbology based on zoom level --DS
     reactiveUtils.when(() => this.mapView.stationary === true, () => {
       let radius: number;
 
@@ -107,6 +148,7 @@ export class MapService {
         };
         this.mapView.hitTest(event, opts).then((response) => {
           if (response.results.length) {
+            if (!this.showPano) { this.showPano = true; }
             const graphic = response.results[0].graphic;
             let sceneXml = graphic.attributes.xml_origen;
             let sceneName = graphic.attributes.scene;
@@ -120,64 +162,67 @@ export class MapService {
   }
 
   removeMarkers() {
-    this.view.visible = false
+    this.layer.visible = false;
+    this.newScene = false
+    this.mapView.graphics.removeAll();
+    this.showPano = false;
   }
 
-  // addActives() {
+  addActives() {
 
-  //   if (this.currentFormId != "") {
+    if (this.currentFormId != "") {
 
-  //     let activeSymbol = {
-  //       type: 'simple-marker',
-  //       color: 'yellow',
-  //       size: 12,
-  //       style: 'triangle',
-  //       outline: {
-  //         color: 'black',
-  //         width: 0.4,
-  //       },
-  //     };
+      let activeSymbol = {
+        type: 'simple-marker',
+        color: 'yellow',
+        size: 12,
+        style: 'triangle',
+        outline: {
+          color: 'black',
+          width: 0.4,
+        },
+      };
 
-  //     var filter = {
-  //       formulario_id: this.currentFormId,
-  //     };
+      var filter = {
+        formulario_id: this.currentFormId,
+      };
 
-  //     let activesSource = new Collection();
-  //     activesSource.removeAll();
-  //     this.activeService.getActivesFilter(filter).subscribe((data: {}) => {
-  //       Object.entries(data["SDTFormularioCapturaFiltro"]).forEach(
-  //         ([key, value]) => {
-  //           let marker = new Graphic({
-  //             geometry: new Point({
-  //               latitude: value["formulario_captura_latitud"],
-  //               longitude: value["formulario_captura_longitud"],
-  //             })
-  //           });
-  //           activesSource.add(marker);
-  //         }
-  //       );
-  //       let activesLayer = new FeatureLayer({
-  //         source: activesSource,
-  //         objectIdField: 'ObjectID',
-  //         geometryType: 'point',
+      let activesSource = new Collection();
+      activesSource.removeAll();
+      this.activeService.getActivesFilter(filter).subscribe((data: {}) => {
+        Object.entries(data["SDTFormularioCapturaFiltro"]).forEach(
+          ([key, value]) => {
+            let marker = new Graphic({
+              geometry: new Point({
+                latitude: value["formulario_captura_latitud"],
+                longitude: value["formulario_captura_longitud"],
+              })
+            });
+            activesSource.add(marker);
+          }
+        );
+        let activesLayer = new FeatureLayer({
+          source: activesSource,
+          objectIdField: 'ObjectID',
+          geometryType: 'point',
 
-  //         renderer: new SimpleRenderer({
-  //           symbol: activeSymbol,
-  //         }),
-  //         popupEnabled: false,
-  //         visible: true,
-  //         title: 'Activos',
-  //       });
-  //       this.mapView.map.layers.find(function (layer) {
-  //         if (layer.title === 'Activos') {
-  //           this.mapView.map.remove(layer);
-  //         }
-  //         return true
-  //       }.bind(this));
-  //       this.mapView.map.add(activesLayer);
-  //     });
-  //   }
-  // }
+          renderer: new SimpleRenderer({
+            symbol: activeSymbol,
+          }),
+          popupEnabled: false,
+          visible: true,
+          title: 'Activos',
+        });
+        this.mapView.map.layers.find(function (layer) {
+          if (layer.title === 'Activos') {
+            this.mapView.map.remove(layer);
+          }
+          return true
+        }.bind(this));
+        this.mapView.map.add(activesLayer);
+      });
+    }
+  }
 
   setCurrentCategory(category) {
     this.currentCategory = category;

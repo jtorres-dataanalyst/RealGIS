@@ -1,12 +1,17 @@
-.info{
+.info {
     display: flex;
     color: white;
 }
 
-.details{
+/* .details {
     padding-left: 10px;
+} */
+
+.map-footer {
+    display: flex;
+    justify-content: space-between;
 }
 
-.coordenadas{
+.coordenadas {
     color: white;
 }

@@ -1,12 +1,16 @@
 .full-width {
-    width: 100%;
-  }
+  width: 100%;
+}
 
-  td{
-    padding-right: 8px;
-  }
+td {
+  padding-right: 8px;
+}
 
-  tr{
-    display: block;
-  }
+tr {
+  display: block;
+}
 
+.close-button {
+  float: right;
+  z-index: 100;
+}

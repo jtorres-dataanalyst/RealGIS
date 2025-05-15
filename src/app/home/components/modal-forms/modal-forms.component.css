@@ -4,3 +4,7 @@
   width: 300px;
 }
 
+.close-button {
+  float: right;
+  z-index: 100;
+}

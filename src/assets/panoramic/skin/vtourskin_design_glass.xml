@@ -13,7 +13,7 @@
 	               controlbar_offset.mobile="12"
 	               controlbar_offset_closed="-40"
 	               controlbar_overlap="10"
-	               design_skin_images="vtourskin.png"
+	               design_skin_images="vtourskin_light.png"
 	               design_bgcolor="0xFFFFFF"
 	               design_bgalpha="0.25"
 	               design_bgborder="2 0xFFFFFF 0.1"
