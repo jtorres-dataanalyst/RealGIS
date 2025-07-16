@@ -1,0 +1,35 @@
+<app-title-bar [title]='"Busqueda por Coordenadas"' [icon]="'assets/img/SVG/searchIcon.svg'"></app-title-bar>
+<div id="divSearch" class="search">
+    
+    <form [formGroup]="coordsForm" (ngSubmit)="onSubmit()" class="form-container">
+        <mat-form-field appearance="outline" class="field-full">
+          <mat-label>Tipo de coordenadas</mat-label>
+          <mat-select formControlName="type" (selectionChange)="updateValidators()">
+            <mat-option value="geograficas">Geográficas (Lat/Lng)</mat-option>
+            <mat-option value="planas">Planas (X/Y)</mat-option>
+          </mat-select>
+        </mat-form-field>
+      
+        <mat-form-field appearance="outline" class="small-field">
+          <mat-label>{{ isGeographic ? 'Latitud' : 'Y (Norte)' }}</mat-label>
+          <input matInput type="number" formControlName="y">
+          <mat-error *ngIf="coordsForm.get('y')?.hasError('required')">Campo requerido</mat-error>
+          <mat-error *ngIf="coordsForm.get('y')?.hasError('min') || coordsForm.get('y')?.hasError('max')">
+            Valor fuera de rango
+          </mat-error>
+        </mat-form-field>
+      
+        <mat-form-field appearance="outline" class="small-field">
+          <mat-label>{{ isGeographic ? 'Longitud' : 'X (Este)' }}</mat-label>
+          <input matInput type="number" formControlName="x">
+          <mat-error *ngIf="coordsForm.get('x')?.hasError('required')">Campo requerido</mat-error>
+          <mat-error *ngIf="coordsForm.get('x')?.hasError('min') || coordsForm.get('x')?.hasError('max')">
+            Valor fuera de rango
+          </mat-error>
+        </mat-form-field>
+      
+        <button mat-raised-button type="submit" color="primary" [disabled]="coordsForm.invalid" class="custom-button">
+          Buscar
+        </button>
+      </form>
+</div>

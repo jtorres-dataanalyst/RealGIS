@@ -27,6 +27,11 @@
         *ngIf="projectEnvironment.modules.search && !homeComponent.activatedViewDashboard">
         <img class="icon" src="assets/img/SVG/searchIcon.svg" />
       </button>
+      <button mat-icon-button matTooltip="Busqueda por Coordenadas" class="widgetButton"
+        (click)="openDialog('DialogSearchCoordinates',searchCoordinates, position['bottomRight'])"
+        *ngIf="projectEnvironment.modules.searchCoordinates && !homeComponent.activatedViewDashboard">
+        <img class="icon" src="assets/img/SVG/geovisorIcon.svg" />
+      </button>      
       <button mat-icon-button matTooltip="Seleccionar" class="widgetButton"
         (click)="openDialog('DialogSelect',select, position['middleLeft'])"
         *ngIf="projectEnvironment.modules.select && !homeComponent.activatedViewDashboard">

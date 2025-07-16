@@ -15,6 +15,17 @@
         </mat-grid-list>
       </div> -->
       
-    </div>
+      <div #customPopup class="custom-popup">
+        <div class="popup-header">
+          <div class="popup-title">Ubicación</div>
+          <span class="close-btn" id="closePopup">&times;</span>
+        </div>
+        <div class="popup-content">
+          <b>Latitud:</b> {{coordinates.latitud}} <br> 
+          <b>Longitud:</b> {{coordinates.longitud}} <br>
+        </div>
+      </div>
+
+    <!-- <div #customPopup class="custom-popup"></div> -->
      <ng-template appDirectiveWidget></ng-template> 
      

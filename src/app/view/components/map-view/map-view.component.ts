@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ElementRef, ViewContainerRef } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, ViewContainerRef, NgZone } from '@angular/core';
 import esriConfig from '@arcgis/core/config';
 import MapView from '@arcgis/core/views/MapView';
 import WebMap from '@arcgis/core/WebMap';
@@ -13,6 +13,9 @@ import ScaleBar from '@arcgis/core/widgets/ScaleBar';
 import { environment } from "../../../../environments/environment";
 import { HomeBarComponent } from "../../../widgets/home-bar/home-bar.component";
 import { WidgetDirective } from "../../../widgets/directiva/directive-widget.directive";
+import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
+import SimpleMarkerSymbol from '@arcgis/core/symbols/SimpleMarkerSymbol';
+import Graphic from '@arcgis/core/Graphic';
 import WMSLayer from "@arcgis/core/layers/WMSLayer.js";
 
 @Component({
@@ -30,8 +33,16 @@ export class MapViewComponent implements OnInit {
   view360 = environment.modules.view360;
   apiKey = environment.apiKeyArcGIS;
   mapReady: boolean = false;
+  coordinates: any = {
+    latitud: 0,
+    longitud: 0
+  };
+
   @ViewChild('map', { static: true }) private mapViewEl!: ElementRef;
   @ViewChild(WidgetDirective, { static: true }) private appDirectiveWidget!: WidgetDirective;
+  @ViewChild('customPopup', { static: true }) private popupDiv!: ElementRef;
+  graphicsLayer = new GraphicsLayer();
+  lastMapPoint: Point | null = null;
 
 
   constructor(
@@ -39,7 +50,8 @@ export class MapViewComponent implements OnInit {
     protected panoramicService: PanoramicService,
     private _snackBar: MatSnackBar,
     protected mapService: MapService,
-    protected viewContainer: ViewContainerRef
+    protected viewContainer: ViewContainerRef,
+    private zone: NgZone
   ) {
 
   }
@@ -54,9 +66,6 @@ export class MapViewComponent implements OnInit {
       if (hotSpotLayer){
         hotSpotLayer.listMode = 'hide'
       }
-
-      
-      
     });
   }
 
@@ -73,12 +82,12 @@ export class MapViewComponent implements OnInit {
     const webmap = new WebMap({
       portalItem: {
         id: this.idMap,
-      },
+      }
     });
 
     const viewMap = new MapView({
-      map: webmap,
       container: container,
+      map: webmap,
     });
 
     viewMap.on('pointer-move', function (event) {
@@ -89,15 +98,30 @@ export class MapViewComponent implements OnInit {
       document.getElementById('coordenadas').innerHTML =
         point.latitude.toFixed(5) + ' , ' + point.longitude.toFixed(5);
     });
+
+    viewMap.container.addEventListener('contextmenu', (event: MouseEvent) => {
+      event.preventDefault();
+      this.zone.run(() => this.showCustomPopup(event));
+    });
+
+    // Cerrar popup con clic izquierdo
+    //viewMap.on('click', () => this.hideCustomPopup());
+
+    window.addEventListener('resize', () => {
+      if (this.lastMapPoint) this.updatePopupPosition(this.lastMapPoint);
+    });
+
+    viewMap.watch('extent', () => {
+      if (this.lastMapPoint) this.updatePopupPosition(this.lastMapPoint);
+    });    
+
     this.view = viewMap;
     this.mapService.setViewMap(this.view);
-    //this removes the default zoom controllers
     this.view.ui.remove('zoom');
     return this.view.when();
   }
 
   addWidgets() {
-    
     new ScaleBar({
       view: this.view,
       container: 'scaleBar',
@@ -129,4 +153,82 @@ export class MapViewComponent implements OnInit {
       });
     }
   }
+
+  showCustomPopup(event: MouseEvent): void {
+    //const screenPoint = { x: event.clientX, y: event.clientY };
+    const rect = this.view.container.getBoundingClientRect();
+    const screenPoint = {
+      x: event.clientX - rect.left,
+      y: event.clientY - rect.top
+    };
+    
+    const mapPoint = this.view.toMap(screenPoint) as Point;
+    this.lastMapPoint = mapPoint;
+
+    this.addMarker(mapPoint);
+    this.updatePopupPosition(mapPoint);
+
+    const popup = this.popupDiv.nativeElement as HTMLDivElement;
+    //popup.style.left = `${screenPoint.x + 10}px`;
+    //popup.style.top = `${screenPoint.y + 10}px`;
+    
+    this.coordinates.latitud = mapPoint.latitude.toFixed(4);
+    this.coordinates.longitud = mapPoint.longitude.toFixed(4);
+    
+    popup.style.display = 'block';
+
+    // popup.innerHTML = `
+
+    //   <div class="popup-header">
+    //     <div class="popup-title">Ubicación</div>
+    //     <span class="close-btn" id="closePopup">&times;</span>
+    //   </div>
+    //   <div class="popup-content">
+    //     <b>Latitud:</b> ${mapPoint.latitude.toFixed(4)} <br> 
+    //     <b>Longitud:</b> ${mapPoint.longitude.toFixed(4)}
+    //   </div>    
+    // `;
+
+    // Cerrar popup desde botón interno
+    setTimeout(() => {
+      const closeBtn = document.getElementById('closePopup');
+      closeBtn?.addEventListener('click', () => this.hideCustomPopup());
+    });
+  }
+
+  updatePopupPosition(mapPoint: Point): void {
+    const screenPoint = this.view.toScreen(mapPoint);
+    const popup = this.popupDiv.nativeElement as HTMLDivElement;
+  
+    popup.style.left = `${screenPoint.x + 10}px`;
+    popup.style.top = `${screenPoint.y - 20}px`;
+  }  
+
+  addMarker(point: Point): void {
+    // Limpia marcadores anteriores
+    this.view.graphics.removeAll();
+
+    const markerSymbol = new SimpleMarkerSymbol({
+      color: '#216e4d',
+      size: 8,
+      outline: {
+        color: '#00ffff',
+        width: 1
+      }
+    });
+
+    const pointGraphic = new Graphic({
+      geometry: point,
+      symbol: markerSymbol
+    });
+
+    this.view.graphics.add(pointGraphic);
+  }
+
+  hideCustomPopup(): void {
+    const popup = this.popupDiv.nativeElement as HTMLDivElement;
+    popup.style.display = 'none';
+    this.view.graphics.removeAll();
+  }
+  
 }

@@ -8,6 +8,7 @@ import { HomeComponent } from "../home/home.component";
 import { BasemapGalleryComponent } from "../../../widgets/basemap-gallery/basemap-gallery.component";
 import { LayersListComponent } from "../../../widgets/layers-list/layers-list.component";
 import { SearchComponent } from "../../../widgets/search/search.component";
+import { SearchCoordinatesComponent } from "../../../widgets/search-coordinates/search-coordinates.component";
 import { SelectComponent } from "../../../widgets/select/select.component";
 import { MeasurementComponent } from "../../../widgets/measurement/measurement.component";
 import { AddLayerComponent } from "../../../widgets/add-layer/add-layer.component";
@@ -37,6 +38,7 @@ export class HeaderComponent {
   baseMapGallery: ComponentType<any> = BasemapGalleryComponent;
   layerList: ComponentType<any> = LayersListComponent;
   search: ComponentType<any> = SearchComponent;
+  searchCoordinates: ComponentType<any> = SearchCoordinatesComponent;
   select: ComponentType<any> = SelectComponent;
   measurement: ComponentType<any> = MeasurementComponent;
   addLayer: ComponentType<any> = AddLayerComponent;

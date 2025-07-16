@@ -10,6 +10,7 @@ import { BasemapGalleryComponent } from './basemap-gallery/basemap-gallery.compo
 import { TitleBarComponent } from './title-bar/title-bar.component';
 import { LayersListComponent } from './layers-list/layers-list.component';
 import { SearchComponent } from './search/search.component';
+import { SearchCoordinatesComponent} from './search-coordinates/search-coordinates.component'
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -36,6 +37,7 @@ import { PrintComponent } from './print/print.component';
     TitleBarComponent,
     LayersListComponent,
     SearchComponent,
+    SearchCoordinatesComponent,
     SelectComponent,
     MeasurementComponent,
     AddLayerComponent,
